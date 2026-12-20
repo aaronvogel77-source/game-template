@@ -34,5 +34,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Technik HTML5 + TypeScript gewählt
 - [ ] 20.12.: Reaktor zuerst als Spaß-Prototyp
 - [ ] 20.12.: Land-Leger: 4–5 Sondersteine im ersten Prototyp, Rest nach dem Spaß-Tor
+- [ ] 20.12.: Reaktor-Spaß-Prototyp v0.1 gebaut (reaktor/): 5×5-Raster, 10 Teile, Beutel, 3 Zündungen pro Schicht, 4 Schichten + Boss Inspektor (Hitze 70), Shop, ?seed ?rich ?variant=a|b, DE/EN. 10 Tests grün, Screenshots 390×844 und 360×640. Noch nicht deployt
 
 ## Nächstes Paket
