@@ -20,10 +20,10 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 - ❓ Danach Shop wie beim Reaktor: Gold 5 + 1 je volle 10 Punkte über dem Ziel, Plättchen kaufen 3, entfernen 2, Banner aufkleben 5.
 
 ## Sondersteine ✅ (Auswahl des Besitzers)
-- **Glocke** ✅: Eine Stadt mit Glocke zählt +1 für jedes angrenzende Plättchen außerhalb der Stadt. **Das Banner verdoppelt alles** (Besitzer 20.12.): Stadt aus 4 Plättchen mit 5 Nachbarn und 1 Banner = (4 × 2 + 5) × 2 = **26**.
+- **Glocke** (Banner-Regel ✅, „außerhalb der Stadt“ ❓ neu): Eine Stadt mit Glocke zählt +1 für jedes angrenzende Plättchen außerhalb der Stadt. **Das Banner verdoppelt alles** (Besitzer 20.12.): Stadt aus 4 Plättchen mit 5 Nachbarn und 1 Banner = (4 × 2 + 5) × 2 = **26**.
 - **Wegkreuz** ❓: Eine Straße teilt sich in 3 Richtungen, jeder Ast wertet einzeln. 3 Äste mit je 3 Plättchen = 3 + 3 + 3 = **9**.
-- **Leuchtfeuer** ❓: Beim Legen werden die 2 zuletzt vernebelten Felder wieder frei.
-- **Joker-Stein** ❓: Jede Kante passt an alles und übernimmt die Art des Nachbarn. Der Joker zählt in jedem angrenzenden Gebiet als 1 Plättchen.
+- **Leuchtfeuer** ❓ (genauer als in der Auswahl „drängt den Nebel 2 Felder zurück“): Beim Legen werden die 2 zuletzt vernebelten Felder wieder frei. Beispiel: Der Nebel hat 5 Felder, du legst das Leuchtfeuer → 3 Felder. Nach dem Zug rückt er wieder 1 vor → 4.
+- **Joker-Stein** ❓ (genauer als in der Auswahl „zählt als jedes Gebiet“): Jede Kante passt an alles und übernimmt die Art des Nachbarn. Der Joker zählt in jedem angrenzenden Gebiet als 1 Plättchen. Beispiel: links Stadt aus 3 Plättchen, rechts Straße aus 2 → Stadt 4 × 2 = 8 und Straße 3 × 1 = 3.
 
 ## Aufträge ❓ (Wahl des Besitzers: „Aufträge und Karte entdecken“)
 Jede Region zeigt 3 Aufträge aus diesem Vorrat. Ist einer erfüllt, gibt es die Belohnung sofort.
@@ -42,5 +42,6 @@ Jede Region zeigt 3 Aufträge aus diesem Vorrat. Ist einer erfüllt, gibt es die
 
 ## Feld ❓
 - 7×7, ein Startplättchen in der Mitte.
-- Der Nebel startet in einer Ecke. Das nächste Nebelfeld ist immer markiert. Auf Nebel kann nicht gebaut werden.
+- Der Nebel startet in der Ecke oben links. Das nächste Nebelfeld ist immer markiert, nach 12 Zügen sind 12 Felder vernebelt. Auf Nebel kann nicht gebaut werden.
+- Beispiel: Deine Stadt braucht noch ein Abschluss-Plättchen auf Feld C3, und C3 ist als nächstes Nebelfeld markiert. Schließt du jetzt nicht, kann die Stadt nie mehr schließen und zählt am Ende 0.
 - „Berührt“ heißt: Ein Nebelfeld grenzt an ein Plättchen des offenen Gebiets.
