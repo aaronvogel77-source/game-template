@@ -39,6 +39,7 @@ Nach jeder Schicht/Region gibt es Gold und den Shop. Platzhalter-Grafik (Kästen
 - Zündung 2: dazu ein Kondensator: 8 × 2 = 16. Hitze 30. **16 Energie.**
 - Zündung 3: dazu Kondensator und Überlader: 16 × 2 = 32, × 3 = 96. Hitze 30 + 20 + 35 = 85. **96 Energie.**
 - Schicht: 8 + 16 + 96 = **120** gegen ein Ziel von z. B. 100, also geschafft.
+- Grenzfall: Hitze genau 100 ist erlaubt, ab 101 kommt die Kernschmelze und die Zündung zählt 0.
 
 **Gier-Moment:** Bei Hitze 85 zeigt der Beutel z. B. „noch 2 Kühler, 3 Kondensatoren, 1 Leerlauf“. Ein Kondensator brächte 192 Energie, aber Hitze 105, also Kernschmelze und 0. Ziehst du noch eins?
 
@@ -104,3 +105,12 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 | Prototyp-Aufwand | ca. 1 Tag | ca. 1–2 Tage (Kantenlogik) |
 
 Technik-Vorschlag für beide: HTML5/TypeScript, Hochformat, Test-URL über GitHub Pages. Noch nicht entschieden.
+
+---
+
+## Online-Prüfung „gibt es das schon?“ (20.12., Websuche)
+Ehrliches Ergebnis: **Beide Grundideen gibt es in ähnlicher Form schon.**
+- Reaktor: „Infinity Reactor“ (Steam): Roguelite mit Modulen, Hitze bis zur Kernschmelze und riesigen Zahlen. „Chargebug“ (itch.io): Deckbuilder, jede Karte bringt Hitze, bei 50 kommt die Kernschmelze. Nicht gefunden habe ich: blindes Ziehen aus dem Beutel mit Pflicht-Einbau und einen Impulsweg durchs Raster.
+- Land-Leger: „Moonsigil Atlas“ (Slay the Spire + Carcassonne-Plättchen), „Robin“ (Plättchen-Roguelike-Deckbuilder), „Drop Duchy“, „ORX“, „Tiler's Adventure“. Das Genre ist also schon belegt. Nicht gefunden habe ich: Wappen-Multiplikatoren mit „offen = 0“ als Hauptdruck. Die Suche war aber nur kurz.
+- Fazit: Neu wäre bei beiden nur die Kombination, nicht das Genre. Der Reaktor wirkt eigenständiger als der Land-Leger.
+- Land-Leger, Abstand zu Carcassonne: Eigene Gebietsarten und ein eigener Look wären besser als Stadt, Straße und Wiese (Vorschlag offen, Besitzer entscheidet).

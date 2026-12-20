@@ -10,7 +10,10 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Z-Ideen verworfen. Neue Ideen mit Roguelike-Grundbau + Glück durch Ziehen (Karten o. ä. wie beim Reaktor) → Entwurf in docs/IDEEN_ROGUELIKE.md
 - [ ] 20.12.: Idee des Besitzers: Plättchen-Lege-Roguelike (Carcassonne-artig) → Grobkonzept in docs/IDEEN_ROGUELIKE.md, Abschnitt P1
 - [ ] 20.12.: R1–R10 genauer im Chat erklären (Ziel, Ablauf, wie der Wow-Effekt entsteht)
-- [ ] 20.12.: Nur Land-Leger und Reaktor im Detail ausarbeiten → Entwurf in docs/KANDIDATEN.md
+- [ ] 20.12.: Nur Land-Leger und Reaktor im Detail ausarbeiten (R6 und andere R-Ideen NICHT) → Entwurf in docs/KANDIDATEN.md
 - [ ] 20.12.: Supervisor in eigenem Chat mit Zugriff auf diesen Chat, arbeitet wie der frühere Supervisor → Sitzung „Supervisor – Neues Spiel“ angelegt, erste Prüfung läuft
+- [ ] 17:24: Bedingung des Besitzers: kein Spiel mit gleicher Mechanik, innovativ neu → Online-Prüfung in docs/KANDIDATEN.md (Ergebnis: es gibt Ähnliches)
+- [ ] Offen laut Skill: Vorbilder, Grafik-Werkzeug, Zeit/Woche, Sprache im Spiel abfragen
+- [ ] Phase 0: Stop-Hook so ändern, dass er nicht zum Push drängt
 
 ## Nächstes Paket
