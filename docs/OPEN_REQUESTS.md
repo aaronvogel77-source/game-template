@@ -36,5 +36,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Land-Leger: 4–5 Sondersteine im ersten Prototyp, Rest nach dem Spaß-Tor
 - [ ] 20.12.: Reaktor-Spaß-Prototyp v0.1 gebaut (reaktor/): 5×5-Raster, 10 Teile, Beutel, 3 Zündungen pro Schicht, 4 Schichten + Boss Inspektor (Hitze 70), Shop, ?seed ?rich ?variant=a|b, DE/EN. 10 Tests grün, Screenshots 390×844 und 360×640. Noch nicht deployt
 - [ ] 20.12.: Run 3 Schichten + Boss; Minus erlaubt; Beutel/Gold so lassen; Push jetzt, Deploy erst nach Maxwell-OK
+- [ ] 20.12.: Anweisung des Besitzers (über Maxwell): Maxwell steht über Samuel. Blocker- und Muss-Funde zuerst beheben. Den Besitzer IMMER ZUERST fragen (jeder Wert, jede Regel, jede Abweichung), erst Frage mit Beispiel, dann bauen. Kein Bericht ohne „MAXWELL: OK“. Kein Push/Deploy ohne OK des Besitzers, Deploy zusätzlich erst nach Maxwells Bildschirm-Prüfung
 
 ## Nächstes Paket
