@@ -20,5 +20,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Supervisor heißt jetzt „Maxwell“: Supervisor für alle Agenten, kümmert sich um ihre Arbeitsbedingungen, gibt dem Besitzer immer Rückmeldung, klärt finale Entscheidungen zuerst mit ihm. Erweiterte Prüfanweisung als Entwurf, wartet auf OK des Besitzers. Lebensläufe neuer Agenten mit Einschätzung an den Besitzer
 - [ ] 20.12.: Hauptentwickler (diese Sitzung) heißt jetzt „Samuel“
 - [ ] 20.12.: Nebel-Beispiel bestätigt; alles pushen (OK des Besitzers)
+- [ ] 20.12.: Bewerbungen neuer Agenten immer in einem eigenen Chat „Bewerbungen“, dort liest und bearbeitet der Besitzer sie. Niemand wird ohne seine Entscheidung eingestellt (gemeldet von Maxwell)
 
 ## Nächstes Paket
