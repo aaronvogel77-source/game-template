@@ -38,6 +38,9 @@ describe('V1 Leiste', () => {
   it('Gabel (Splitter): danach wirken Plus-Teile doppelt: 5, Gabel, +3, +3 → 17', () => {
     expect(evaluate('v1', v1('splitter', 'verstaerker', 'verstaerker')).energy).toBe(17);
   });
+  it('Gabel zählt nicht, wenn das Echo danach einen Kondensator wiederholt', () => {
+    expect(evaluate('v1', v1('splitter', 'kondensator', 'spiegel')).state[0]).toBe('dead');
+  });
   it('Gabel ohne Plus-Teil danach zählt nicht', () => {
     expect(evaluate('v1', v1('verstaerker', 'splitter', 'kondensator')).state[1]).toBe('dead');
   });
@@ -88,6 +91,10 @@ describe('V3 Nachbarn', () => {
   });
   it('Splitter gibt jedem Nachbarn +2: Verstärker neben Splitter = 5', () => {
     expect(evaluate('v3', v3([['verstaerker', 'splitter']])).energy).toBe(5 + 5);
+  });
+  it('Splitter neben Kondensator bewirkt nichts (nur Energie-Teile bekommen +2)', () => {
+    const r = evaluate('v3', v3([['kondensator', 'splitter']]));
+    expect(r.energy).toBe(5); expect(r.state[1]).toBe('dead');
   });
   it('Spiegel kopiert den stärksten Nachbarn: neben Verstärker = 3', () => {
     expect(evaluate('v3', v3([['verstaerker', 'spiegel']])).energy).toBe(5 + 3 + 3);

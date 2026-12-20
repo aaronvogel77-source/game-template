@@ -71,18 +71,23 @@ const V1_EFFECT: Partial<Record<PartType, Effect>> = {
 export function evalV1(b: Board): { energy: number; steps: Step[]; state: (CellState | null)[] } {
   let v = START_VALUE, g = 1, passed = 0;
   let prev: { type: PartType } | null = null;
+  const gabels: number[] = [];
+  const gabelCounted = new Set<number>();
+  const PLUS: PartType[] = ['verstaerker', 'sammler'];
   const steps: Step[] = [];
   const state: (CellState | null)[] = b.cells.map(p => (p ? 'dead' : null));
   const applyPart = (t: PartType, i: number, label: string): boolean => {
     const before = v;
     if (t === 'splitter') {
       g *= 2;
+      gabels.push(i);
       steps.push({ i, text: `${label}: Plus-Teile ab jetzt ×${g}` });
       return true;
     }
     const eff = V1_EFFECT[t];
     if (!eff) return false;
     v = eff(v, g, passed);
+    if (PLUS.includes(t) && g > 1 && v !== before) gabels.forEach(k => { gabelCounted.add(k); });
     steps.push({ i, text: `${label}: ${before} → ${v}` });
     return v !== before;
   };
@@ -96,13 +101,14 @@ export function evalV1(b: Board): { energy: number; steps: Step[]; state: (CellS
       counted = applyPart(p, i, p);
       prev = { type: p };
     }
-    if (p === 'splitter') {
-      // Gabel zählt nur, wenn danach noch ein Plus-Teil kommt.
-      counted = b.cells.slice(i + 1).some(q => q === 'verstaerker' || q === 'sammler' || q === 'spiegel');
-    }
+    if (p === 'splitter') counted = false; // wird unten gesetzt, wenn ein Plus-Teil danach doppelt wirkt
     state[i] = counted ? 'counts' : p === 'isolator' && neighbors(b, i).length ? 'cools' : 'dead';
     passed++;
   });
+  // Gabel zählt nur, wenn danach wirklich ein Plus-Teil doppelt gewirkt hat.
+  gabels.forEach(k => { if (b.cells[k] === 'splitter') state[k] = gabelCounted.has(k) ? 'counts' : 'dead'; });
+  // Ein Echo, das eine Gabel wiederholt, zählt ebenso nur mit Wirkung.
+  b.cells.forEach((p, i) => { if (p === 'spiegel' && gabels.includes(i)) state[i] = gabelCounted.has(i) ? 'counts' : 'dead'; });
   return { energy: v, steps, state };
 }
 

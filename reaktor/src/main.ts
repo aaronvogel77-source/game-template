@@ -123,7 +123,7 @@ function boardHtml(pv: Result) {
     const cls = [
       'c', p ? `t-${p}` : '', st === 'dead' ? 'dead' : '', S.highlight.has(i) ? 'hl' : '', !p && S.pending ? 'free' : '',
     ].join(' ');
-    const tag = st === 'dead' ? `<span class="tag">${t.dead}</span>` : st === 'cools' ? `<span class="tag">${t.cools}</span>` : '';
+    const tag = st === 'dead' ? `<span class="tag">${p && HEAT[p] > 0 ? t.heatOnly : t.dead}</span>` : st === 'cools' ? `<span class="tag">${t.cools}</span>` : '';
     return `<div class="${cls}" data-a="cell" data-i="${i}">${p ? `<span class="sym">${P(p).short}</span>${tag}` : ''}</div>`;
   }).join('');
   const flow = S.variant === 'v1' ? `<div class="flow">▶ 5 → … → ${t.energy}</div>` : '';
