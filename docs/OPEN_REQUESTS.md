@@ -44,5 +44,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Ziel Reaktor = Ziel-Satz A + Rekord-Anzeige (bestätigt „Ja genau“). Umsetzungsvorschlag zuerst an Maxwell
 - [ ] 20.12.: Repository öffentlich ist okay. Vorher Workflow nur von Hand starten, Logzeile korrigieren, dann Pages einschalten und einmal deployen
 - [ ] 20.12.: Ziel auf dem Startbildschirm, „Rekord (dieser Run)“ im HUD, auf Schicht- und Run-Ende, „Neuer Rekord!“ (Maxwell-OK für den Vorschlag)
+- [ ] 20.12.: Repository ist öffentlich (Besitzer). Push a80029f ok. Deploy-Versuch 2 fehlgeschlagen: Pages-Quelle noch nicht auf „GitHub Actions“
 
 ## Nächstes Paket
