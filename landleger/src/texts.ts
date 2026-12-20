@@ -12,7 +12,7 @@ const de = {
   rules: [
     'Pro Zug ziehst du 2 Plättchen (dazu kommt deine Reserve). Lege 1 an, ein anderes darf in die Reserve, der Rest geht zurück in den Beutel.',
     'Kanten müssen passen: Stadt an Stadt, Straße an Straße, Wald an Wald. Tippe auf das Plättchen, um es zu drehen.',
-    'Ein geschlossenes Gebiet zählt sofort: Plättchen × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner ⚑ in einer Stadt verdoppelt die Stadt (Banner zählen nur für Städte).',
+    'Ein geschlossenes Gebiet zählt sofort: Plättchen × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner ⚑ in einer Stadt verdoppelt die Stadt (Banner zählen nur für Städte). Fertige Städte werden dunkler und bekommen ein ✓.',
     'Beispiel: Stadt aus 6 Plättchen mit 1 Banner = 6 × 2 × 2 = 24.',
     'Der Nebel rückt nach jedem Zug 1 Feld vor (das nächste ist markiert). Auf Nebel kann man nicht bauen. Liegt beim Schließen Nebel direkt neben einem Gebiet, zählt es die Hälfte (abgerundet). Räumt ein Leuchtfeuer den Nebel vorher weg, zählt es voll.',
     'Eine Region hat 12 Züge. Offene Gebiete zählen am Ende 0.',
@@ -72,7 +72,7 @@ const en: typeof de = {
   rules: [
     'Each move you draw 2 tiles (plus your reserve). Place 1, one other may go to the reserve, the rest returns to the bag.',
     'Edges must match: city to city, road to road, forest to forest. Tap the tile to rotate it.',
-    'A closed area scores at once: tiles × value (city 2, road 1, forest 1). Every banner ⚑ in a city doubles that city (banners only count for cities).',
+    'A closed area scores at once: tiles × value (city 2, road 1, forest 1). Every banner ⚑ in a city doubles that city (banners only count for cities). Finished cities turn darker and get a ✓.',
     'Example: city of 6 tiles with 1 banner = 6 × 2 × 2 = 24.',
     'The fog advances 1 cell after every move (the next one is marked). You cannot build on fog. If fog lies right next to an area when it closes, it scores half (rounded down). If a beacon clears that fog first, it scores in full.',
     'A region has 12 moves. Open areas score 0 at the end.',

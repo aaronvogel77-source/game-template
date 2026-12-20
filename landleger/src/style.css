@@ -27,12 +27,12 @@ button.big { font-size: 18px; padding: 14px 22px; background: #3b6fd6; width: 10
 .tre { color: #ffd54a; font-size: 18px; }
 .tile { position: relative; width: 100%; height: 100%; background: #2f6b34; border-radius: 3px; overflow: hidden; }
 .tile i { position: absolute; display: block; }
-.tile .city.n { top: 0; left: 0; right: 0; height: 32%; background: #c77a32; }
-.tile .city.s { bottom: 0; left: 0; right: 0; height: 32%; background: #c77a32; }
-.tile .city.e { top: 0; bottom: 0; right: 0; width: 32%; background: #c77a32; }
-.tile .city.w { top: 0; bottom: 0; left: 0; width: 32%; background: #c77a32; }
-.tile .city.mid { top: 0; bottom: 0; left: 32%; right: 32%; background: #c77a32; }
-.tile .cityc { top: 25%; left: 25%; right: 25%; bottom: 25%; background: #c77a32; }
+.tile .city.n { top: 0; left: 16%; right: 16%; height: 34%; background: #c77a32; border-radius: 0 0 50% 50%; }
+.tile .city.s { bottom: 0; left: 16%; right: 16%; height: 34%; background: #c77a32; border-radius: 50% 50% 0 0; }
+.tile .city.e { top: 16%; bottom: 16%; right: 0; width: 34%; background: #c77a32; border-radius: 50% 0 0 50%; }
+.tile .city.w { top: 16%; bottom: 16%; left: 0; width: 34%; background: #c77a32; border-radius: 0 50% 50% 0; }
+.tile .city.mid { top: 0; bottom: 0; left: 30%; right: 30%; background: #c77a32; }
+.tile .cityc { top: 22%; left: 22%; right: 22%; bottom: 22%; background: #c77a32; border-radius: 20%; }
 .tile .road.n { top: 0; height: 50%; left: 42%; width: 16%; background: #e9e4d8; }
 .tile .road.s { bottom: 0; height: 50%; left: 42%; width: 16%; background: #e9e4d8; }
 .tile .road.e { right: 0; width: 50%; top: 42%; height: 16%; background: #e9e4d8; }
@@ -62,3 +62,5 @@ button.big { font-size: 18px; padding: 14px 22px; background: #3b6fd6; width: 10
 .tile .x { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ff2d2d; font-size: 26px; z-index: 3; }
 .c .pv { position: absolute; bottom: 1px; right: 2px; font-size: 11px; font-weight: bold; color: #ffe066; background: rgba(0,0,0,.65); border-radius: 3px; padding: 0 2px; z-index: 4; }
 .c.legal .tile { box-shadow: inset 0 0 0 3px #5ad67a; }
+.tile.done .city, .tile.done .cityc { background: #7a4a1e; }
+.tile .ok { position: absolute; top: 1px; right: 2px; font-size: 12px; font-weight: bold; color: #5ad67a; z-index: 3; }
