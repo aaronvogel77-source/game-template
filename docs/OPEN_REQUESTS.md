@@ -68,6 +68,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: „Deploy OK, ich teste dann Variante b“ → v0.2 live (ab7e784). Deploy auf ausdrückliches OK des Besitzers, bevor Maxwells Bildschirm-Prüfung fertig war
 - [ ] 20.12.: Darstellung: Stadtkanten als Bogen (Nachbarstädte verschmelzen nicht), fertige Städte dunkler mit ✓. „Ja, beides bauen und deployen“
 - [ ] 20.12.: Spaß-Tor 4 (Variante b): Note 6. Wünsche: spannendere Bau-Möglichkeiten, Karten/Plättchen, die das Spiel verändern und Spaß beim Ziehen machen, ein Shop, der wirklich zählt
+- [ ] 20.12.: Erst Varianten a und c testen. Shop-Ideen (seltenes Angebot, neu würfeln, Upgrade, Zinsen) „später, aber alles nicht wirklich spannend“ → Vera recherchiert spannendere Shop-Ideen (über Maxwell)
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)
