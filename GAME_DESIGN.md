@@ -13,3 +13,4 @@
 ## Log
 | Datum | Entscheidung / Version | Grund | Verworfen |
 |---|---|---|---|
+| 20.12. | Reaktor-Prototyp v0.1 (7bf5dbe), Pages-Workflow angelegt | Spaß-Prototyp zum Testen am Handy, Maxwell-OK nach 38 Screenshots | 4 Schichten + Boss (Besitzer wählte 3 + Boss) |
