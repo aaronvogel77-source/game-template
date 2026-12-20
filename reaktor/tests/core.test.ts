@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { emptyGrid, fire, totalHeat, Grid, PartType, goldFor, SOURCE_ROW, STAGES } from '../src/core';
+import { emptyGrid, fire, totalHeat, Grid, PartType, goldFor, SOURCE_ROW, STAGES, updateRecord } from '../src/core';
 
 const put = (g: Grid, x: number, y: number, type: PartType, rot: 0 | 1 = 0) => { g[y][x] = { type, rot }; };
 
@@ -101,5 +101,19 @@ describe('Entscheidungen 20.12.', () => {
     const g = emptyGrid(5);
     for (let i = 0; i < 3; i++) put(g, i, SOURCE_ROW, 'kuehler');
     expect(fire(g).energy).toBe(-1);
+  });
+});
+
+describe('Rekord (dieser Run)', () => {
+  it('höchste Einzelzündung zählt', () => {
+    expect([8, 16, 96].reduce(updateRecord, 0)).toBe(96);
+  });
+  it('Kernschmelze zählt 0 und ersetzt keinen Rekord', () => {
+    const g = emptyGrid(5);
+    (['verstaerker', 'kondensator', 'kondensator', 'ueberlader', 'kondensator'] as PartType[])
+      .forEach((t, i) => put(g, i, SOURCE_ROW, t));
+    const melt = fire(g).score;
+    expect(melt).toBe(0);
+    expect(updateRecord(96, melt)).toBe(96);
   });
 });

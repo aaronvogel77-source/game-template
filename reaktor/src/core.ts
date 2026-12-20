@@ -156,3 +156,8 @@ export function bagList(bag: Record<PartType, number>): PartType[] {
   (Object.keys(bag) as PartType[]).forEach(t => { for (let i = 0; i < bag[t]; i++) out.push(t); });
   return out;
 }
+
+/** Rekord (dieser Run) = höchste Einzelzündung. Eine Kernschmelze zählt 0 und ersetzt keinen höheren Rekord. Wird nicht gespeichert. */
+export function updateRecord(record: number, ignitionScore: number): number {
+  return Math.max(record, ignitionScore);
+}

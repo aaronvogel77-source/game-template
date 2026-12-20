@@ -1,7 +1,7 @@
 import './style.css';
 import {
   PartType, Part, Grid, emptyGrid, fire, totalHeat, rng, START_BAG, STAGES, IGNITIONS,
-  PRICE_BUY, PRICE_REMOVE, PRICE_ROW, SHOP_TYPES, goldFor, bagList, SOURCE_ROW, PARTS, Fire,
+  PRICE_BUY, PRICE_REMOVE, PRICE_ROW, SHOP_TYPES, goldFor, bagList, SOURCE_ROW, PARTS, Fire, updateRecord,
 } from './core';
 import { TEXT, PART_TEXT, Lang } from './texts';
 
@@ -36,6 +36,8 @@ interface State {
   offers: PartType[];
   bought: boolean[];
   won: boolean;
+  record: number;
+  newRecord: boolean;
 }
 
 let S: State = undefined as unknown as State;
@@ -47,7 +49,7 @@ function newRun(): State {
     screen: 'start', rand: rng(seed), bag: { ...START_BAG }, grid: emptyGrid(5), rows: 5,
     stage: 0, ignition: 0, scores: [], drawnThisIgnition: 0, pending: null,
     gold: rich ? 99 : 0, heatOffset: 0, lastFire: null, animating: false, log: [],
-    highlight: new Set(), offers: [], bought: [], won: false,
+    highlight: new Set(), offers: [], bought: [], won: false, record: 0, newRecord: false,
   };
 }
 
@@ -94,6 +96,9 @@ async function ignite() {
     await wait(260);
   }
   S.lastFire = f;
+  const rec = updateRecord(S.record, f.score);
+  S.newRecord = rec > S.record;
+  S.record = rec;
   S.scores.push(f.score);
   S.ignition++;
   S.drawnThisIgnition = 0;
@@ -169,6 +174,7 @@ function render() {
   if (S.screen === 'start') {
     h += `<div class="screen center">
       <h1>${t.title}</h1><p class="muted">${t.subtitle}</p>
+      <div class="card goal"><h2>${t.goalTitle}</h2>${t.goal}</div>
       <div class="card"><h2>${t.rulesTitle}</h2><ol>${t.rules.map(r => `<li>${r}</li>`).join('')}</ol>
       <table class="parts">${(Object.keys(PARTS) as PartType[]).map(pt => `<tr><td class="t-${pt}">${P(pt).name}</td><td>${P(pt).effect}</td></tr>`).join('')}</table></div>
       ${variant === 'b' ? `<p class="muted">${t.variantB}</p>` : ''}
@@ -182,7 +188,7 @@ function render() {
     h += `<div class="screen">
       <div class="hud"><div><b>${sd.boss ? t.bossTitle : t.stage(S.stage + 1, STAGES.filter(x => !x.boss).length)}</b>${sd.boss ? `<div class="boss">${t.boss}</div>` : ''}</div>
       <div>${t.target} <b>${sd.target}</b> · ${t.points} <b>${total()}</b></div>
-      <div>${t.ignition(Math.min(S.ignition + 1, 3))} · ${t.gold} ${S.gold}</div></div>
+      <div>${t.ignition(Math.min(S.ignition + 1, 3))} · ${t.gold} ${S.gold}</div><div>${t.record}: <b>${S.record}</b></div></div>
       <div class="heat"><div class="bar ${heatNow > sd.heatLimit ? 'over' : ''}" style="width:${pct}%"></div><span>${t.heat} ${heatNow} / ${sd.heatLimit}</span></div>
       <div class="preview">${t.preview}: ${t.energy} ${pv.energy}${pv.meltdown ? ` → <b class="red">0</b>` : ''} · ${t.sofar}: ${S.scores.join(' + ') || '–'}</div>
       <div class="grid" style="grid-template-rows:repeat(${S.grid.length},1fr)">
@@ -201,13 +207,13 @@ function render() {
         ${bagHtml()}
       </div>
       ${S.log.length || S.lastFire ? `<div class="log"><b>${t.log}:</b> ▶ 5<br>${S.log.join('<br>')}
-        ${S.lastFire ? `<div class="result ${S.lastFire.meltdown ? 'red' : ''}">${S.lastFire.meltdown ? t.meltdown : `${t.energy}: ${S.lastFire.outputs.join(' + ')} = <b>${S.lastFire.energy}</b>`}</div>` : ''}</div>` : ''}
+        ${S.lastFire ? `<div class="result ${S.lastFire.meltdown ? 'red' : ''}">${S.lastFire.meltdown ? t.meltdown : `${t.energy}: ${S.lastFire.outputs.join(' + ')} = <b>${S.lastFire.energy}</b>`}${S.newRecord ? `<div class="green">${t.newRecord}</div>` : ''}</div>` : ''}</div>` : ''}
       ${S.ignition >= 3 && !S.animating ? `<button class="big" data-a="endStage">${total() >= sd.target ? t.stageWon : t.stageLost} →</button>` : ''}
     </div>`;
   } else if (S.screen === 'stageEnd') {
     const sd = stageDef();
     h += `<div class="screen center"><h1 class="${S.won ? 'green' : 'red'}">${S.won ? t.stageWon : t.stageLost}</h1>
-      <p class="score">${S.scores.join(' + ')} = <b>${total()}</b> / ${sd.target}</p>
+      <p class="score">${S.scores.join(' + ')} = <b>${total()}</b> / ${sd.target}</p><p>${t.record}: <b>${S.record}</b></p>
       ${S.won ? `<p>+${goldFor(total(), sd.target)} ${t.gold} · ${t.gold}: ${S.gold}</p><p class="muted small">${t.goldRule}</p>
         <button class="big" data-a="shop">${S.stage >= STAGES.length - 1 ? t.runWon : t.toShop}</button>` :
         `<p>${t.missing(sd.target - total())}</p><button class="big" data-a="again">${t.again}</button>`}</div>`;
@@ -220,7 +226,7 @@ function render() {
       <button data-a="row" ${S.gold < PRICE_ROW || S.rows >= 8 ? 'disabled' : ''}>${t.addRow(PRICE_ROW)} · ${S.rows}×5</button>
       <button class="big" data-a="next">${t.next} →</button></div>`;
   } else {
-    h += `<div class="screen center"><h1 class="green">${t.runWon}</h1><button class="big" data-a="again">${t.again}</button></div>`;
+    h += `<div class="screen center"><h1 class="green">${t.runWon}</h1><p>${t.record}: <b>${S.record}</b></p><button class="big" data-a="again">${t.again}</button></div>`;
   }
   app.innerHTML = h;
 }

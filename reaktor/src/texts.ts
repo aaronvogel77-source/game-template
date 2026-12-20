@@ -6,6 +6,10 @@ const de = {
   title: 'Reaktor (Arbeitstitel)',
   subtitle: 'Spaß-Prototyp · Platzhalter-Grafik',
   start: 'Run starten',
+  goalTitle: 'Ziel',
+  goal: 'In jeder Schicht mit 3 Zündungen das Energieziel schaffen, bevor die Hitze über 100 steigt. Wer den Boss schafft, gewinnt den Run.',
+  record: 'Rekord (dieser Run)',
+  newRecord: 'Neuer Rekord!',
   rulesTitle: 'Regeln',
   rules: [
     'Der Impuls startet mit Wert 5 links in der markierten Reihe und läuft nach rechts.',
@@ -58,6 +62,10 @@ const en: typeof de = {
   title: 'Reactor (working title)',
   subtitle: 'Fun prototype · placeholder graphics',
   start: 'Start run',
+  goalTitle: 'Goal',
+  goal: 'In every shift, reach the energy target with 3 ignitions before the heat rises above 100. Beat the boss to win the run.',
+  record: 'Best (this run)',
+  newRecord: 'New best!',
   rulesTitle: 'Rules',
   rules: [
     'The pulse starts with value 5 on the left of the marked row and travels right.',
