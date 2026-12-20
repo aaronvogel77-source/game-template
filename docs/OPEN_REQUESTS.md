@@ -63,6 +63,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Straßen brauchen Enden → „Stadttor und Straßenende“: 3 Stadt-Tore (Straße endet an der Stadt), 2 Straßenenden statt 2 Geraden. Push OK
 - [ ] 20.12.: Deploy Land-Leger OK → live (8c012e5). Schatz-Banner frei auf eine beliebige Stadt legen (umgesetzt: offene Städte, sonst +3 Gold), lokal, nächster Deploy nach Maxwell-Prüfung
 - [ ] 20.12.: Spaß-Tor 3 Land-Leger: Note 3. Städte zu groß, schließen wegen Nebel fast nie. Schatz-Banner-Frage („nur offene Stadt, sonst +3 Gold“) noch unbeantwortet
+- [ ] 20.12.: „Mehr Stadtenden ist gut, die Stadtmitte kann aber bleiben“ → Variante kleine Städte ohne Mitte-Streichung
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)
