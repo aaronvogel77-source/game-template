@@ -279,3 +279,18 @@ describe('Varianten nach Spaß-Tor 3 (Besitzer 20.12.)', () => {
     expect(b.cells[idx(3, 2)]).toBe(null); // Vorschau ändert das Feld nicht
   });
 });
+
+describe('Vorschau = echte Wertung (Maxwell-Frage 20.12.)', () => {
+  it('mit Nebel-Hälfte, Glocke und Banner', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'glocke', 0, true);           // Stadt unten mit Glocke und Banner
+    put(b, 4, 3, 'wald'); put(b, 2, 3, 'wald'); // 2 Nachbarn außerhalb
+    b.fog[idx(2, 2)] = true;                    // Nebel neben dem Abschlussfeld
+    const tile: Tile = { id: 77, kind: 'stadtEnde', banner: false, rot: 2 };
+    const pv = previewPoints(b, tile, idx(3, 2), new Set(), new Map());
+    b.cells[idx(3, 2)] = tile;
+    const real = scoreNew(b, new Set(), new Map()).reduce((a, e) => a + e.points, 0);
+    expect(pv).toBe(real);
+    expect(real).toBe(Math.floor(((2 * 2 + 2) * 2) / 2)); // (2 × 2 + 2 Glocke) × 2 Banner, Nebel ÷ 2 = 6
+  });
+});
