@@ -4,7 +4,7 @@
 export type Edge = 'C' | 'R' | 'F' | 'J'; // Stadt, Straße, Wald, Joker
 export type Kind =
   | 'stadtEnde' | 'stadtEcke' | 'stadtGang' | 'stadtMitte' | 'strasseGerade' | 'strasseKurve'
-  | 'stadtStrasse' | 'wald' | 'glocke' | 'wegkreuz' | 'leuchtfeuer' | 'joker';
+  | 'stadtTor' | 'strasseEnde' | 'wald' | 'glocke' | 'wegkreuz' | 'leuchtfeuer' | 'joker';
 
 /** Kanten in der Reihenfolge oben, rechts, unten, links (ungedreht). */
 export const KIND_EDGES: Record<Kind, Edge[]> = {
@@ -14,7 +14,8 @@ export const KIND_EDGES: Record<Kind, Edge[]> = {
   stadtMitte: ['C', 'C', 'F', 'C'],
   strasseGerade: ['F', 'R', 'F', 'R'],
   strasseKurve: ['F', 'R', 'R', 'F'],
-  stadtStrasse: ['C', 'R', 'F', 'R'],
+  stadtTor: ['C', 'F', 'R', 'F'],      // Straße endet an der Stadt (Besitzer 20.12.)
+  strasseEnde: ['F', 'F', 'R', 'F'],   // Sackgasse (Besitzer 20.12.)
   wald: ['F', 'F', 'F', 'F'],
   glocke: ['C', 'F', 'F', 'F'],
   wegkreuz: ['F', 'R', 'R', 'R'],
@@ -229,10 +230,11 @@ export function rng(seed: number) {
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
 
-/** Startbeutel (bestätigt 20.12.): 30 Grundplättchen in 8 Sorten + 4 Sondersteine = 34. 3 Stadtplättchen mit Banner. */
+/** Startbeutel (bestätigt 20.12.): 30 Grundplättchen in 9 Sorten + 4 Sondersteine = 34. 3 Stadtplättchen mit Banner.
+ *  Änderung 20.12.: „Stadt mit Straße“ → Stadt-Tor (Straße endet an der Stadt), 2 der 5 geraden Straßen → Straßenende. */
 export const START_BAG: [Kind, number, number][] = [ // Sorte, Anzahl, davon mit Banner
   ['stadtEnde', 6, 2], ['stadtEcke', 4, 1], ['stadtGang', 3, 0], ['stadtMitte', 3, 0],
-  ['strasseGerade', 5, 0], ['strasseKurve', 4, 0], ['stadtStrasse', 3, 0], ['wald', 2, 0],
+  ['strasseGerade', 3, 0], ['strasseEnde', 2, 0], ['strasseKurve', 4, 0], ['stadtTor', 3, 0], ['wald', 2, 0],
   ['glocke', 1, 0], ['wegkreuz', 1, 0], ['leuchtfeuer', 1, 0], ['joker', 1, 0],
 ];
 export function startBag(): Tile[] {
@@ -240,7 +242,7 @@ export function startBag(): Tile[] {
   START_BAG.forEach(([k, n, ban]) => { for (let j = 0; j < n; j++) out.push({ id: id++, kind: k, banner: j < ban, rot: 0 }); });
   return out;
 }
-export const START_TILE: Kind = 'stadtStrasse';
+export const START_TILE: Kind = 'stadtTor';
 export const CENTER = idx(3, 3);
 
 export interface Region { target: number; boss?: 'sturm' }

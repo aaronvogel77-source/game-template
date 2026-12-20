@@ -120,7 +120,7 @@ export const KIND_TEXT: Record<Lang, Record<Kind, { name: string; rule?: string 
   de: {
     stadtEnde: { name: 'Stadt-Ende' }, stadtEcke: { name: 'Stadt-Ecke' }, stadtGang: { name: 'Stadt-Gang' },
     stadtMitte: { name: 'Stadt-Mitte' }, strasseGerade: { name: 'Straße gerade' }, strasseKurve: { name: 'Straße Kurve' },
-    stadtStrasse: { name: 'Stadt mit Straße' }, wald: { name: 'Wald' },
+    stadtTor: { name: 'Stadt-Tor' }, strasseEnde: { name: 'Straßenende' }, wald: { name: 'Wald' },
     glocke: { name: 'Glocke 🔔', rule: 'Ihre Stadt zählt +1 je angrenzendem Plättchen außerhalb der Stadt. Das Banner verdoppelt alles: (4 × 2 + 5) × 2 = 26.' },
     wegkreuz: { name: 'Wegkreuz ✚', rule: '3 Straßen-Äste. Jeder geschlossene Ast zählt mit: (Summe der Äste) × Anzahl. 2 Äste mit je 3 → 12, alle 3 → 27.' },
     leuchtfeuer: { name: 'Leuchtfeuer ✦', rule: 'Beim Legen werden die 2 zuletzt vernebelten Felder wieder frei (Nebel 5 → 3).' },
@@ -129,7 +129,7 @@ export const KIND_TEXT: Record<Lang, Record<Kind, { name: string; rule?: string 
   en: {
     stadtEnde: { name: 'City end' }, stadtEcke: { name: 'City corner' }, stadtGang: { name: 'City passage' },
     stadtMitte: { name: 'City centre' }, strasseGerade: { name: 'Straight road' }, strasseKurve: { name: 'Road bend' },
-    stadtStrasse: { name: 'City with road' }, wald: { name: 'Forest' },
+    stadtTor: { name: 'City gate' }, strasseEnde: { name: 'Road end' }, wald: { name: 'Forest' },
     glocke: { name: 'Bell 🔔', rule: 'Its city scores +1 per adjacent tile outside the city. The banner doubles everything: (4 × 2 + 5) × 2 = 26.' },
     wegkreuz: { name: 'Waycross ✚', rule: '3 road branches. Every closed branch counts: (sum of branches) × number. 2 branches of 3 → 12, all 3 → 27.' },
     leuchtfeuer: { name: 'Beacon ✦', rule: 'When placed, the 2 most recently fogged cells are cleared (fog 5 → 3).' },

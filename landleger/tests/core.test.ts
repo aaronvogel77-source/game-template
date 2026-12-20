@@ -213,3 +213,25 @@ describe('Entscheidungen 20.12. (zweite Runde)', () => {
     expect(blockedEdges(b, idx(3, 2))).toEqual([2]);
   });
 });
+
+describe('Straßenenden (Besitzer 20.12.: „Stadttor und Straßenende“)', () => {
+  it('Stadt-Tor – Gerade – Gerade – Stadt-Tor = Straße aus 4 = 4', () => {
+    const b = emptyBoard();
+    put(b, 1, 3, 'stadtTor', 3);       // Straße zeigt nach rechts
+    put(b, 2, 3, 'strasseGerade'); put(b, 3, 3, 'strasseGerade');
+    put(b, 4, 3, 'stadtTor', 1);       // Straße zeigt nach links
+    const r = scoreNew(b, new Set(), new Map()).filter(e => e.type === 'R');
+    expect(r.map(e => e.points)).toEqual([4]);
+  });
+  it('Straßenende + Gerade + Straßenende = 3', () => {
+    const b = emptyBoard();
+    put(b, 2, 3, 'strasseEnde', 3); put(b, 3, 3, 'strasseGerade'); put(b, 4, 3, 'strasseEnde', 1);
+    expect(scoreNew(b, new Set(), new Map()).filter(e => e.type === 'R').map(e => e.points)).toEqual([3]);
+  });
+  it('Beutel bleibt 34 mit 3 Bannern', () => {
+    const bag = startBag();
+    expect(bag.length).toBe(34);
+    expect(bag.filter(t => t.kind === 'stadtTor').length).toBe(3);
+    expect(bag.filter(t => t.kind === 'strasseEnde').length).toBe(2);
+  });
+});

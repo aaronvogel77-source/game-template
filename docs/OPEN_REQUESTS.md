@@ -60,6 +60,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Land-Leger-Prototyp v0.1 gebaut (landleger/), 22 Tests grün, Screenshots 390/360 ohne Fehler, Bot-Schätzung Region 1: Median 20. Noch nicht gepusht
 - [ ] 20.12.: Passt nichts → trotzdem legen, egal wo (nicht passende Kanten verbauen das Gebiet). Details b–i ohne Einwand. Push OK. Pages-Workflow baut jetzt landleger/ (Deploy weiter nur von Hand)
 - [ ] 20.12.: Verbaut = rote Kante + Feld mit rotem Kreuz. Leuchtfeuer rettet (48). b–g, i so lassen, Banner nur für die Stadt. Ziel R1 bleibt 20
+- [ ] 20.12.: Straßen brauchen Enden → „Stadttor und Straßenende“: 3 Stadt-Tore (Straße endet an der Stadt), 2 Straßenenden statt 2 Geraden. Push OK
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)

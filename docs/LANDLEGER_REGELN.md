@@ -47,16 +47,17 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 - „Berührt“ heißt: Ein Nebelfeld grenzt an ein Plättchen des offenen Gebiets.
 
 ## Startbeutel ✅
-30 Grundplättchen in 8 Sorten + 4 Sondersteine = 34.
+30 Grundplättchen in 9 Sorten + 4 Sondersteine = 34. (Änderung 20.12., Besitzer: „Stadttor und Straßenende“, damit Straßen schließen können.)
 | Sorte | Kanten (oben, rechts, unten, links) | Anzahl |
 |---|---|---|
 | Stadt-Ende | Stadt, Wald, Wald, Wald | 6 (2 davon mit Banner) |
 | Stadt-Ecke | Stadt, Stadt, Wald, Wald | 4 (1 davon mit Banner) |
 | Stadt-Gang | Stadt, Wald, Stadt, Wald | 3 |
 | Stadt-Mitte | Stadt, Stadt, Wald, Stadt | 3 |
-| Straße gerade | Wald, Straße, Wald, Straße | 5 |
+| Straße gerade | Wald, Straße, Wald, Straße | 3 |
+| Straßenende | Wald, Wald, Straße, Wald | 2 |
 | Straße Kurve | Wald, Straße, Straße, Wald | 4 |
-| Stadt mit Straße | Stadt, Straße, Wald, Straße | 3 |
+| Stadt-Tor (Straße endet an der Stadt) | Stadt, Wald, Straße, Wald | 3 |
 | Wald | Wald, Wald, Wald, Wald | 2 |
 | Glocke | Stadt, Wald, Wald, Wald, mit Glocke | 1 |
 | Wegkreuz | Wald, Straße, Straße, Straße | 1 |
@@ -68,3 +69,4 @@ Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sonderste
 - Passt nichts: trotzdem legen, egal wo (freies Feld ohne Nebel). Nicht passende Kanten sind verbaut: rote Kante, Plättchen mit rotem ✕.
 - Bestätigt „so lassen“: Nebel-Hälfte abgerundet, Drehen durch Tippen, Reserve-Frage nur bei leerer Reserve, keine Schätze in der Mitte und auf den ersten 12 Nebelfeldern, Shop mit allen Sorten inkl. Sondersteinen, Sturm-Drehung zufällig, Joker neben Joker passt.
 - Ziel Region 1 bleibt 20.
+- Straßen-Beispiel: Stadt-Tor – Gerade – Gerade – Stadt-Tor = Straße aus 4 = **4**. Startplättchen: Stadt-Tor.
