@@ -1,119 +1,119 @@
 import { describe, it, expect } from 'vitest';
-import { emptyGrid, fire, totalHeat, Grid, PartType, goldFor, SOURCE_ROW, STAGES, updateRecord } from '../src/core';
+import { Board, PartType, evaluate, totalHeat, goldFor, STAGES, updateRecord, emptyBoard } from '../src/core';
 
-const put = (g: Grid, x: number, y: number, type: PartType, rot: 0 | 1 = 0) => { g[y][x] = { type, rot }; };
+const v1 = (...parts: (PartType | null)[]): Board => {
+  const b = emptyBoard('v1');
+  parts.forEach((p, i) => { b.cells[i] = p; });
+  return b;
+};
+/** V3: 4×4, Zeilen als Arrays */
+const v3 = (rows: (PartType | null)[][]): Board => {
+  const b = emptyBoard('v3');
+  rows.forEach((r, y) => r.forEach((p, x) => { b.cells[y * 4 + x] = p; }));
+  return b;
+};
 
-describe('Bestätigte Zahlenbeispiele (Besitzer 20.12.)', () => {
-  it('8 / 16 / 96 = 120, Hitze 85', () => {
-    const g = emptyGrid(5);
-    put(g, 0, SOURCE_ROW, 'verstaerker');
-    const z1 = fire(g);
-    expect(z1.score).toBe(8); expect(z1.heat).toBe(10);
-    put(g, 1, SOURCE_ROW, 'kondensator');
-    const z2 = fire(g);
-    expect(z2.score).toBe(16); expect(z2.heat).toBe(30);
-    put(g, 2, SOURCE_ROW, 'kondensator');
-    put(g, 3, SOURCE_ROW, 'ueberlader');
-    const z3 = fire(g);
-    expect(z3.score).toBe(96); expect(z3.heat).toBe(85);
+describe('V1 Leiste', () => {
+  it('bestätigte Rechnung 8 / 16 / 96 = 120, Hitze 85', () => {
+    const z1 = evaluate('v1', v1('verstaerker'));
+    const z2 = evaluate('v1', v1('verstaerker', 'kondensator'));
+    const z3 = evaluate('v1', v1('verstaerker', 'kondensator', 'kondensator', 'ueberlader'));
+    expect([z1.score, z2.score, z3.score]).toEqual([8, 16, 96]);
+    expect(z3.heat).toBe(85);
     expect(z1.score + z2.score + z3.score).toBe(120);
   });
-
-  it('Gier-Moment: noch ein Kondensator → 192 Energie, aber Hitze 105 → 0', () => {
-    const g = emptyGrid(5);
-    (['verstaerker', 'kondensator', 'kondensator', 'ueberlader', 'kondensator'] as PartType[])
-      .forEach((t, i) => put(g, i, SOURCE_ROW, t));
-    const z = fire(g);
-    expect(z.energy).toBe(192); expect(z.heat).toBe(105);
-    expect(z.meltdown).toBe(true); expect(z.score).toBe(0);
+  it('Beispiel aus der Auswahl: 5 → +3 → ×2 → +3 → ×3 = 57', () => {
+    expect(evaluate('v1', v1('verstaerker', 'kondensator', 'verstaerker', 'ueberlader')).energy).toBe(57);
   });
-
-  it('Hitze genau 100 ist erlaubt, 101 ist Kernschmelze', () => {
-    const g = emptyGrid(5);
-    // 10 Verstärker-Hitze ... baue genau 100: 5 Kondensatoren = 100
-    for (let i = 0; i < 5; i++) put(g, i, SOURCE_ROW, 'kondensator');
-    expect(fire(g).heat).toBe(100);
-    expect(fire(g).meltdown).toBe(false);
-    expect(fire(g).score).toBe(160);
-    put(g, 0, 0, 'leerlauf'); // +5 → 105
-    expect(fire(g).meltdown).toBe(true);
-    const g2 = emptyGrid(5);
-    for (let i = 0; i < 5; i++) put(g2, i, SOURCE_ROW, 'kondensator');
-    expect(fire(g2, 100, 1).heat).toBe(101);
-    expect(fire(g2, 100, 1).score).toBe(0);
+  it('leere Plätze werden übersprungen', () => {
+    expect(evaluate('v1', v1(null, 'verstaerker', null, 'kondensator')).energy).toBe(16);
   });
-
-  it('Splitter: 16 → Weg A Kondensator 32, Weg B Verstärker 19 = 51', () => {
-    const g = emptyGrid(5);
-    put(g, 0, SOURCE_ROW, 'verstaerker');
-    put(g, 1, SOURCE_ROW, 'kondensator');
-    put(g, 2, SOURCE_ROW, 'splitter', 0); // Abzweig nach oben
-    put(g, 3, SOURCE_ROW, 'kondensator');
-    put(g, 2, SOURCE_ROW - 1, 'verstaerker');
-    const z = fire(g);
-    expect(z.outputs.sort((a, b) => a - b)).toEqual([19, 32]);
-    expect(z.energy).toBe(51);
+  it('Echo (Spiegel) wiederholt das Teil davor: +3, ×2, Echo → 32', () => {
+    expect(evaluate('v1', v1('verstaerker', 'kondensator', 'spiegel')).energy).toBe(32);
   });
-
-  it('Sammler nach 4 durchlaufenen Teilen gibt +4', () => {
-    const g = emptyGrid(5);
-    (['verstaerker', 'leerlauf', 'leerlauf', 'leerlauf', 'sammler'] as PartType[])
-      .forEach((t, i) => put(g, i, SOURCE_ROW, t));
-    expect(fire(g).energy).toBe(8 + 4);
+  it('Echo ganz vorne zählt nicht', () => {
+    const r = evaluate('v1', v1('spiegel', 'verstaerker'));
+    expect(r.energy).toBe(8); expect(r.state[0]).toBe('dead');
   });
-});
-
-describe('Weitere Regeln', () => {
-  it('Hitze zählt auch Teile außerhalb des Wegs', () => {
-    const g = emptyGrid(5);
-    put(g, 0, 0, 'lecktank');
-    expect(fire(g).heat).toBe(15);
-    expect(fire(g).energy).toBe(5);
+  it('Gabel (Splitter): danach wirken Plus-Teile doppelt: 5, Gabel, +3, +3 → 17', () => {
+    expect(evaluate('v1', v1('splitter', 'verstaerker', 'verstaerker')).energy).toBe(17);
   });
-  it('Isolator kühlt jedes Nachbarteil um 5', () => {
-    const g = emptyGrid(5);
-    put(g, 1, 1, 'isolator'); put(g, 0, 1, 'kondensator'); put(g, 2, 1, 'kondensator');
-    expect(totalHeat(g)).toBe(30);
+  it('Gabel ohne Plus-Teil danach zählt nicht', () => {
+    expect(evaluate('v1', v1('verstaerker', 'splitter', 'kondensator')).state[1]).toBe('dead');
   });
-  it('Spiegel "/" lenkt nach oben, Strang verlässt das Raster oben', () => {
-    const g = emptyGrid(5);
-    put(g, 1, SOURCE_ROW, 'spiegel', 0); put(g, 1, 0, 'kondensator');
-    expect(fire(g).energy).toBe(10);
+  it('Sammler +1 je Teil davor: 3 Teile davor → +3', () => {
+    expect(evaluate('v1', v1('leerlauf', 'leerlauf', 'verstaerker', 'sammler')).energy).toBe(5 + 3 + 3);
   });
-  it('Kühler: −2 Impuls, −15 Hitze', () => {
-    const g = emptyGrid(5);
-    put(g, 0, SOURCE_ROW, 'kondensator'); put(g, 1, SOURCE_ROW, 'kuehler');
-    const z = fire(g);
-    expect(z.energy).toBe(8); expect(z.heat).toBe(5);
+  it('Nieten zählen nicht, sind aber heiß', () => {
+    const r = evaluate('v1', v1('lecktank', 'verstaerker'));
+    expect(r.state[0]).toBe('dead'); expect(r.heat).toBe(25);
   });
-  it('Gold: 5 + 1 je volle 10 über dem Ziel', () => {
-    expect(goldFor(120, 100)).toBe(7);
-    expect(goldFor(100, 100)).toBe(5);
+  it('Isolator kühlt die Nachbarn links und rechts', () => {
+    const b = v1('kondensator', 'isolator', 'kondensator');
+    expect(totalHeat(b)).toBe(30);
+    expect(evaluate('v1', b).state[1]).toBe('cools');
+  });
+  it('Gier-Moment: noch ein Kondensator → 192, Hitze 105 → 0', () => {
+    const r = evaluate('v1', v1('verstaerker', 'kondensator', 'kondensator', 'ueberlader', 'kondensator'));
+    expect(r.energy).toBe(192); expect(r.heat).toBe(105); expect(r.score).toBe(0);
+  });
+  it('Hitze genau 100 erlaubt, ab 101 Kernschmelze', () => {
+    const b = v1('kondensator', 'kondensator', 'kondensator', 'kondensator', 'kondensator');
+    expect(evaluate('v1', b).heat).toBe(100); expect(evaluate('v1', b).meltdown).toBe(false);
+    b.cells[5] = 'leerlauf';
+    expect(evaluate('v1', b).meltdown).toBe(true);
+  });
+  it('Minus erlaubt: 5 → 3 → 1 → −1', () => {
+    expect(evaluate('v1', v1('kuehler', 'kuehler', 'kuehler')).energy).toBe(-1);
   });
 });
 
-describe('Entscheidungen 20.12.', () => {
-  it('Run: 3 Schichten + Boss (Ziele 30/60/100, Boss 100 bei Hitze 70)', () => {
+describe('V3 Nachbarn', () => {
+  it('Beispiel aus der Auswahl: Kondensator zwischen 2 Verstärkern → 5 + 6 + 6 = 17', () => {
+    const r = evaluate('v3', v3([['verstaerker', 'kondensator', 'verstaerker']]));
+    expect(r.energy).toBe(17);
+    expect(r.state.slice(0, 3)).toEqual(['counts', 'counts', 'counts']);
+  });
+  it('Überlader mit 4 Verstärkern ringsum → 5 + 4 × 9 = 41', () => {
+    const r = evaluate('v3', v3([
+      [null, 'verstaerker', null],
+      ['verstaerker', 'ueberlader', 'verstaerker'],
+      [null, 'verstaerker', null],
+    ]));
+    expect(r.energy).toBe(41);
+  });
+  it('Kondensator ohne Energie-Nachbarn zählt nicht', () => {
+    const r = evaluate('v3', v3([['kondensator', null, 'verstaerker']]));
+    expect(r.state[0]).toBe('dead'); expect(r.energy).toBe(8);
+  });
+  it('Splitter gibt jedem Nachbarn +2: Verstärker neben Splitter = 5', () => {
+    expect(evaluate('v3', v3([['verstaerker', 'splitter']])).energy).toBe(5 + 5);
+  });
+  it('Spiegel kopiert den stärksten Nachbarn: neben Verstärker = 3', () => {
+    expect(evaluate('v3', v3([['verstaerker', 'spiegel']])).energy).toBe(5 + 3 + 3);
+  });
+  it('Sammler +1 je Nachbarteil: 3 Nachbarn → 3', () => {
+    const r = evaluate('v3', v3([
+      [null, 'leerlauf', null],
+      ['leerlauf', 'sammler', 'leerlauf'],
+    ]));
+    expect(r.energy).toBe(5 + 3);
+  });
+  it('Multiplikatoren stapeln: Verstärker zwischen Kondensator und Überlader → 3 × 2 × 3 = 18', () => {
+    expect(evaluate('v3', v3([['kondensator', 'verstaerker', 'ueberlader']])).energy).toBe(5 + 18);
+  });
+});
+
+describe('Run', () => {
+  it('3 Schichten + Boss (30/60/100, Boss 100 bei Hitze 70)', () => {
     expect(STAGES.map(s => s.target)).toEqual([30, 60, 100, 100]);
     expect(STAGES[3]).toMatchObject({ heatLimit: 70, boss: 'inspektor' });
   });
-  it('Minus erlaubt: 5 → 3 → 1 → −1', () => {
-    const g = emptyGrid(5);
-    for (let i = 0; i < 3; i++) put(g, i, SOURCE_ROW, 'kuehler');
-    expect(fire(g).energy).toBe(-1);
+  it('Gold: 5 + 1 je volle 10 über dem Ziel', () => {
+    expect(goldFor(120, 100)).toBe(7); expect(goldFor(100, 100)).toBe(5);
   });
-});
-
-describe('Rekord (dieser Run)', () => {
-  it('höchste Einzelzündung zählt', () => {
+  it('Rekord: Kernschmelze zählt 0 und ersetzt keinen Rekord', () => {
     expect([8, 16, 96].reduce(updateRecord, 0)).toBe(96);
-  });
-  it('Kernschmelze zählt 0 und ersetzt keinen Rekord', () => {
-    const g = emptyGrid(5);
-    (['verstaerker', 'kondensator', 'kondensator', 'ueberlader', 'kondensator'] as PartType[])
-      .forEach((t, i) => put(g, i, SOURCE_ROW, t));
-    const melt = fire(g).score;
-    expect(melt).toBe(0);
-    expect(updateRecord(96, melt)).toBe(96);
+    expect(updateRecord(96, 0)).toBe(96);
   });
 });

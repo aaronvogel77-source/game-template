@@ -12,7 +12,8 @@ button { background: #2e3440; color: #fff; border: 0; border-radius: 6px; paddin
 button:disabled { opacity: .35; }
 button.big { font-size: 18px; padding: 14px 22px; background: #3b6fd6; width: 100%; }
 button.fire { background: #d6553b; font-weight: bold; }
-.top { display: flex; justify-content: flex-end; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.vtag { font-size: 12px; color: #9aa0a6; }
 .lang { padding: 4px 8px; font-size: 12px; }
 .hud { display: flex; flex-direction: column; gap: 2px; text-align: center; }
 .boss { color: #ffb347; font-size: 13px; }
@@ -45,3 +46,14 @@ button.fire { background: #d6553b; font-weight: bold; }
 .rm { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .rm .chip { padding: 6px 8px; }
 .goal { border-left: 4px solid #5ad67a; }
+
+.board { display: grid; gap: 4px; width: 100%; max-width: 360px; margin: 0 auto; }
+.board.v1 { gap: 3px; }
+.board .c { aspect-ratio: 1; background: #262a32; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; position: relative; }
+.board.v1 .c { font-size: 15px; }
+.c.dead { filter: grayscale(1) brightness(.6); }
+.c .tag { font-size: 9px; font-weight: normal; line-height: 1.1; text-align: center; }
+.flow { text-align: center; font-size: 12px; color: #5ad67a; margin-bottom: 4px; }
+.vchoose { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.vchoose button { text-align: left; }
+.vchoose button.sel { outline: 3px solid #5ad67a; }

@@ -1,126 +1,156 @@
-// Reaktor – Kernregeln. Reines, deterministisches Modul ohne Oberfläche.
+// Reaktor – Kernregeln (v0.3). Reines, deterministisches Modul ohne Oberfläche.
+// Zwei Varianten zum Vergleich (Wahl des Besitzers 20.12.):
+//   V1 „Leiste“:   Der Impuls läuft von links nach rechts durch ALLE Teile der Leiste.
+//   V3 „Nachbarn“: Kein Weg. Jedes Teil ist eine Zelle im Raster und wirkt auf seine Nachbarn.
 // Jede Regel hier steht 1:1 im Regeltext (texts.ts). Keine versteckten Werte.
 
 export type PartType =
   | 'verstaerker' | 'kondensator' | 'ueberlader' | 'spiegel' | 'kuehler'
   | 'splitter' | 'sammler' | 'isolator' | 'leerlauf' | 'lecktank';
 
-export type Dir = 0 | 1 | 2 | 3; // 0 rechts, 1 unten, 2 links, 3 oben
-export const DX = [1, 0, -1, 0];
-export const DY = [0, 1, 0, -1];
+export type Variant = 'v1' | 'v3';
 
-export interface Part {
-  type: PartType;
-  /** Spiegel: 0 = "/", 1 = "\" · Splitter: 0 = Abzweig nach links (gegen Uhrzeiger), 1 = nach rechts */
-  rot: 0 | 1;
-}
-
-export interface PartDef {
-  heat: number;
-  rotatable: boolean;
-  /** Wirkung auf den Impuls, `passed` = Zahl der Teile, die dieser Strang vorher durchlaufen hat */
-  apply?: (v: number, passed: number) => number;
-}
-
-export const PARTS: Record<PartType, PartDef> = {
-  verstaerker: { heat: 10, rotatable: false, apply: v => v + 3 },
-  kondensator: { heat: 20, rotatable: false, apply: v => v * 2 },
-  ueberlader: { heat: 35, rotatable: false, apply: v => v * 3 },
-  spiegel: { heat: 0, rotatable: true },
-  kuehler: { heat: -15, rotatable: false, apply: v => v - 2 },
-  splitter: { heat: 15, rotatable: true },
-  sammler: { heat: 10, rotatable: false, apply: (v, passed) => v + passed },
-  isolator: { heat: 0, rotatable: false },
-  leerlauf: { heat: 5, rotatable: false },
-  lecktank: { heat: 15, rotatable: false },
+/** Hitze je Teil (beide Varianten gleich, bestätigt 20.12.). */
+export const HEAT: Record<PartType, number> = {
+  verstaerker: 10, kondensator: 20, ueberlader: 35, spiegel: 0, kuehler: -15,
+  splitter: 15, sammler: 10, isolator: 0, leerlauf: 5, lecktank: 15,
 };
 
 export const START_VALUE = 5;
 export const ISOLATOR_COOLING = 5;
-export const COLS = 5;
-export const SOURCE_ROW = 2;
 
-export type Grid = (Part | null)[][]; // grid[y][x]
+export interface Board { w: number; h: number; cells: (PartType | null)[] }
 
-export function emptyGrid(rows: number, cols = COLS): Grid {
-  return Array.from({ length: rows }, () => Array.from({ length: cols }, () => null));
+export function emptyBoard(variant: Variant): Board {
+  return variant === 'v1' ? { w: 8, h: 1, cells: Array(8).fill(null) } : { w: 4, h: 4, cells: Array(16).fill(null) };
 }
 
-/** Hitze = Summe der Hitze aller verbauten Teile, Isolator kühlt jedes Nachbarteil (4 Richtungen) um 5. Nie unter 0. */
-export function totalHeat(grid: Grid, offset = 0): number {
+/** Nachbarn: V1 links/rechts in der Leiste, V3 oben/unten/links/rechts. Leere Felder zählen nicht. */
+export function neighbors(b: Board, i: number): number[] {
+  const x = i % b.w, y = Math.floor(i / b.w);
+  const out: number[] = [];
+  const add = (nx: number, ny: number) => {
+    if (nx < 0 || ny < 0 || nx >= b.w || ny >= b.h) return;
+    const j = ny * b.w + nx;
+    if (b.cells[j]) out.push(j);
+  };
+  add(x - 1, y); add(x + 1, y); add(x, y - 1); add(x, y + 1);
+  return out;
+}
+
+/** Hitze = Summe aller Teile. Ein Isolator kühlt jedes Nachbarteil um 5. Die Hitze fällt nie unter 0. */
+export function totalHeat(b: Board): number {
   let h = 0;
-  for (let y = 0; y < grid.length; y++) {
-    for (let x = 0; x < grid[y].length; x++) {
-      const p = grid[y][x];
-      if (!p) continue;
-      h += PARTS[p.type].heat;
-      if (p.type === 'isolator') {
-        for (let d = 0; d < 4; d++) {
-          const n = grid[y + DY[d]]?.[x + DX[d]];
-          if (n) h -= ISOLATOR_COOLING;
-        }
-      }
-    }
-  }
-  return Math.max(0, h + offset);
+  b.cells.forEach((p, i) => {
+    if (!p) return;
+    h += HEAT[p];
+    if (p === 'isolator') h -= ISOLATOR_COOLING * neighbors(b, i).length;
+  });
+  return Math.max(0, h);
 }
 
-export interface Step { x: number; y: number; type: PartType; before: number; after: number; branch: number }
-export interface Fire {
+export type CellState = 'counts' | 'cools' | 'dead';
+export interface Step { i: number; text: string }
+export interface Result {
+  energy: number; heat: number; meltdown: boolean; score: number;
   steps: Step[];
-  /** Werte der Stränge, die das Raster verlassen */
-  outputs: number[];
-  energy: number;
-  heat: number;
-  meltdown: boolean;
-  score: number;
+  /** Für jedes Feld: zählt es, kühlt es nur, oder hat es keine Wirkung? */
+  state: (CellState | null)[];
 }
 
-function mirror(dir: Dir, rot: 0 | 1): Dir {
-  // "/" : rechts→oben, oben→rechts, links→unten, unten→links
-  if (rot === 0) return ([3, 2, 1, 0] as Dir[])[dir];
-  // "\" : rechts→unten, unten→rechts, links→oben, oben→links
-  return ([1, 0, 3, 2] as Dir[])[dir];
-}
+// ---------- V1: Leiste ----------
+type Effect = (v: number, g: number, passed: number) => number;
+const V1_EFFECT: Partial<Record<PartType, Effect>> = {
+  verstaerker: (v, g) => v + 3 * g,
+  kondensator: v => v * 2,
+  ueberlader: v => v * 3,
+  kuehler: v => v - 2,
+  sammler: (v, g, passed) => v + passed * g,
+};
 
-/** Impuls startet links in der Quellreihe mit Wert 5 und läuft nach rechts. */
-export function fire(grid: Grid, heatLimit = 100, heatOffset = 0): Fire {
+export function evalV1(b: Board): { energy: number; steps: Step[]; state: (CellState | null)[] } {
+  let v = START_VALUE, g = 1, passed = 0;
+  let prev: { type: PartType } | null = null;
   const steps: Step[] = [];
-  const outputs: number[] = [];
-  let branchId = 0;
-  const queue: { x: number; y: number; dir: Dir; v: number; passed: number; branch: number; seen: Set<string> }[] = [
-    { x: 0, y: SOURCE_ROW, dir: 0, v: START_VALUE, passed: 0, branch: 0, seen: new Set() },
-  ];
-  let guard = 0;
-  while (queue.length && guard++ < 1000) {
-    const b = queue.shift()!;
-    let { x, y, dir, v, passed } = b;
-    while (true) {
-      if (y < 0 || y >= grid.length || x < 0 || x >= grid[0].length) { outputs.push(v); break; }
-      const key = `${x},${y},${dir}`;
-      if (b.seen.has(key)) break; // Endlosschleife: Strang zählt 0
-      b.seen.add(key);
-      const p = grid[y][x];
-      if (p) {
-        const def = PARTS[p.type];
-        const before = v;
-        if (def.apply) v = def.apply(v, passed);
-        steps.push({ x, y, type: p.type, before, after: v, branch: b.branch });
-        passed++;
-        if (p.type === 'spiegel') dir = mirror(dir, p.rot);
-        if (p.type === 'splitter') {
-          const turn = (p.rot === 0 ? (dir + 3) % 4 : (dir + 1) % 4) as Dir;
-          const nb = ++branchId;
-          queue.push({ x: x + DX[turn], y: y + DY[turn], dir: turn, v, passed, branch: nb, seen: new Set(b.seen) });
-        }
-      }
-      x += DX[dir]; y += DY[dir];
+  const state: (CellState | null)[] = b.cells.map(p => (p ? 'dead' : null));
+  const applyPart = (t: PartType, i: number, label: string): boolean => {
+    const before = v;
+    if (t === 'splitter') {
+      g *= 2;
+      steps.push({ i, text: `${label}: Plus-Teile ab jetzt ×${g}` });
+      return true;
     }
-  }
-  const energy = outputs.reduce((a, c) => a + c, 0);
-  const heat = totalHeat(grid, heatOffset);
+    const eff = V1_EFFECT[t];
+    if (!eff) return false;
+    v = eff(v, g, passed);
+    steps.push({ i, text: `${label}: ${before} → ${v}` });
+    return v !== before;
+  };
+  b.cells.forEach((p, i) => {
+    if (!p) return;
+    let counted = false;
+    if (p === 'spiegel') {
+      if (prev) counted = applyPart(prev.type, i, `Echo (${prev.type})`);
+      else steps.push({ i, text: 'Echo: kein Teil davor' });
+    } else if (V1_EFFECT[p] || p === 'splitter') {
+      counted = applyPart(p, i, p);
+      prev = { type: p };
+    }
+    if (p === 'splitter') {
+      // Gabel zählt nur, wenn danach noch ein Plus-Teil kommt.
+      counted = b.cells.slice(i + 1).some(q => q === 'verstaerker' || q === 'sammler' || q === 'spiegel');
+    }
+    state[i] = counted ? 'counts' : p === 'isolator' && neighbors(b, i).length ? 'cools' : 'dead';
+    passed++;
+  });
+  return { energy: v, steps, state };
+}
+
+// ---------- V3: Nachbarn ----------
+const MULT: Partial<Record<PartType, number>> = { kondensator: 2, ueberlader: 3 };
+const ENERGY_TYPES: PartType[] = ['verstaerker', 'sammler', 'spiegel', 'kuehler'];
+
+function baseV3(b: Board, i: number): number {
+  const p = b.cells[i];
+  if (p === 'verstaerker') return 3;
+  if (p === 'sammler') return neighbors(b, i).length;
+  if (p === 'kuehler') return -2;
+  return 0;
+}
+
+export function evalV3(b: Board): { energy: number; steps: Step[]; state: (CellState | null)[] } {
+  const steps: Step[] = [];
+  const state: (CellState | null)[] = b.cells.map(p => (p ? 'dead' : null));
+  let energy = START_VALUE;
+  b.cells.forEach((p, i) => {
+    if (!p || !ENERGY_TYPES.includes(p)) return;
+    const nb = neighbors(b, i);
+    let base = p === 'spiegel'
+      ? Math.max(0, ...nb.map(j => (b.cells[j] === 'spiegel' ? 0 : baseV3(b, j))))
+      : baseV3(b, i);
+    const splitBonus = 2 * nb.filter(j => b.cells[j] === 'splitter').length;
+    base += splitBonus;
+    const mults = nb.map(j => MULT[b.cells[j]!]).filter((m): m is number => !!m);
+    const e = mults.reduce((a, m) => a * m, base);
+    energy += e;
+    const multTxt = mults.length ? ` × ${mults.join(' × ')}` : '';
+    steps.push({ i, text: `${p}: ${base}${multTxt} = ${e}` });
+    if (e !== 0) {
+      state[i] = 'counts';
+      nb.forEach(j => { const q = b.cells[j]; if (q && (MULT[q] || q === 'splitter') && base !== 0) state[j] = 'counts'; });
+    }
+  });
+  b.cells.forEach((p, i) => {
+    if (p === 'isolator' && neighbors(b, i).length) state[i] = 'cools';
+  });
+  return { energy, steps, state };
+}
+
+export function evaluate(variant: Variant, b: Board, heatLimit = 100): Result {
+  const r = variant === 'v1' ? evalV1(b) : evalV3(b);
+  const heat = totalHeat(b);
   const meltdown = heat > heatLimit;
-  return { steps, outputs, energy, heat, meltdown, score: meltdown ? 0 : energy };
+  return { ...r, heat, meltdown, score: meltdown ? 0 : r.energy };
 }
 
 // ---------- Zufall (Seed) ----------
@@ -143,8 +173,16 @@ export const STAGES: Stage[] = [
   { target: 100, heatLimit: 70, boss: 'inspektor' },
 ];
 export const IGNITIONS = 3;
-export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_ROW = 8;
+export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_GROW = 8;
+export const MAX_W_V1 = 12, MAX_H_V3 = 6;
 export const SHOP_TYPES: PartType[] = ['verstaerker', 'kondensator', 'ueberlader', 'spiegel', 'kuehler', 'splitter', 'sammler', 'isolator'];
+
+/** Platz kaufen: V1 Leiste +1 Platz (max. 12), V3 Raster +1 Reihe (max. 6). */
+export function grow(variant: Variant, b: Board): Board {
+  if (variant === 'v1') return { w: b.w + 1, h: 1, cells: [...b.cells, null] };
+  return { w: b.w, h: b.h + 1, cells: [...b.cells, ...Array(b.w).fill(null)] };
+}
+export const canGrow = (variant: Variant, b: Board) => (variant === 'v1' ? b.w < MAX_W_V1 : b.h < MAX_H_V3);
 
 /** Gold nach geschaffter Schicht: 5 + 1 je volle 10 Punkte über dem Ziel. */
 export function goldFor(score: number, target: number): number {
