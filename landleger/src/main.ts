@@ -2,13 +2,14 @@ import './style.css';
 import {
   Board, Tile, Kind, emptyBoard, canPlace, canForce, blockedEdges, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
   startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
-  goldFor, QUESTS, QuestId, questDone, afterPlace, bannerTargets, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
+  goldFor, QUESTS, QuestId, questDone, afterPlace, bannerTargets, Variant, fogAdvances, previewPoints, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
 import { TEXT, KIND_TEXT, Lang } from './texts';
 
 const params = new URLSearchParams(location.search);
 const fixedSeed = Number(params.get('seed')) || 0;
 const rich = params.get('rich') === '1';
+const variant: Variant = params.get('variant') === 'b' ? 'b' : params.get('variant') === 'c' ? 'c' : 'a';
 let lang: Lang = params.get('lang') === 'en' ? 'en' : 'de';
 const T = () => TEXT[lang];
 const K = (k: Kind) => KIND_TEXT[lang][k];
@@ -29,7 +30,7 @@ interface State {
 function newRun(): State {
   const seed = fixedSeed || Math.floor(Math.random() * 1e6) + 1;
   const s: State = {
-    screen: 'start', seed, rand: rng(seed), nextId: 1000, bag: startBag(), region: 0, move: 1, board: emptyBoard(),
+    screen: 'start', seed, rand: rng(seed), nextId: 1000, bag: startBag(variant), region: 0, move: 1, board: emptyBoard(),
     scored: new Set(), wk: new Map(), score: 0, gold: rich ? 99 : 0, questsDone: new Set(), roadsClosed: 0, cityByMove6: false,
     choices: [], sel: 0, reserve: null, leftovers: null, bannerPick: false, bannerPlace: false, log: [], flash: new Set(), won: false, offers: [], bought: [],
   };
@@ -136,7 +137,7 @@ function pickBanner(kind: Kind) {
 }
 
 function endMove() {
-  advanceFog(S.board);
+  if (fogAdvances(variant, S.move)) advanceFog(S.board);
   S.move++;
   if (S.move > MOVES) { endRegion(); return; }
   drawChoices();
@@ -180,8 +181,9 @@ function boardHtml() {
   const nf = nextFog(S.board);
   return `<div class="board">${S.board.cells.map((tl, i) => {
     const cls = ['c', S.board.fog[i] ? 'fog' : '', i === nf ? 'nextfog' : '', legal.has(i) ? 'legal' : '', S.flash.has(i) ? 'flash' : ''].join(' ');
+    const pv = legal.has(i) && !S.bannerPlace && cur() ? previewPoints(S.board, cur()!.tile, i, S.scored, S.wk) : 0;
     const inner = tl ? tileHtml(tl, undefined, blockedEdges(S.board, i)) : S.board.fog[i] ? '' : S.board.treasure[i] ? '<b class="tre">?</b>' : '';
-    return `<div class="${cls}" data-a="cell" data-i="${i}">${inner}${i === nf ? '<span class="nf">☁</span>' : ''}</div>`;
+    return `<div class="${cls}" data-a="cell" data-i="${i}">${inner}${i === nf ? '<span class="nf">☁</span>' : ''}${pv > 0 ? `<span class="pv">+${pv}</span>` : ''}</div>`;
   }).join('')}</div>`;
 }
 
@@ -193,7 +195,7 @@ function bagCounts() {
 
 function render() {
   const t = T();
-  let h = `<div class="top"><span class="vtag">${S.screen !== 'start' ? `seed ${S.seed}` : ''}</span><button class="lang" data-a="lang">${t.lang}</button></div>`;
+  let h = `<div class="top"><span class="vtag">${S.screen !== 'start' ? `seed ${S.seed} · ${t.variantName[variant]}` : ''}</span><button class="lang" data-a="lang">${t.lang}</button></div>`;
   if (S.screen === 'start') {
     h += `<div class="screen center"><h1>${t.title}</h1><p class="muted">${t.subtitle}</p>
       <button class="big" data-a="start">${t.start}</button>
@@ -201,7 +203,7 @@ function render() {
       <div class="card"><h2>${t.rulesTitle}</h2><ol>${t.rules.map(r => `<li>${r}</li>`).join('')}</ol></div>
       <div class="card"><h2>${t.questsTitle}</h2><ul>${QUESTS.map(q => `<li>${t.quests[q]}</li>`).join('')}</ul></div>
       <div class="card"><h2>${t.specialsTitle}</h2><ul>${SPECIAL.map(k => `<li><b>${K(k).name}</b>: ${K(k).rule}</li>`).join('')}</ul></div>
-      <p class="muted small">seed=${S.seed}${rich ? ' · rich' : ''}</p></div>`;
+      <p class="muted small">${t.variantName[variant]} · ${t.variantHint}</p><p class="muted small">seed=${S.seed}${rich ? ' · rich' : ''}</p></div>`;
   } else if (S.screen === 'play') {
     const rd = regionDef();
     const c = cur();

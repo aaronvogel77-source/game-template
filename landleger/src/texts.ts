@@ -35,7 +35,7 @@ const de = {
   reserve: 'Reserve',
   rotate: 'Drehen ↻',
   locked: 'Sturm: fest gedreht',
-  placeHint: 'Grün umrandete Felder passen. Tippe darauf.',
+  placeHint: 'Grün umrandete Felder passen. „+8“ zeigt die Punkte, die dort sofort fallen. Tippe darauf.',
   noPlace: 'In dieser Drehung passt es nirgends. Dreh es oder wähle das andere.',
   force: 'Nichts passt: Du musst trotzdem legen – auf ein beliebiges freies Feld. Nicht passende Kanten verbauen das Gebiet.',
   keepTitle: 'Ein übriges Plättchen in die Reserve legen?',
@@ -58,6 +58,8 @@ const de = {
   addBanner: (p: number) => `Banner aufkleben (${p} Gold)`,
   runWon: 'Run gewonnen!', again: 'Neuer Run', lang: 'English',
   openZero: 'Offene Gebiete zählen 0.',
+  variantName: { a: 'Variante a (Stand v0.1)', b: 'Variante b: kleine Städte', c: 'Variante c: langsamer Nebel' } as Record<'a' | 'b' | 'c', string>,
+  variantHint: 'Wechseln über die Adresse: ?variant=a, ?variant=b oder ?variant=c. b: Stadt-Ende 10, Ecke 2, Gang 1, Mitte 3. c: Nebel rückt nur jeden 2. Zug vor.',
 };
 
 const en: typeof de = {
@@ -93,7 +95,7 @@ const en: typeof de = {
   reserve: 'Reserve',
   rotate: 'Rotate ↻',
   locked: 'Storm: rotation locked',
-  placeHint: 'Green-outlined cells fit. Tap one.',
+  placeHint: 'Green-outlined cells fit. “+8” shows the points you would score there at once. Tap one.',
   noPlace: 'Fits nowhere in this rotation. Rotate it or choose the other.',
   force: 'Nothing fits: you must still place – on any free cell. Mismatched edges block that area.',
   keepTitle: 'Keep a leftover tile in the reserve?',
@@ -116,6 +118,8 @@ const en: typeof de = {
   addBanner: p => `Add a banner (${p} gold)`,
   runWon: 'Run won!', again: 'New run', lang: 'Deutsch',
   openZero: 'Open areas score 0.',
+  variantName: { a: 'Variant a (v0.1)', b: 'Variant b: small cities', c: 'Variant c: slow fog' },
+  variantHint: 'Switch via the address: ?variant=a, ?variant=b or ?variant=c. b: city end 10, corner 2, passage 1, centre 3. c: fog advances only every 2nd move.',
 };
 
 export const TEXT: Record<Lang, typeof de> = { de, en };

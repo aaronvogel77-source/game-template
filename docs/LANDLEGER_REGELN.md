@@ -70,3 +70,10 @@ Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sonderste
 - Bestätigt „so lassen“: Nebel-Hälfte abgerundet, Drehen durch Tippen, Reserve-Frage nur bei leerer Reserve, keine Schätze in der Mitte und auf den ersten 12 Nebelfeldern, Shop mit allen Sorten inkl. Sondersteinen, Sturm-Drehung zufällig, Joker neben Joker passt.
 - Ziel Region 1 bleibt 20.
 - Straßen-Beispiel: Stadt-Tor – Gerade – Gerade – Stadt-Tor = Straße aus 4 = **4**. Startplättchen: Stadt-Tor.
+
+## Nach Spaß-Tor 3 (Note 3) – Varianten zum Vergleich ✅ (Besitzer 20.12.)
+- `?variant=a`: Stand v0.1.
+- `?variant=b` „Kleine Städte“: Stadt-Ende 6 → 10, Stadt-Ecke 4 → 2, Stadt-Gang 3 → 1, Stadt-Mitte bleibt 3, weiter 34. Damit stehen 14 Abschluss-Plättchen gegen 6 Plättchen, die Städte wachsen lassen. Beispiel: Stadt-Mitte + 3 Enden = 8.
+- `?variant=c` „Langsamer Nebel“: rückt nur nach jedem 2. Zug vor (6 statt 12 Felder).
+- In allen Varianten zeigt jedes grüne Feld die Punkte, die dort sofort fallen („+8“). Kein Zähler für Abschlüsse (Besitzer: „Nur Punkte am Feld“).
+- Schatz-Banner: nur auf ein Plättchen einer noch offenen Stadt, gibt es keine: +3 Gold (bestätigt „Ja, so“).

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, fogAdvances, previewPoints, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
   Board, Kind, Tile, startBag, afterPlace, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
@@ -250,5 +250,32 @@ describe('Schatz-Banner frei auf eine Stadt (Besitzer 20.12.)', () => {
     b.cells[bannerTargets(b)[0]]!.banner = true;
     put(b, 3, 2, 'stadtEnde', 2);
     expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(8);
+  });
+});
+
+describe('Varianten nach Spaß-Tor 3 (Besitzer 20.12.)', () => {
+  it('b: Ende 10, Ecke 2, Gang 1, Mitte 3, weiter 34 und 3 Banner, 14 Abschlüsse gegen 6 Wachs-Plättchen', () => {
+    const bag = startBag('b');
+    const n = (k: Kind) => bag.filter(t => t.kind === k).length;
+    expect(bag.length).toBe(34);
+    expect([n('stadtEnde'), n('stadtEcke'), n('stadtGang'), n('stadtMitte')]).toEqual([10, 2, 1, 3]);
+    expect(n('stadtEnde') + n('stadtTor') + n('glocke')).toBe(14);
+    expect(bag.filter(t => t.banner).length).toBe(3);
+  });
+  it('b-Beispiel: Stadt-Mitte + 3 Enden = Stadt aus 4 = 8', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtMitte');          // Stadt oben, rechts, links
+    put(b, 3, 2, 'stadtEnde', 2); put(b, 4, 3, 'stadtEnde', 3); put(b, 2, 3, 'stadtEnde', 1);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(8);
+  });
+  it('c: Nebel rückt nur nach jedem 2. Zug vor (6 von 12)', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(m => fogAdvances('c', m)).length).toBe(6);
+    expect([1, 2, 3].every(m => fogAdvances('a', m))).toBe(true);
+  });
+  it('Vorschau zeigt die Punkte, die sofort fallen: Stadt-Ende schließt Stadt aus 2 → +4', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde');
+    expect(previewPoints(b, { id: 99, kind: 'stadtEnde', banner: false, rot: 2 }, idx(3, 2), new Set(), new Map())).toBe(4);
+    expect(b.cells[idx(3, 2)]).toBe(null); // Vorschau ändert das Feld nicht
   });
 });

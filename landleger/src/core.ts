@@ -237,10 +237,27 @@ export const START_BAG: [Kind, number, number][] = [ // Sorte, Anzahl, davon mit
   ['strasseGerade', 3, 0], ['strasseEnde', 2, 0], ['strasseKurve', 4, 0], ['stadtTor', 3, 0], ['wald', 2, 0],
   ['glocke', 1, 0], ['wegkreuz', 1, 0], ['leuchtfeuer', 1, 0], ['joker', 1, 0],
 ];
-export function startBag(): Tile[] {
+export type Variant = 'a' | 'b' | 'c';
+/** Variante b „Kleine Städte“ (Besitzer 20.12.): Stadt-Ende 6 → 10, Stadt-Ecke 4 → 2, Stadt-Gang 3 → 1, Stadt-Mitte bleibt 3. Weiter 34. */
+export const START_BAG_B: [Kind, number, number][] = [
+  ['stadtEnde', 10, 2], ['stadtEcke', 2, 1], ['stadtGang', 1, 0], ['stadtMitte', 3, 0],
+  ['strasseGerade', 3, 0], ['strasseEnde', 2, 0], ['strasseKurve', 4, 0], ['stadtTor', 3, 0], ['wald', 2, 0],
+  ['glocke', 1, 0], ['wegkreuz', 1, 0], ['leuchtfeuer', 1, 0], ['joker', 1, 0],
+];
+export function startBag(variant: Variant = 'a'): Tile[] {
   const out: Tile[] = []; let id = 1;
-  START_BAG.forEach(([k, n, ban]) => { for (let j = 0; j < n; j++) out.push({ id: id++, kind: k, banner: j < ban, rot: 0 }); });
+  (variant === 'b' ? START_BAG_B : START_BAG).forEach(([k, n, ban]) => { for (let j = 0; j < n; j++) out.push({ id: id++, kind: k, banner: j < ban, rot: 0 }); });
   return out;
+}
+/** Variante c „Langsamer Nebel“ (Besitzer 20.12.): Der Nebel rückt nur nach jedem 2. Zug vor (6 statt 12 Felder). */
+export const fogAdvances = (variant: Variant, move: number) => variant !== 'c' || move % 2 === 0;
+
+/** Vorschau: Punkte, die ein Legen sofort bringen würde (nur Gebietswertung, ohne Aufträge und Schätze). */
+export function previewPoints(b: Board, tile: Tile, i: number, scored: Set<string>, wk: Map<number, number[]>): number {
+  const bb: Board = { ...b, cells: [...b.cells], fog: [...b.fog], fogged: [...b.fogged] };
+  bb.cells[i] = { ...tile };
+  if (tile.kind === 'leuchtfeuer') lighthouse(bb);
+  return scoreNew(bb, new Set(scored), new Map([...wk].map(([k, v]) => [k, [...v]]))).reduce((a, e) => a + e.points, 0);
 }
 export const START_TILE: Kind = 'stadtTor';
 export const CENTER = idx(3, 3);

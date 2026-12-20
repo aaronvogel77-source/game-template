@@ -1,8 +1,9 @@
 // Nur Balance-Schätzung (kein Spaß-Beweis): gieriger Bot, Region 1, 12 Züge.
-import { emptyBoard, canPlace, scoreNew, advanceFog, rng, startBag, START_TILE, CENTER, MOVES } from '../src/core';
+import { emptyBoard, canPlace, scoreNew, advanceFog, rng, startBag, START_TILE, CENTER, MOVES, fogAdvances, Variant } from '../src/core';
+const variant = (process.argv[2] ?? 'a') as Variant;
 const res: number[] = [];
 for (let seed = 1; seed <= 200; seed++) {
-  const r = rng(seed); const b = emptyBoard(); const bag = startBag(); let score = 0;
+  const r = rng(seed); const b = emptyBoard(); const bag = startBag(variant); let score = 0;
   b.cells[CENTER] = { id: 0, kind: START_TILE, banner: false, rot: 0 };
   const scored = new Set<string>(); const wk = new Map<number, number[]>();
   for (let m = 1; m <= MOVES; m++) {
@@ -16,9 +17,9 @@ for (let seed = 1; seed <= 200; seed++) {
     }});
     if (best) { const t = ch[best.t]; b.cells[best.i] = { ...t, rot: best.rot }; score += scoreNew(b, scored, wk).reduce((a, e) => a + e.points, 0); bag.push(ch[1 - best.t]); }
     else bag.push(...ch);
-    advanceFog(b);
+    if (fogAdvances(variant, m)) advanceFog(b);
   }
   res.push(score);
 }
 res.sort((a, b) => a - b);
-console.log('Median', res[100], 'P25', res[50], 'P75', res[150], '≥20:', res.filter(x => x >= 20).length / 2, '%');
+console.log(variant, 'Median', res[100], 'P25', res[50], 'P75', res[150], '≥20:', res.filter(x => x >= 20).length / 2, '%');
