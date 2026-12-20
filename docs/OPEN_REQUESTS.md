@@ -50,5 +50,8 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Maximum Leiste 12, Feld 4×6 (bestätigt). Push v0.3 OK, Deploy erst nach Maxwell-OK. Alte Weg-Regeln (Spiegel 90°, Splitter 51) entfallen
 - [ ] 20.12.: Deploy v0.3 OK (deployt 0da939b). „Run starten“ nach oben. Leiste max. 10 statt 12
 - [ ] 20.12.: Reaktor macht keinen Spaß → Wechsel zum Land-Leger. Neubau in eigenem Ordner (Regel 6), zuerst Regeln mit Zahlenbeispielen bestätigen
+- [ ] 20.12.: Land-Leger-Grundregel bestätigt (Kanten, Stadt 2/Straße 1/Wald 1, Banner ×2, Nebel halbiert, offen = 0)
+- [ ] 20.12.: Sondersteine: Glocke, Wegkreuz, Leuchtfeuer, Joker-Stein. Frage des Besitzers: „Müsste die Glocke dann nicht nur 5 extra Punkte geben?“ → klären
+- [ ] 20.12.: Lehre aus Reaktor: echte Entscheidungen, große Veränderungen, Ziel über die Punktzahl hinaus, Abwechslung
 
 ## Nächstes Paket

@@ -3,3 +3,4 @@
 |---|---|---|---|---|---|---|---|---|
 | 20.12. | Reaktor v0.2 (a80029f) | nein | nein – „nur max. 5 Teile von links nach rechts gewertet, alles andere nicht“ | nein – Teilbeschreibungen unklar | von Anfang an | nein | 1 | Tor NICHT bestanden. Kein neuer Inhalt. Ursache: Nur die Quellreihe zählt, Teile daneben bringen nur Hitze (so gebaut, aber nicht verständlich). 2–3 Kern-Änderungen als ?variant vorschlagen |
 | 20.12. | Reaktor v0.3 (0da939b), V1 + V3 | – | – | – | – | – | – | Tor NICHT bestanden: „Das Spiel macht keinen Spass“. Einzelantworten nicht gegeben. Wechsel zum Land-Leger (Wunsch des Besitzers) |
+| 20.12. | Reaktor (Nachtrag) | | | | Gestört: keine echten Entscheidungen, keine großen Veränderungen, kein Ziel außer Endpunktzahl, sehr eintönig | | | Lehre für Land-Leger |
