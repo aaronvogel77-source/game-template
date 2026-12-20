@@ -39,11 +39,12 @@ Nach jeder Schicht/Region gibt es Gold und den Shop. Platzhalter-Grafik (Kästen
 - Zündung 2: dazu ein Kondensator: 8 × 2 = 16. Hitze 30. **16 Energie.**
 - Zündung 3: dazu Kondensator und Überlader: 16 × 2 = 32, × 3 = 96. Hitze 30 + 20 + 35 = 85. **96 Energie.**
 - Schicht: 8 + 16 + 96 = **120** gegen ein Ziel von z. B. 100, also geschafft.
-- Grenzfall: Hitze genau 100 ist erlaubt, ab 101 kommt die Kernschmelze und die Zündung zählt 0.
+- Sammler: Liegt er nach 4 durchlaufenen Teilen im Weg, gibt er +4.
+- Grenzfall (vom Besitzer am 20.12. bestätigt „fürs Erste“): Hitze genau 100 ist noch erlaubt, ab 101 kommt die Kernschmelze und die Zündung zählt 0.
 
 **Gier-Moment:** Bei Hitze 85 zeigt der Beutel z. B. „noch 2 Kühler, 3 Kondensatoren, 1 Leerlauf“. Ein Kondensator brächte 192 Energie, aber Hitze 105, also Kernschmelze und 0. Ziehst du noch eins?
 
-**Wow-Moment:** Die Zahl zählt Teil für Teil sichtbar hoch (8 → 16 → 32 → 96). Splitter verdoppeln den Weg, und die beiden Hälften kommen getrennt an.
+**Wow-Moment:** Die Zahl zählt Teil für Teil sichtbar hoch (8 → 16 → 32 → 96). Splitter schicken den vollen Wert in zwei Wege: 16 → Splitter → Weg A Kondensator 32, Weg B Verstärker 19, zusammen 51 Energie.
 
 **Shop:** Teil kaufen (3 Gold), Teil aus dem Beutel entfernen (2 Gold), Raster +1 Reihe (8 Gold).
 **Bosse (Beispiele):** Inspektor (Hitzegrenze 70), Stromausfall (erste Zündung zählt 0), Leck (jede Zündung +10 Hitze).
@@ -63,35 +64,36 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 1. Ziehe 2 Plättchen, lege 1 davon an. Das andere geht in den Reserve-Platz (1 Platz) oder zurück in den Beutel.
 2. Kanten müssen passen: Stadt an Stadt, Straße an Straße, Wald an Wald.
 3. Ein Gebiet schließt, wenn es keine offene Kante mehr hat. Es wird sofort gewertet und die Zahl zählt hoch.
-4. Wertung: Plättchen im Gebiet × Wert (Stadt 2, Straße 1, Wald 1). Jedes Wappen im Gebiet verdoppelt (×2 je Wappen).
-5. Am Ende der Region zählen offene Gebiete **0**.
-6. Die Punkte der Region müssen das Ziel schlagen.
+4. Wertung: Plättchen im Gebiet × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner im Gebiet verdoppelt (×2 je Banner).
+5. Nebel: Er rückt jede Runde 1 Feld vor (das nächste Feld ist markiert). Ein offenes Gebiet, das er berührt, zählt beim Schließen nur noch die Hälfte.
+6. Am Ende der Region zählen offene Gebiete **0**.
+7. Die Punkte der Region müssen das Ziel schlagen.
 
 **Zahlenbeispiel zum Bestätigen:**
 - Stadt aus 3 Plättchen geschlossen: 3 × 2 = **6**.
-- Stadt aus 6 Plättchen mit 1 Wappen: 6 × 2 = 12, × 2 = **24**. Mit 2 Wappen: 12 × 2 × 2 = **48**.
+- Stadt aus 6 Plättchen mit 1 Banner: 6 × 2 = 12, × 2 = **24**. Mit 2 Bannern: 12 × 2 × 2 = **48**.
 - Straße aus 4 Plättchen: 4 × 1 = **4**.
 - Stadt aus 10 Plättchen bei Regionsende noch offen: **0**.
 
-**Gier-Moment:** Zug 9 von 12. Deine Stadt hat 6 Plättchen und 2 Wappen, das wären 48, aber noch 3 offene Kanten. Der Beutel zeigt „noch 2 Stadt-Abschlüsse unter 14 Plättchen“. Schließt du jetzt eine kleine Stadt für 6 sicher oder setzt du alles auf die große?
+**Gier-Moment:** Zug 9 von 12. Deine Stadt hat 6 Plättchen und 2 Banner, das wären 48, aber noch 2 offene Kanten. Der Beutel zeigt „noch 3 Stadt-Abschlüsse unter 14 Plättchen“. Schließt du jetzt eine kleine Stadt für 6 sicher oder setzt du alles auf die große?
 
-**Wow-Moment:** Eine Riesenstadt schließt. Jedes Plättchen leuchtet nacheinander auf und zählt hoch, dann knallen die Wappen: 20 → 40 → 80 → 160.
+**Wow-Moment:** Eine Riesenstadt schließt. Jedes Plättchen leuchtet nacheinander auf und zählt hoch, dann knallen die Banner: 20 → 40 → 80 → 160.
 
 **Steuerung (Glück, aber planbar):**
 - Die Beutel-Zusammensetzung ist immer sichtbar.
 - 2 ziehen, 1 legen und 1 Reserve-Platz.
-- Der Shop baut den Beutel: Plättchen kaufen (3 Gold), entfernen (2 Gold), Wappen aufkleben (5 Gold).
+- Der Shop baut den Beutel: Plättchen kaufen (3 Gold), entfernen (2 Gold), Banner aufkleben (5 Gold).
 
 **Gebäude-Relikte (Beispiele, Shop 6–8 Gold):**
-- Mühle: Jedes Wald-Plättchen neben einer geschlossenen Stadt +1.
-- Kathedrale: Städte ×2 extra, offene Städte kosten am Regionsende −10.
-- Brücke: Straßen dürfen über Wald gelegt werden.
-- Markt: Eine geschlossene Straße, die an eine Stadt grenzt, gibt der Stadt +1 Wappen.
+- Leuchtturm: Eine geschlossene Straße, die am Leuchtturm endet, zählt ×2.
+- Brunnen: Eine Stadt mit Brunnen zählt +1 je angrenzendem Wald-Plättchen.
+- Hohlweg: Straßen dürfen über Wald gelegt werden.
+- Wanderhändler: Jede geschlossene Straße gibt 1 Gold je Plättchen.
 
-**Bosse (Beispiele):** Sturm (jedes 3. Plättchen wird zufällig gedreht, die Richtung ist vorher sichtbar), Drache (frisst nach Zug 8 das größte offene Gebiet), Zöllner (Straßen zählen 0).
+**Bosse (Beispiele):** Sturm (jedes 3. Plättchen wird zufällig gedreht, die Richtung ist vorher sichtbar), Erdrutsch (verschluckt nach Zug 8 das größte offene Gebiet), Zöllner (Straßen zählen 0).
 **Meta:** Plättchen- und Gebäude-Sammlung mit Silhouetten.
-**Varianten zum Vergleichen:** `?variant=a` Druck nur durch „offen = 0 am Ende“ / `?variant=b` zusätzlich Nebel: Er rückt jede Runde 1 Feld vor (nächstes Feld markiert), und ein offenes Gebiet, das er berührt, zählt nur noch die Hälfte.
-**Ehrlich:** Am nächsten verwandt mit Carcassonne (Legeregel) und Dorfromantik (Plättchen, eher entspannt). Neu sind der Beutelbau, die Wappen-Multiplikatoren und der Roguelike-Druck. Risiko: Auf dem Handy wird das Raster eng (7×7 bei ca. 48 px pro Feld, sollte gehen) und Drehen muss mit einem Tipp gehen.
+**Varianten zum Vergleichen:** Der Nebel bleibt Teil des Kerns (Besitzer, 20.12.). `?variant=a` mit Nebel / `?variant=b` ohne Nebel, nur „offen = 0 am Ende“.
+**Ehrlich:** Am nächsten verwandt mit Carcassonne (Legeregel) und Dorfromantik (Plättchen, eher entspannt). Neu sind der Beutelbau, die Banner-Multiplikatoren und der Roguelike-Druck. Risiko: Auf dem Handy wird das Raster eng (7×7 bei ca. 48 px pro Feld, sollte gehen) und Drehen muss mit einem Tipp gehen.
 
 ---
 
@@ -99,8 +101,8 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 | | Reaktor | Land-Leger |
 |---|---|---|
 | Glück | blindes Ziehen, Pflicht-Einbau | 2 ziehen, 1 wählen |
-| Gier | Hitzegrenze | offenes Gebiet = 0 |
-| Wow | Kette ×2 ×3 in einer Zündung | Riesenstadt mit Wappen |
+| Gier | Hitzegrenze | offenes Gebiet = 0, Nebel halbiert |
+| Wow | Kette ×2 ×3 in einer Zündung | Riesenstadt mit Bannern |
 | Lernzeit | ca. 30 s | ca. 30 s (Legeregel bekannt) |
 | Prototyp-Aufwand | ca. 1 Tag | ca. 1–2 Tage (Kantenlogik) |
 
@@ -111,6 +113,6 @@ Technik-Vorschlag für beide: HTML5/TypeScript, Hochformat, Test-URL über GitHu
 ## Online-Prüfung „gibt es das schon?“ (20.12., Websuche)
 Ehrliches Ergebnis: **Beide Grundideen gibt es in ähnlicher Form schon.**
 - Reaktor: „Infinity Reactor“ (Steam): Roguelite mit Modulen, Hitze bis zur Kernschmelze und riesigen Zahlen. „Chargebug“ (itch.io): Deckbuilder, jede Karte bringt Hitze, bei 50 kommt die Kernschmelze. Nicht gefunden habe ich: blindes Ziehen aus dem Beutel mit Pflicht-Einbau und einen Impulsweg durchs Raster.
-- Land-Leger: „Moonsigil Atlas“ (Slay the Spire + Carcassonne-Plättchen), „Robin“ (Plättchen-Roguelike-Deckbuilder), „Drop Duchy“, „ORX“, „Tiler's Adventure“. Das Genre ist also schon belegt. Nicht gefunden habe ich: Wappen-Multiplikatoren mit „offen = 0“ als Hauptdruck. Die Suche war aber nur kurz.
+- Land-Leger: „Moonsigil Atlas“ (Slay the Spire + Carcassonne-Plättchen), „Robin“ (Plättchen-Roguelike-Deckbuilder), „Drop Duchy“, „ORX“, „Tiler's Adventure“. Das Genre ist also schon belegt. Nicht gefunden habe ich: Banner-Multiplikatoren mit „offen = 0“ als Hauptdruck. Die Suche war aber nur kurz.
 - Fazit: Neu wäre bei beiden nur die Kombination, nicht das Genre. Der Reaktor wirkt eigenständiger als der Land-Leger.
-- Land-Leger, Abstand zu Carcassonne: Eigene Gebietsarten und ein eigener Look wären besser als Stadt, Straße und Wiese (Vorschlag offen, Besitzer entscheidet).
+- Land-Leger, Abstand zu Carcassonne: Eigene Gebietsarten und ein eigener Look wären besser als Stadt, Straße und Wald (Vorschlag offen, Besitzer entscheidet).

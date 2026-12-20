@@ -12,8 +12,10 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: R1–R10 genauer im Chat erklären (Ziel, Ablauf, wie der Wow-Effekt entsteht)
 - [ ] 20.12.: Nur Land-Leger und Reaktor im Detail ausarbeiten (R6 und andere R-Ideen NICHT) → Entwurf in docs/KANDIDATEN.md
 - [ ] 20.12.: Supervisor in eigenem Chat mit Zugriff auf diesen Chat, arbeitet wie der frühere Supervisor → Sitzung „Supervisor – Neues Spiel“ angelegt, erste Prüfung läuft
-- [ ] 17:24: Bedingung des Besitzers: kein Spiel mit gleicher Mechanik, innovativ neu → Online-Prüfung in docs/KANDIDATEN.md (Ergebnis: es gibt Ähnliches)
+- [ ] 20.12.: Bedingung des Besitzers: kein Spiel mit gleicher Mechanik, innovativ neu → Online-Prüfung in docs/KANDIDATEN.md (Ergebnis: es gibt Ähnliches)
 - [ ] Offen laut Skill: Vorbilder, Grafik-Werkzeug, Zeit/Woche, Sprache im Spiel abfragen
 - [ ] Phase 0: Stop-Hook so ändern, dass er nicht zum Push drängt
+- [ ] 20.12.: Supervisor soll Dateien direkt prüfen (OK für Arbeits-Branch) → Push vom Auto-Modus blockiert. Übergang: vollständiger Dateiinhalt im Chat
+- [ ] 20.12.: Reaktor-Grenzfall 100 Hitze erlaubt (bestätigt „fürs Erste“); Land-Leger: Nebel bleibt
 
 ## Nächstes Paket
