@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Board, PartType, evaluate, totalHeat, goldFor, STAGES, updateRecord, emptyBoard } from '../src/core';
+import { Board, PartType, evaluate, totalHeat, goldFor, STAGES, updateRecord, emptyBoard, grow, canGrow } from '../src/core';
 
 const v1 = (...parts: (PartType | null)[]): Board => {
   const b = emptyBoard('v1');
@@ -122,5 +122,16 @@ describe('Run', () => {
   it('Rekord: Kernschmelze zählt 0 und ersetzt keinen Rekord', () => {
     expect([8, 16, 96].reduce(updateRecord, 0)).toBe(96);
     expect(updateRecord(96, 0)).toBe(96);
+  });
+});
+
+describe('Ausbau (bestätigt 20.12.)', () => {
+  it('Leiste max. 10 Plätze, Feld max. 4×6', () => {
+    let b = emptyBoard('v1');
+    while (canGrow('v1', b)) b = grow('v1', b);
+    expect(b.w).toBe(10);
+    let f = emptyBoard('v3');
+    while (canGrow('v3', f)) f = grow('v3', f);
+    expect([f.w, f.h]).toEqual([4, 6]);
   });
 });

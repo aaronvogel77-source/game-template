@@ -48,5 +48,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Spaß-Tor 1 Reaktor: Note 1, nicht bestanden. Besitzer: „nur max. 5 Teile gewertet“, Teilbeschreibungen unklar. Frage: Wer prüft die Spiellogik?
 - [ ] 20.12.: Neuer Reaktor-Kern: V1 Leiste und V3 Nachbarn bauen, zum Vergleich am Handy. Jedes Teil zählt sichtbar, Teile ohne Wirkung grau „zählt nicht“, Teiltexte als einfacher Satz mit Beispiel
 - [ ] 20.12.: Maximum Leiste 12, Feld 4×6 (bestätigt). Push v0.3 OK, Deploy erst nach Maxwell-OK. Alte Weg-Regeln (Spiegel 90°, Splitter 51) entfallen
+- [ ] 20.12.: Deploy v0.3 OK (deployt 0da939b). „Run starten“ nach oben. Leiste max. 10 statt 12
 
 ## Nächstes Paket

@@ -138,10 +138,10 @@ function render() {
       <h1>${t.title}</h1><p class="muted">${t.subtitle}</p>
       <div class="card"><b>${t.chooseVariant}</b><div class="vchoose">${(['v1', 'v3'] as Variant[]).map(v =>
         `<button class="${S.variant === v ? 'sel' : ''}" data-a="variant" data-v="${v}"><b>${t.variantName[v]}</b><br><span class="small">${t.variantShort[v]}</span></button>`).join('')}</div></div>
+      <button class="big" data-a="start">${t.start}</button>
       <div class="card goal"><h2>${t.goalTitle}</h2>${t.goal}</div>
       <div class="card"><h2>${t.rulesTitle}</h2><ol>${[...t.rules[S.variant], ...t.rulesCommon].map(r => `<li>${r}</li>`).join('')}</ol></div>
       <div class="card"><h2>${t.partsTitle}</h2>${partsTable()}</div>
-      <button class="big" data-a="start">${t.start}</button>
       <p class="muted small">seed=${S.seed}${rich ? ' · rich' : ''}</p></div>`;
   } else if (S.screen === 'play') {
     const sd = stageDef();

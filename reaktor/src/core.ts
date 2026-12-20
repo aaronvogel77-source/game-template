@@ -180,10 +180,10 @@ export const STAGES: Stage[] = [
 ];
 export const IGNITIONS = 3;
 export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_GROW = 8;
-export const MAX_W_V1 = 12, MAX_H_V3 = 6;
+export const MAX_W_V1 = 10, MAX_H_V3 = 6;
 export const SHOP_TYPES: PartType[] = ['verstaerker', 'kondensator', 'ueberlader', 'spiegel', 'kuehler', 'splitter', 'sammler', 'isolator'];
 
-/** Platz kaufen: V1 Leiste +1 Platz (max. 12), V3 Raster +1 Reihe (max. 6). */
+/** Platz kaufen: V1 Leiste +1 Platz (max. 10), V3 Raster +1 Reihe (max. 6). */
 export function grow(variant: Variant, b: Board): Board {
   if (variant === 'v1') return { w: b.w + 1, h: 1, cells: [...b.cells, null] };
   return { w: b.w, h: b.h + 1, cells: [...b.cells, ...Array(b.w).fill(null)] };
