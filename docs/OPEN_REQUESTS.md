@@ -30,5 +30,9 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Sprache im Spiel: Deutsch und Englisch (umschaltbar)
 - [ ] 20.12.: Vera fest im Team, arbeitet auf Abruf. Aufträge laufen über Maxwell (gemeldet von Maxwell)
 - [ ] 20.12.: Technik-Empfehlung von Maxwell: HTML5 + TypeScript + Vite, DOM/CSS, Kernrechnung als deterministisches TS-Modul mit Vitest-Tests. Entscheidung des Besitzers offen
+- [ ] 20.12.: Reaktor-Rechnung verstanden, so bauen
+- [ ] 20.12.: Technik HTML5 + TypeScript gewählt
+- [ ] 20.12.: Reaktor zuerst als Spaß-Prototyp
+- [ ] 20.12.: Land-Leger: 4–5 Sondersteine im ersten Prototyp, Rest nach dem Spaß-Tor
 
 ## Nächstes Paket
