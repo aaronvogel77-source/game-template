@@ -26,3 +26,15 @@ Gleicher Rahmen für alle: Run = 8 Kämpfe + Boss. Kampf = Punktziel oder Gegner
 - **Am stärksten Wow:** R6 Kettenexplosion, R8 Sternbilder (Mehrfach-Treffer).
 
 Empfehlung zum Ausarbeiten: **R1 Hoch-Tief, R6 Zündschnur, R2 Geteiltes Deck.**
+
+---
+
+## P1 Plättchen-Lege-Roguelike (Idee des Besitzers, Arbeitstitel „Land-Leger“)
+Genre wie Carcassonne (Plättchen ziehen und anlegen), aber eigenes Spiel: eigene Regeln, eigener Look, kein Carcassonne-Name, keine Gefolgsleute-Figuren.
+- **Kern-Satz:** Du ziehst Landschafts-Plättchen aus deinem Beutel und legst sie an, um Städte, Straßen und Wälder zu schließen, bevor der Nebel sie frisst. Das Gefühl: Gier auf das große Gebiet.
+- **Rechnung (Entwurf):** Ein geschlossenes Gebiet zählt Plättchen × Wert × Boni. Stadt 4 Plättchen × 2 = 8, mit Wappen ×2 = 16.
+- **Druck/Gier:** Jede Runde rückt der Nebel 1 Feld vor. Ein offenes Gebiet, das er berührt, zählt nur noch die Hälfte. Schließt du die Stadt jetzt für 16, oder baust du sie offen auf 6 Plättchen (24, mit Wappen 48) aus?
+- **Steuerung:** Beutelinhalt sichtbar („noch 3 Stadt-Abschlüsse“), 2 ziehen und 1 legen, 1 Reserve-Platz.
+- **Roguelike:** Region = 12 Züge gegen ein Punktziel. Danach Shop: Plättchen kaufen, entfernen, verbessern, Gebäude-Relikte (z. B. „Mühle: Felder daneben ×2“). Run = 8 Regionen + Boss (z. B. „Sturm dreht jedes 3. Plättchen“).
+- **Meta:** neue Plättchen- und Gebäudetypen entdecken.
+- **Ehrlich:** Am nächsten verwandt mit Dorfromantik (Plättchen, aber eher entspannt). Neu wären hier der Beutelbau, der Nebel-Druck und die Multiplikator-Rechnung.
