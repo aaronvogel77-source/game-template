@@ -21,7 +21,7 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 
 ## Sondersteine ✅ (Auswahl des Besitzers)
 - **Glocke** ✅: Eine Stadt mit Glocke zählt +1 für jedes angrenzende Plättchen außerhalb der Stadt. **Das Banner verdoppelt alles** (Besitzer 20.12.): Stadt aus 4 Plättchen mit 5 Nachbarn und 1 Banner = (4 × 2 + 5) × 2 = **26**.
-- **Wegkreuz** ✅: Eine Straße teilt sich in 3 Richtungen, jeder Ast wertet einzeln. 3 Äste mit je 3 Plättchen = 3 + 3 + 3 = **9**.
+- **Wegkreuz** ✅ (eigener Dreh, Besitzer 20.12.): Eine Straße teilt sich in 3 Richtungen. Sind alle Äste geschlossen, zählen sie zusammen × Anzahl der Äste: 3 Äste mit je 3 Plättchen = (3 + 3 + 3) × 3 = **27**. Bis dahin zählt noch nichts. (Ein Ast schließt erst, wenn alle drei geschlossen sind.)
 - **Leuchtfeuer** ✅ (genauer als in der Auswahl „drängt den Nebel 2 Felder zurück“): Beim Legen werden die 2 zuletzt vernebelten Felder wieder frei. Beispiel: Der Nebel hat 5 Felder, du legst das Leuchtfeuer → 3 Felder. Nach dem Zug rückt er wieder 1 vor → 4.
 - **Joker-Stein** ✅ (genauer als in der Auswahl „zählt als jedes Gebiet“): Jede Kante passt an alles und übernimmt die Art des Nachbarn. Der Joker zählt in jedem angrenzenden Gebiet als 1 Plättchen. Beispiel: links Stadt aus 3 Plättchen, rechts Straße aus 2 → Stadt 4 × 2 = 8 und Straße 3 × 1 = 3.
 
@@ -45,3 +45,21 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 - Der Nebel startet in der Ecke oben links. Das nächste Nebelfeld ist immer markiert, nach 12 Zügen sind 12 Felder vernebelt. Auf Nebel kann nicht gebaut werden.
 - Beispiel: Deine Stadt braucht noch ein Abschluss-Plättchen auf Feld C3, und C3 ist als nächstes Nebelfeld markiert. Schließt du jetzt nicht, kann die Stadt nie mehr schließen und zählt am Ende 0.
 - „Berührt“ heißt: Ein Nebelfeld grenzt an ein Plättchen des offenen Gebiets.
+
+## Startbeutel ✅
+30 Grundplättchen in 8 Sorten + 4 Sondersteine = 34.
+| Sorte | Kanten (oben, rechts, unten, links) | Anzahl |
+|---|---|---|
+| Stadt-Ende | Stadt, Wald, Wald, Wald | 6 (2 davon mit Banner) |
+| Stadt-Ecke | Stadt, Stadt, Wald, Wald | 4 (1 davon mit Banner) |
+| Stadt-Gang | Stadt, Wald, Stadt, Wald | 3 |
+| Stadt-Mitte | Stadt, Stadt, Wald, Stadt | 3 |
+| Straße gerade | Wald, Straße, Wald, Straße | 5 |
+| Straße Kurve | Wald, Straße, Straße, Wald | 4 |
+| Stadt mit Straße | Stadt, Straße, Wald, Straße | 3 |
+| Wald | Wald, Wald, Wald, Wald | 2 |
+| Glocke | Stadt, Wald, Wald, Wald, mit Glocke | 1 |
+| Wegkreuz | Wald, Straße, Straße, Straße | 1 |
+| Leuchtfeuer | Wald, Wald, Wald, Wald, mit Feuer | 1 |
+| Joker | passt überall | 1 |
+Hinweis: In der Frage stand „34 Plättchen in 8 Sorten plus 4 Sondersteine“. Richtig ist: 30 + 4 = 34.
