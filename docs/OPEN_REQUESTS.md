@@ -21,5 +21,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Hauptentwickler (diese Sitzung) heißt jetzt „Samuel“
 - [ ] 20.12.: Nebel-Beispiel bestätigt; alles pushen (OK des Besitzers)
 - [ ] 20.12.: Bewerbungen neuer Agenten immer in einem eigenen Chat „Bewerbungen“, dort liest und bearbeitet der Besitzer sie. Niemand wird ohne seine Entscheidung eingestellt (gemeldet von Maxwell)
+- [ ] 20.12.: Vera (Recherche) eingestellt mit Probeauftrag, danach Bewertung durch Maxwell. Auftrag: Reaktor und Land-Leger gegen bestehende Spiele prüfen + Namens-Check (gemeldet von Maxwell)
 
 ## Nächstes Paket
