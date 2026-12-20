@@ -24,5 +24,9 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Vera (Recherche) eingestellt mit Probeauftrag, danach Bewertung durch Maxwell. Auftrag: Reaktor und Land-Leger gegen bestehende Spiele prüfen + Namens-Check (gemeldet von Maxwell)
 - [ ] 20.12.: Reaktor darf nah bleiben, zuerst Basis testen, später anpassen
 - [ ] 20.12.: Land-Leger ähnlich wie Carcassonne, aber spannender: mehr Bausteine, besondere Steine mit Extra-Fähigkeiten
+- [ ] 20.12.: Reaktor-Rechnung genauer erklären (Besitzer versteht sie noch nicht)
+- [ ] 20.12.: Technik: Supervisor Maxwell nach Empfehlung fragen
+- [ ] 20.12.: Zeit: „so viel wie im Pro Plan möglich ist“
+- [ ] 20.12.: Sprache im Spiel: Deutsch und Englisch (umschaltbar)
 
 ## Nächstes Paket
