@@ -14,3 +14,4 @@
 | Datum | Entscheidung / Version | Grund | Verworfen |
 |---|---|---|---|
 | 20.12. | Reaktor-Prototyp v0.1 (7bf5dbe), Pages-Workflow angelegt. Deploy fehlgeschlagen: Pages nicht aktiv | Spaß-Prototyp zum Testen am Handy, Maxwell-OK nach 38 Screenshots | 4 Schichten + Boss (Besitzer wählte 3 + Boss) |
+| 20.12. | Reaktor-Prototyp v0.2 (a80029f) live: https://aaronvogel77-source.github.io/game-template/ | Ziel-Satz A + Rekord (dieser Run), Schicht 1/3 + Boss, Deploy von Hand nach OK | – |
