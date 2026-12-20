@@ -12,12 +12,12 @@ const de = {
   rules: [
     'Pro Zug ziehst du 2 Plättchen (dazu kommt deine Reserve). Lege 1 an, ein anderes darf in die Reserve, der Rest geht zurück in den Beutel.',
     'Kanten müssen passen: Stadt an Stadt, Straße an Straße, Wald an Wald. Tippe auf das Plättchen, um es zu drehen.',
-    'Ein geschlossenes Gebiet zählt sofort: Plättchen × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner ⚑ im Gebiet verdoppelt.',
+    'Ein geschlossenes Gebiet zählt sofort: Plättchen × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner ⚑ in einer Stadt verdoppelt die Stadt (Banner zählen nur für Städte).',
     'Beispiel: Stadt aus 6 Plättchen mit 1 Banner = 6 × 2 × 2 = 24.',
-    'Der Nebel rückt nach jedem Zug 1 Feld vor (das nächste ist markiert). Auf Nebel kann man nicht bauen. Liegt Nebel direkt neben einem Gebiet, wenn es schließt, zählt es die Hälfte (abgerundet).',
+    'Der Nebel rückt nach jedem Zug 1 Feld vor (das nächste ist markiert). Auf Nebel kann man nicht bauen. Liegt beim Schließen Nebel direkt neben einem Gebiet, zählt es die Hälfte (abgerundet). Räumt ein Leuchtfeuer den Nebel vorher weg, zählt es voll.',
     'Eine Region hat 12 Züge. Offene Gebiete zählen am Ende 0.',
     '„?“-Felder sind Schätze: Wer dort legt, bekommt zu je 50 % +3 Gold oder ein Banner auf dieses Plättchen.',
-    'Passt nichts, musst du trotzdem legen: auf ein beliebiges freies Feld ohne Nebel. Kanten, die dann nicht passen, sind verbaut, das Gebiet dort kann nicht mehr schließen.',
+    'Passt nichts, musst du trotzdem legen: auf ein beliebiges freies Feld ohne Nebel. Kanten, die dann nicht passen, sind verbaut (rote Kante, Plättchen mit rotem ✕), das Gebiet dort kann nicht mehr schließen.',
   ],
   questsTitle: 'Aufträge (je 1× pro Region)',
   quests: {
@@ -68,12 +68,12 @@ const en: typeof de = {
   rules: [
     'Each move you draw 2 tiles (plus your reserve). Place 1, one other may go to the reserve, the rest returns to the bag.',
     'Edges must match: city to city, road to road, forest to forest. Tap the tile to rotate it.',
-    'A closed area scores at once: tiles × value (city 2, road 1, forest 1). Every banner ⚑ in the area doubles it.',
+    'A closed area scores at once: tiles × value (city 2, road 1, forest 1). Every banner ⚑ in a city doubles that city (banners only count for cities).',
     'Example: city of 6 tiles with 1 banner = 6 × 2 × 2 = 24.',
-    'The fog advances 1 cell after every move (the next one is marked). You cannot build on fog. If fog lies right next to an area when it closes, it scores half (rounded down).',
+    'The fog advances 1 cell after every move (the next one is marked). You cannot build on fog. If fog lies right next to an area when it closes, it scores half (rounded down). If a beacon clears that fog first, it scores in full.',
     'A region has 12 moves. Open areas score 0 at the end.',
     '“?” cells are treasures: placing there gives, at 50 % each, +3 gold or a banner on that tile.',
-    'If nothing fits, you must still place: on any free cell without fog. Edges that then do not match are blocked; that area can no longer close.',
+    'If nothing fits, you must still place: on any free cell without fog. Edges that then do not match are blocked (red edge, tile with a red ✕); that area can no longer close.',
   ],
   questsTitle: 'Quests (once per region)',
   quests: {

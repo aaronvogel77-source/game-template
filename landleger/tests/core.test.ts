@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  emptyBoard, idx, canPlace, canForce, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  emptyBoard, idx, canPlace, canForce, blockedEdges, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
   Board, Kind, Tile, startBag, afterPlace, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
@@ -179,5 +179,32 @@ describe('Plättchen gehen nicht verloren und werden nicht verdoppelt (Maxwell-F
       const ids = [...bag, ...(reserve ? [reserve] : []), ...b.cells.filter((c, i) => c && i !== CENTER) as Tile[]].map(t => t.id);
       expect(new Set(ids).size).toBe(34);
     }
+  });
+});
+
+describe('Entscheidungen 20.12. (zweite Runde)', () => {
+  it('Banner zählt nur für die Stadt: Banner-Plättchen an Stadt und Straße → Straße ohne Verdopplung', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtStrasse', 0, true);   // Stadt oben, Straße links/rechts, mit Banner
+    put(b, 3, 2, 'stadtEnde', 2);            // schließt die Stadt (2 Plättchen)
+    put(b, 2, 3, 'strasseKurve', 3);         // Straße endet links? Kurve: oben+links nach Drehung
+    const ev = scoreNew(b, new Set(), new Map());
+    expect(ev.find(e => e.type === 'C')!.points).toBe(2 * 2 * 2);
+    expect(ev.filter(e => e.type === 'R').every(e => e.points === e.size)).toBe(true);
+  });
+  it('Leuchtfeuer rettet: Nebel weggeräumt vor dem Schließen → volle Punkte', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde');
+    advanceFog(b); b.fog[idx(0, 0)] = false; b.fogged = []; // sauberer Start
+    b.fog[idx(4, 2)] = true; b.fogged.push(idx(4, 2));
+    lighthouse(b);
+    put(b, 3, 2, 'stadtEnde', 2);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(4);
+  });
+  it('Verbaute Kante wird erkannt (rote Markierung)', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); put(b, 3, 2, 'strasseGerade');
+    expect(blockedEdges(b, idx(3, 3))).toEqual([0]);
+    expect(blockedEdges(b, idx(3, 2))).toEqual([2]);
   });
 });

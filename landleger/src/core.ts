@@ -23,7 +23,7 @@ export const KIND_EDGES: Record<Kind, Edge[]> = {
 };
 export const SPECIAL: Kind[] = ['glocke', 'wegkreuz', 'leuchtfeuer', 'joker'];
 
-export interface Tile { id: number; kind: Kind; banner: boolean; rot: number }
+export interface Tile { id: number; kind: Kind; banner: boolean; rot: number; forced?: boolean }
 
 export const SIZE = 7;
 export const VALUE: Record<'C' | 'R' | 'F', number> = { C: 2, R: 1, F: 1 };
@@ -194,7 +194,8 @@ export function scoreNew(b: Board, scored: Set<string>, wk: Map<number, number[]
       }
       continue;
     }
-    const banners = a.cells.filter(i => b.cells[i]!.banner).length;
+    // Banner zählen nur für Städte (Besitzer 20.12.).
+    const banners = a.type === 'C' ? a.cells.filter(i => b.cells[i]!.banner).length : 0;
     const bell = a.type === 'C' && a.cells.some(i => b.cells[i]!.kind === 'glocke') ? bellBonus(b, a.cells) : 0;
     const pts = areaScore(a.cells.length, a.type, banners, bell, half);
     const name = a.type === 'C' ? 'Stadt' : a.type === 'R' ? 'Straße' : 'Wald';
@@ -274,4 +275,16 @@ export function afterPlace(
   const drawnLeft = choices.filter((c, j) => j !== placed && !c.fromReserve).map(c => c.tile);
   if (!newReserve && drawnLeft.length) return { reserve: null, toBag: [], ask: drawnLeft };
   return { reserve: newReserve, toBag: drawnLeft, ask: [] };
+}
+
+/** Verbaute Kanten: Nachbar vorhanden, Kantenart passt nicht (nach Notlegen). Für die rote Markierung. */
+export function blockedEdges(b: Board, i: number): number[] {
+  const t = b.cells[i]; if (!t) return [];
+  const mine = rotated(t.kind, t.rot);
+  return [0, 1, 2, 3].filter(e => {
+    const n = neighborIdx(i, e); const nt = n !== null ? b.cells[n] : null;
+    if (!nt) return false;
+    const theirs = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
+    return mine[e] !== 'J' && theirs !== 'J' && mine[e] !== theirs;
+  });
 }

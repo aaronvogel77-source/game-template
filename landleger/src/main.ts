@@ -1,6 +1,6 @@
 import './style.css';
 import {
-  Board, Tile, Kind, emptyBoard, canPlace, canForce, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
+  Board, Tile, Kind, emptyBoard, canPlace, canForce, blockedEdges, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
   startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
   goldFor, QUESTS, QuestId, questDone, afterPlace, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
@@ -80,6 +80,7 @@ function place(i: number) {
   const c = cur(); if (!c || S.leftovers || S.bannerPick) return;
   if (!legalCells(c).includes(i)) return;
   const t = T();
+  if (!anyLegal()) c.tile.forced = true;
   S.board.cells[i] = c.tile;
   S.log = []; S.flash = new Set([i]);
   // Schatz
@@ -135,7 +136,7 @@ function endMove() {
 
 function endRegion() {
   // Alle Plättchen zurück in den Beutel (ohne Startplättchen)
-  S.board.cells.forEach((tl, i) => { if (tl && i !== CENTER) { tl.rot = 0; S.bag.push(tl); } });
+  S.board.cells.forEach((tl, i) => { if (tl && i !== CENTER) { tl.rot = 0; tl.forced = false; S.bag.push(tl); } });
   S.won = S.score >= regionDef().target;
   if (S.won) S.gold += goldFor(S.score, regionDef().target);
   S.screen = 'regionEnd';
@@ -156,14 +157,14 @@ function afterRegion() {
 const app = document.getElementById('app')!;
 const EDGE_POS = ['n', 'e', 's', 'w'];
 
-function tileHtml(tl: Tile, edges?: Edge[]) {
+function tileHtml(tl: Tile, edges?: Edge[], blocked: number[] = []) {
   const es = edges ?? rotated(tl.kind, tl.rot);
   const cityCount = es.filter(e => e === 'C').length;
   const parts = es.map((e, k) => e === 'C' ? `<i class="city ${EDGE_POS[k]}"></i>` : e === 'R' ? `<i class="road ${EDGE_POS[k]}"></i>` : e === 'J' ? `<i class="jok ${EDGE_POS[k]}"></i>` : '').join('');
   const center = cityCount >= 2 && tl.kind !== 'stadtGang' ? '<i class="cityc"></i>' : cityCount === 3 ? '' : '';
   const gang = tl.kind === 'stadtGang' ? '<i class="city mid"></i>' : '';
   const icon = tl.kind === 'glocke' ? '🔔' : tl.kind === 'leuchtfeuer' ? '✦' : tl.kind === 'joker' ? '★' : tl.kind === 'wegkreuz' ? '✚' : '';
-  return `<div class="tile">${parts}${center}${gang}${es.some(e => e === 'R') && tl.kind !== 'wegkreuz' ? '<i class="roadc"></i>' : ''}${icon ? `<b class="ico">${icon}</b>` : ''}${tl.banner ? '<b class="ban">⚑</b>' : ''}</div>`;
+  return `<div class="tile">${parts}${center}${gang}${es.some(e => e === 'R') && tl.kind !== 'wegkreuz' ? '<i class="roadc"></i>' : ''}${icon ? `<b class="ico">${icon}</b>` : ''}${tl.banner ? '<b class="ban">⚑</b>' : ''}${blocked.map(e => `<i class="blk ${EDGE_POS[e]}"></i>`).join('')}${tl.forced ? '<b class="x">✕</b>' : ''}</div>`;
 }
 
 function boardHtml() {
@@ -171,7 +172,7 @@ function boardHtml() {
   const nf = nextFog(S.board);
   return `<div class="board">${S.board.cells.map((tl, i) => {
     const cls = ['c', S.board.fog[i] ? 'fog' : '', i === nf ? 'nextfog' : '', legal.has(i) ? 'legal' : '', S.flash.has(i) ? 'flash' : ''].join(' ');
-    const inner = tl ? tileHtml(tl) : S.board.fog[i] ? '' : S.board.treasure[i] ? '<b class="tre">?</b>' : '';
+    const inner = tl ? tileHtml(tl, undefined, blockedEdges(S.board, i)) : S.board.fog[i] ? '' : S.board.treasure[i] ? '<b class="tre">?</b>' : '';
     return `<div class="${cls}" data-a="cell" data-i="${i}">${inner}${i === nf ? '<span class="nf">☁</span>' : ''}</div>`;
   }).join('')}</div>`;
 }

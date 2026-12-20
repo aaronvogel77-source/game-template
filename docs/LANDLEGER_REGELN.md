@@ -9,9 +9,9 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 ## Grundregel ✅
 - Ziehe 2 Plättchen, lege 1 an. Das andere kommt in die Reserve (1 Platz) oder zurück in den Beutel.
 - Kanten müssen passen: Stadt an Stadt, Straße an Straße, Wald an Wald.
-- Ein geschlossenes Gebiet wird sofort gewertet: Plättchen × Wert (Stadt 2, Straße 1, Wald 1), jedes Banner ×2.
+- Ein geschlossenes Gebiet wird sofort gewertet: Plättchen × Wert (Stadt 2, Straße 1, Wald 1), jedes Banner ×2. **Banner zählen nur für Städte** (Besitzer 20.12.).
   - Beispiel: Stadt aus 6 Plättchen mit 1 Banner = 6 × 2 × 2 = **24**, mit 2 Bannern **48**.
-- Nebel: rückt nach jedem Zug 1 Feld vor. Ein offenes Gebiet, das er berührt hat, zählt beim Schließen die Hälfte (48 → **24**).
+- Nebel: rückt nach jedem Zug 1 Feld vor. Liegt beim Schließen Nebel direkt neben dem Gebiet, zählt es die Hälfte, abgerundet (48 → **24**). Räumt ein Leuchtfeuer den Nebel vorher weg, zählt es voll (Besitzer 20.12.: „Leuchtfeuer rettet“).
 - Am Ende der Region zählen offene Gebiete **0**.
 
 ## Run ✅
@@ -63,3 +63,8 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 | Leuchtfeuer | Wald, Wald, Wald, Wald, mit Feuer | 1 |
 | Joker | passt überall | 1 |
 Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sondersteine“. Richtig ist 30 + 4 = 34, vom Besitzer neu bestätigt („34 passt“).
+
+## Weitere Entscheidungen 20.12. ✅
+- Passt nichts: trotzdem legen, egal wo (freies Feld ohne Nebel). Nicht passende Kanten sind verbaut: rote Kante, Plättchen mit rotem ✕.
+- Bestätigt „so lassen“: Nebel-Hälfte abgerundet, Drehen durch Tippen, Reserve-Frage nur bei leerer Reserve, keine Schätze in der Mitte und auf den ersten 12 Nebelfeldern, Shop mit allen Sorten inkl. Sondersteinen, Sturm-Drehung zufällig, Joker neben Joker passt.
+- Ziel Region 1 bleibt 20.

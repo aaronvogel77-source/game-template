@@ -59,5 +59,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Wegkreuz: geschlossene Äste × ihre Anzahl (2 von 3 → 12, alle → 27, offen → 0). Startbeutel 34 neu bestätigt
 - [ ] 20.12.: Land-Leger-Prototyp v0.1 gebaut (landleger/), 22 Tests grün, Screenshots 390/360 ohne Fehler, Bot-Schätzung Region 1: Median 20. Noch nicht gepusht
 - [ ] 20.12.: Passt nichts → trotzdem legen, egal wo (nicht passende Kanten verbauen das Gebiet). Details b–i ohne Einwand. Push OK. Pages-Workflow baut jetzt landleger/ (Deploy weiter nur von Hand)
+- [ ] 20.12.: Verbaut = rote Kante + Feld mit rotem Kreuz. Leuchtfeuer rettet (48). b–g, i so lassen, Banner nur für die Stadt. Ziel R1 bleibt 20
 
 ## Nächstes Paket
