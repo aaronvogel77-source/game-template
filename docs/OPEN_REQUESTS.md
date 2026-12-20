@@ -17,5 +17,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] Phase 0: Stop-Hook so ändern, dass er nicht zum Push drängt
 - [ ] 20.12.: Supervisor soll Dateien direkt prüfen (OK für Arbeits-Branch) → Push vom Auto-Modus blockiert. Übergang: vollständiger Dateiinhalt im Chat
 - [ ] 20.12.: Reaktor-Grenzfall 100 Hitze erlaubt (bestätigt „fürs Erste“); Land-Leger: Nebel bleibt
+- [ ] 20.12.: Supervisor heißt jetzt „Maxwell“: Supervisor für alle Agenten, kümmert sich um ihre Arbeitsbedingungen, gibt dem Besitzer immer Rückmeldung, klärt finale Entscheidungen zuerst mit ihm. Erweiterte Prüfanweisung als Entwurf, wartet auf OK des Besitzers
 
 ## Nächstes Paket
