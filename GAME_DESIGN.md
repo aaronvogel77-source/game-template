@@ -24,3 +24,4 @@
 | 20.12. | Land-Leger v0.1 (8c012e5) live, ersetzt den Reaktor unter der Test-URL | Wechsel nach Reaktor-Spaß-Tor 2, Maxwell-OK mit 64 Screenshots und Neuling-Runde | Reaktor (bleibt im Ordner reaktor/) |
 | 20.12. | Land-Leger v0.2 (ab7e784) live: ?variant=a|b|c, „+N“ am Feld, Schatz-Banner auf offene Stadt | Spaß-Tor 3 Note 3 (Städte zu groß, Nebel) | – |
 | 20.12. | Land-Leger v0.2.1 live: Stadtkanten als Bogen, fertige Städte dunkel mit ✓ | Besitzer hielt 2 fertige Städte für offen (Screenshot) | – |
+| 20.12. | Land-Leger v0.2.2 live: Nebel-Regeltext je Variante, Vorschau-Text „ohne Auftrags-Bonus“ | Maxwell-Fund (Text ≠ Code bei c) | – |
