@@ -180,7 +180,7 @@ function render() {
     const pv = fire(S.grid, sd.heatLimit, S.heatOffset);
     const pct = Math.min(100, (heatNow / sd.heatLimit) * 100);
     h += `<div class="screen">
-      <div class="hud"><div><b>${t.stage(S.stage + 1, STAGES.length)}</b>${sd.boss ? `<div class="boss">${t.boss}</div>` : ''}</div>
+      <div class="hud"><div><b>${sd.boss ? t.bossTitle : t.stage(S.stage + 1, STAGES.filter(x => !x.boss).length)}</b>${sd.boss ? `<div class="boss">${t.boss}</div>` : ''}</div>
       <div>${t.target} <b>${sd.target}</b> · ${t.points} <b>${total()}</b></div>
       <div>${t.ignition(Math.min(S.ignition + 1, 3))} · ${t.gold} ${S.gold}</div></div>
       <div class="heat"><div class="bar ${heatNow > sd.heatLimit ? 'over' : ''}" style="width:${pct}%"></div><span>${t.heat} ${heatNow} / ${sd.heatLimit}</span></div>

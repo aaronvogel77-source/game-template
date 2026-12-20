@@ -38,5 +38,10 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Run 3 Schichten + Boss; Minus erlaubt; Beutel/Gold so lassen; Push jetzt, Deploy erst nach Maxwell-OK
 - [ ] 20.12.: Anweisung des Besitzers (über Maxwell): Maxwell steht über Samuel. Blocker- und Muss-Funde zuerst beheben. Den Besitzer IMMER ZUERST fragen (jeder Wert, jede Regel, jede Abweichung), erst Frage mit Beispiel, dann bauen. Kein Bericht ohne „MAXWELL: OK“. Kein Push/Deploy ohne OK des Besitzers, Deploy zusätzlich erst nach Maxwells Bildschirm-Prüfung
 - [ ] 20.12.: Klares Ziel für Spiel und Run (beim Reaktor noch unklar). Vera recherchiert, Maxwell prüft, danach Multiple-Choice an den Besitzer. Bis dahin keine Änderung am Ziel im Code (gemeldet von Maxwell)
+- [ ] 20.12.: Anzeige „Schicht 1/3“, beim Boss „Boss“
+- [ ] 20.12.: Text „64 Punkte zu wenig“ statt „Nur 64 Punkte gefehlt“
+- [ ] 20.12.: Bildschirm „Run gewonnen“ prüft Maxwell beim nächsten Mal
+- [ ] 20.12.: Ziel Reaktor = Ziel-Satz A + Rekord-Anzeige (bestätigt „Ja genau“). Umsetzungsvorschlag zuerst an Maxwell
+- [ ] 20.12.: Repository öffentlich ist okay. Vorher Workflow nur von Hand starten, Logzeile korrigieren, dann Pages einschalten und einmal deployen
 
 ## Nächstes Paket

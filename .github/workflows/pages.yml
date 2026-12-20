@@ -1,7 +1,6 @@
 name: Deploy Reaktor-Prototyp
+# Nur von Hand starten: Deploy erst nach OK des Besitzers und Maxwells Bildschirm-Prüfung.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

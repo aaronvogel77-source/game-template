@@ -6,11 +6,11 @@
 - Entscheidung 20.12. (nach Veras Recherche): Reaktor darf nah an Vorbildern bleiben. Zuerst die Basis testen, später darauf aufbauen und anpassen. Land-Leger bleibt ähnlich wie Carcassonne, wird aber spannender durch mehr Bausteine und besondere Steine mit Extra-Fähigkeiten. Keine fremden Namen oder Begriffe (siehe Verbotsliste in KANDIDATEN.md).
 - Bestätigt 20.12.: Reaktor-Rechnung (Start 5, Verstärker +3, Kondensator ×2, Überlader ×3, 3 Zündungen pro Schicht, 8 + 16 + 96 = 120, ab 101 Hitze = 0). Technik: HTML5 + TypeScript + Vite (Empfehlung Maxwell). Reaktor zuerst als Spaß-Prototyp. Land-Leger: 4–5 Sondersteine im ersten Prototyp.
 - Bestätigt 20.12.: Prototyp-Run 3 Schichten + Boss (Ziele 30/60/100, Boss Inspektor 100 bei Hitze 70). Ein Strang darf negativ zählen. Startbeutel (17 Teile) und Gold (5 + 1 je 10 über Ziel) so lassen, im Test prüfen.
-- Kern-Satz: _(Phase 1)_
+- Kern-Satz Reaktor (bestätigt 20.12.): „In jeder Schicht mit 3 Zündungen das Energieziel schaffen, bevor die Hitze über 100 steigt. Wer den Boss schafft, gewinnt den Run.“ Dazu eine Rekord-Anzeige („Rekord-Zündung“). Meta-Ziel (Schwierigkeitsstufen) erst nach dem Spaß-Tor.
 - Kern-Rechnung mit Beispielen: _(Phase 1)_
 - Schleifen (30 s / 5 min / Run / Meta): _(Phase 1)_
 
 ## Log
 | Datum | Entscheidung / Version | Grund | Verworfen |
 |---|---|---|---|
-| 20.12. | Reaktor-Prototyp v0.1 (7bf5dbe), Pages-Workflow angelegt | Spaß-Prototyp zum Testen am Handy, Maxwell-OK nach 38 Screenshots | 4 Schichten + Boss (Besitzer wählte 3 + Boss) |
+| 20.12. | Reaktor-Prototyp v0.1 (7bf5dbe), Pages-Workflow angelegt. Deploy fehlgeschlagen: Pages nicht aktiv | Spaß-Prototyp zum Testen am Handy, Maxwell-OK nach 38 Screenshots | 4 Schichten + Boss (Besitzer wählte 3 + Boss) |
