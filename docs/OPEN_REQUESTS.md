@@ -53,5 +53,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Land-Leger-Grundregel bestätigt (Kanten, Stadt 2/Straße 1/Wald 1, Banner ×2, Nebel halbiert, offen = 0)
 - [ ] 20.12.: Sondersteine: Glocke, Wegkreuz, Leuchtfeuer, Joker-Stein. Frage des Besitzers: „Müsste die Glocke dann nicht nur 5 extra Punkte geben?“ → klären
 - [ ] 20.12.: Lehre aus Reaktor: echte Entscheidungen, große Veränderungen, Ziel über die Punktzahl hinaus, Abwechslung
+- [ ] 20.12.: Glocke: Banner verdoppelt alles ((8 + 5) × 2 = 26). Ziel: Aufträge UND Karte entdecken. Run 3 Regionen + Boss → Regelentwurf docs/LANDLEGER_REGELN.md
 
 ## Nächstes Paket
