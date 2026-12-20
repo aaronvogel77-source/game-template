@@ -202,7 +202,7 @@ function render() {
     h += `<div class="screen center"><h1>${t.title}</h1><p class="muted">${t.subtitle}</p>
       <button class="big" data-a="start">${t.start}</button>
       <div class="card goal"><h2>${t.goalTitle}</h2>${t.goal}</div>
-      <div class="card"><h2>${t.rulesTitle}</h2><ol>${t.rules.map(r => `<li>${r}</li>`).join('')}</ol></div>
+      <div class="card"><h2>${t.rulesTitle}</h2><ol>${t.rules.map(r => `<li>${r.replace('{NEBEL}', variant === 'c' ? t.fogEvery2 : t.fogEvery).replace('{FOG}', variant === 'c' ? t.fogEvery2 : t.fogEvery)}</li>`).join('')}</ol></div>
       <div class="card"><h2>${t.questsTitle}</h2><ul>${QUESTS.map(q => `<li>${t.quests[q]}</li>`).join('')}</ul></div>
       <div class="card"><h2>${t.specialsTitle}</h2><ul>${SPECIAL.map(k => `<li><b>${K(k).name}</b>: ${K(k).rule}</li>`).join('')}</ul></div>
       <p class="muted small">${t.variantName[variant]} · ${t.variantHint}</p><p class="muted small">seed=${S.seed}${rich ? ' · rich' : ''}</p></div>`;
