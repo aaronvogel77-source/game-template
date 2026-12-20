@@ -12,6 +12,9 @@
 - Kern-Rechnung mit Beispielen: _(Phase 1)_
 - Schleifen (30 s / 5 min / Run / Meta): _(Phase 1)_
 
+## Vision (später, nach bestandenem Spaß-Tor)
+- Zeitreise durch Stationen der Geschichte: Steinzeit → … → Zukunft (Cyberpunk). Jede Station mit eigenen Steinen, Regeln und Bossen. Verwandte Welten-Idee: Steampunk, Cyberpunk, Weltraum (Veras Check: Cyberpunk am freiesten, Weltraum nah an Galaxy Trucker).
+
 ## Log
 | Datum | Entscheidung / Version | Grund | Verworfen |
 |---|---|---|---|
