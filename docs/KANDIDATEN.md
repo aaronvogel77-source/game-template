@@ -117,3 +117,10 @@ Ehrliches Ergebnis: **Beide Grundideen gibt es in ähnlicher Form schon.**
 - Land-Leger: „Moonsigil Atlas“ (Slay the Spire + Carcassonne-Plättchen), „Robin“ (Plättchen-Roguelike-Deckbuilder), „Drop Duchy“, „ORX“, „Tiler's Adventure“. Das Genre ist also schon belegt. Nicht gefunden habe ich: Banner-Multiplikatoren mit „offen = 0“ als Hauptdruck. Die Suche war aber nur kurz.
 - Fazit: Neu wäre bei beiden nur die Kombination, nicht das Genre. Der Reaktor wirkt eigenständiger als der Land-Leger.
 - Land-Leger, Abstand zu Carcassonne: Eigene Gebietsarten und ein eigener Look wären besser als Stadt, Straße und Wald (Vorschlag offen, Besitzer entscheidet).
+
+### Nachprüfung durch Vera (Recherche), geprüft von Maxwell (20.12.)
+1. **Reaktor, Gefahr HOCH:** „Infinity Reactor“ (Steam 5619120, Demo 5639620) hat dieselbe Kernrechnung: Ein Teilchen läuft durch gewählte Module, es gibt ein Energieziel pro Zyklus und eine Kernschmelze bei voller Hitzeleiste, als Roguelite. Die Demo hat sogar eine Challenge mit Schmelze bei 75. Eigen bleiben bei uns: blind aus dem Beutel ziehen, Pflicht-Einbau, 5×5-Raster mit Spiegel und Splitter, Hitze auch von Teilen außerhalb des Wegs. Mittel ähnlich: LUXSPLIT (itch, Laser/Spiegel/Prismen im Raster) und das Brettspiel Quacksalber.
+2. **Land-Leger, Gefahr HOCH:** Die Wertung entspricht Carcassonne mit Erweiterung 1: Stadt 2 pro Plättchen, Straße 1. „Unfertig = 0“ ist die Wirtshaus-/Kathedralen-Regel, und der Leuchtturm (Straße ×2) ist faktisch das Wirtshaus. Neu sind nur Banner-Stapel ×2, Nebel und Beutelbau. Mittel ähnlich: Moonsigil Atlas, Robin, Tiler's Adventure.
+3. **Verbotsliste:** „Reaktor“ als alleiniger Titel (Steam 2950640), „Infinity/Endless Reactor“, „Wappen“, „Wirtshaus“, „Kathedrale“, „Gefolgsleute“. Die Wirkung des Leuchtturms muss geändert werden.
+4. **Grenzen:** Alles stammt aus Such-Auszügen, Store-Seiten waren nicht abrufbar. App-Stores und BGG sind nicht gezielt durchsucht.
+**Folge:** Die Bedingung des Besitzers „innovativ neu“ ist bei beiden Kandidaten verletzt. Er entscheidet, wie es weitergeht.
