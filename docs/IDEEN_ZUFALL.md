@@ -1,5 +1,7 @@
 # Ideen: Glück, aber steuerbar (20.12.2026)
 
+> Vom Besitzer am 20.12. verworfen („alles nicht gut“). Nur als Archiv behalten.
+
 Wunsch des Besitzers: 10 Ideen, die auf Zufall/Glück setzen, aber steuerbar sind, mit Wow-Faktor und „nur noch eine Runde“.
 Grundprinzip für alle: **Die Wahrscheinlichkeiten sind immer sichtbar (in %), und der Spieler baut sie um.** Glück entscheidet den Moment, Können entscheidet die Chancen.
 Vorgemerkt als Favorit: **4 Reaktor** (siehe IDEEN_DETAIL.md).

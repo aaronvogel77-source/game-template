@@ -7,5 +7,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Ideen 4, 9, 11, 13, 17, 21 im Detail ausführen → Entwurf in docs/IDEEN_DETAIL.md
 - [ ] 20.12.: Reaktor (Idee 4) als Favorit vormerken
 - [ ] 20.12.: 10 weitere Ideen mit Zufall/Glück, aber steuerbar, Wow + „noch eine Runde“ → Entwurf in docs/IDEEN_ZUFALL.md
+- [ ] 20.12.: Z-Ideen verworfen. Neue Ideen mit Roguelike-Grundbau + Glück durch Ziehen (Karten o. ä. wie beim Reaktor) → Entwurf in docs/IDEEN_ROGUELIKE.md
 
 ## Nächstes Paket
