@@ -21,7 +21,7 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 
 ## Sondersteine ✅ (Auswahl des Besitzers)
 - **Glocke** ✅: Eine Stadt mit Glocke zählt +1 für jedes angrenzende Plättchen außerhalb der Stadt. **Das Banner verdoppelt alles** (Besitzer 20.12.): Stadt aus 4 Plättchen mit 5 Nachbarn und 1 Banner = (4 × 2 + 5) × 2 = **26**.
-- **Wegkreuz** ✅ (eigener Dreh, Besitzer 20.12.): Eine Straße teilt sich in 3 Richtungen. Sind alle Äste geschlossen, zählen sie zusammen × Anzahl der Äste: 3 Äste mit je 3 Plättchen = (3 + 3 + 3) × 3 = **27**. Bis dahin zählt noch nichts. (Ein Ast schließt erst, wenn alle drei geschlossen sind.)
+- **Wegkreuz** ✅ (eigener Dreh, Besitzer 20.12.): Eine Straße teilt sich in 3 Richtungen. Sind alle Äste geschlossen, zählen sie zusammen × Anzahl der Äste: 3 Äste mit je 3 Plättchen = (3 + 3 + 3) × 3 = **27**. Jeder geschlossene Ast zählt sofort mit: Wert = (Summe der geschlossenen Äste) × Anzahl geschlossener Äste. 1 Ast mit 3 → 3, 2 Äste → (3 + 3) × 2 = 12, 3 Äste → 27 (Besitzer 20.12.). Ein offener Ast zählt am Regionsende 0.
 - **Leuchtfeuer** ✅ (genauer als in der Auswahl „drängt den Nebel 2 Felder zurück“): Beim Legen werden die 2 zuletzt vernebelten Felder wieder frei. Beispiel: Der Nebel hat 5 Felder, du legst das Leuchtfeuer → 3 Felder. Nach dem Zug rückt er wieder 1 vor → 4.
 - **Joker-Stein** ✅ (genauer als in der Auswahl „zählt als jedes Gebiet“): Jede Kante passt an alles und übernimmt die Art des Nachbarn. Der Joker zählt in jedem angrenzenden Gebiet als 1 Plättchen. Beispiel: links Stadt aus 3 Plättchen, rechts Straße aus 2 → Stadt 4 × 2 = 8 und Straße 3 × 1 = 3.
 
@@ -62,4 +62,4 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 | Wegkreuz | Wald, Straße, Straße, Straße | 1 |
 | Leuchtfeuer | Wald, Wald, Wald, Wald, mit Feuer | 1 |
 | Joker | passt überall | 1 |
-Hinweis: In der Frage stand „34 Plättchen in 8 Sorten plus 4 Sondersteine“. Richtig ist: 30 + 4 = 34.
+Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sondersteine“. Richtig ist 30 + 4 = 34, vom Besitzer neu bestätigt („34 passt“).
