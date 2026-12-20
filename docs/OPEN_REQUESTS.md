@@ -19,5 +19,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Reaktor-Grenzfall 100 Hitze erlaubt (bestätigt „fürs Erste“); Land-Leger: Nebel bleibt
 - [ ] 20.12.: Supervisor heißt jetzt „Maxwell“: Supervisor für alle Agenten, kümmert sich um ihre Arbeitsbedingungen, gibt dem Besitzer immer Rückmeldung, klärt finale Entscheidungen zuerst mit ihm. Erweiterte Prüfanweisung als Entwurf, wartet auf OK des Besitzers. Lebensläufe neuer Agenten mit Einschätzung an den Besitzer
 - [ ] 20.12.: Hauptentwickler (diese Sitzung) heißt jetzt „Samuel“
+- [ ] 20.12.: Nebel-Beispiel bestätigt; alles pushen (OK des Besitzers)
 
 ## Nächstes Paket

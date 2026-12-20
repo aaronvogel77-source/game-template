@@ -74,7 +74,7 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 - Stadt aus 6 Plättchen mit 1 Banner: 6 × 2 = 12, × 2 = **24**. Mit 2 Bannern: 12 × 2 × 2 = **48**.
 - Straße aus 4 Plättchen: 4 × 1 = **4**.
 - Stadt aus 10 Plättchen bei Regionsende noch offen: **0**.
-- Nebel (Vorschlag, zum Bestätigen): Der Nebel rückt nach jedem Zug 1 Feld vor, also 12 Felder pro Region auf einem 7×7-Raster. Stadt aus 6 Plättchen mit 2 Bannern = 48, vom Nebel berührt und danach geschlossen = **24**.
+- Nebel (vom Besitzer am 20.12. bestätigt): Der Nebel rückt nach jedem Zug 1 Feld vor, also 12 Felder pro Region auf einem 7×7-Raster. Stadt aus 6 Plättchen mit 2 Bannern = 48, vom Nebel berührt und danach geschlossen = **24**.
 
 **Gier-Moment:** Zug 9 von 12. Deine Stadt hat 6 Plättchen und 2 Banner, das wären 48, aber noch 2 offene Kanten. Der Beutel zeigt „noch 3 Stadt-Abschlüsse unter 14 Plättchen“. Schließt du jetzt eine kleine Stadt für 6 sicher oder setzt du alles auf die große?
 
