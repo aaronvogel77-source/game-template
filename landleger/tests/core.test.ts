@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  emptyBoard, idx, canPlace, canForce, blockedEdges, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
   Board, Kind, Tile, startBag, afterPlace, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
@@ -233,5 +233,22 @@ describe('Straßenenden (Besitzer 20.12.: „Stadttor und Straßenende“)', () 
     expect(bag.length).toBe(34);
     expect(bag.filter(t => t.kind === 'stadtTor').length).toBe(3);
     expect(bag.filter(t => t.kind === 'strasseEnde').length).toBe(2);
+  });
+});
+
+describe('Schatz-Banner frei auf eine Stadt (Besitzer 20.12.)', () => {
+  it('Nur Plättchen offener Städte ohne Banner sind Ziele', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); put(b, 4, 3, 'strasseEnde', 3);
+    expect(bannerTargets(b)).toEqual([idx(3, 3)]);
+    put(b, 3, 2, 'stadtEnde', 2); // Stadt geschlossen
+    expect(bannerTargets(b)).toEqual([]);
+  });
+  it('Danach zählt das Banner beim Schließen: 2 × 2 × 2 = 8', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde');
+    b.cells[bannerTargets(b)[0]]!.banner = true;
+    put(b, 3, 2, 'stadtEnde', 2);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(8);
   });
 });

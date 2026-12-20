@@ -38,7 +38,7 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 
 ## Karte entdecken ✅
 - Auf dem 7×7-Feld liegen pro Region 4 Schatzfelder, sichtbar als „?“.
-- Wer ein Plättchen darauf legt, bekommt den Schatz. **Erster Prototyp: 2 Schatzarten, je 50 %:** +3 Gold / Banner auf diesem Plättchen. Die Inhalte stehen offen da. (Sonderstein und +5 Punkte erst nach dem Spaß-Tor.)
+- Wer ein Plättchen darauf legt, bekommt den Schatz. **Erster Prototyp: 2 Schatzarten, je 50 %:** +3 Gold / Banner, das du frei auf ein Plättchen einer offenen Stadt legst (Besitzer 20.12.; gibt es keine offene Stadt: +3 Gold). Die Inhalte stehen offen da. (Sonderstein und +5 Punkte erst nach dem Spaß-Tor.)
 
 ## Feld ✅
 - 7×7, ein Startplättchen in der Mitte.

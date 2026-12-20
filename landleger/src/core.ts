@@ -290,3 +290,11 @@ export function blockedEdges(b: Board, i: number): number[] {
     return mine[e] !== 'J' && theirs !== 'J' && mine[e] !== theirs;
   });
 }
+
+/** Schatz-Banner (Besitzer 20.12.: „frei auf eine beliebige Stadt legen“): erlaubt sind Plättchen offener,
+ *  noch nicht gewerteter Städte ohne Banner. Gibt es keine, gibt der Schatz +3 Gold. */
+export function bannerTargets(b: Board): number[] {
+  const out = new Set<number>();
+  areas(b).filter(a => a.type === 'C' && !a.closed).forEach(a => a.cells.forEach(i => { if (!b.cells[i]!.banner) out.add(i); }));
+  return [...out].sort((x, y) => x - y);
+}

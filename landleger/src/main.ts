@@ -2,7 +2,7 @@ import './style.css';
 import {
   Board, Tile, Kind, emptyBoard, canPlace, canForce, blockedEdges, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
   startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
-  goldFor, QUESTS, QuestId, questDone, afterPlace, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
+  goldFor, QUESTS, QuestId, questDone, afterPlace, bannerTargets, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
 import { TEXT, KIND_TEXT, Lang } from './texts';
 
@@ -22,7 +22,7 @@ interface State {
   scored: Set<string>; wk: Map<number, number[]>; score: number; gold: number;
   questsDone: Set<QuestId>; roadsClosed: number; cityByMove6: boolean;
   choices: Choice[]; sel: number; reserve: Tile | null;
-  leftovers: Tile[] | null; bannerPick: boolean;
+  leftovers: Tile[] | null; bannerPick: boolean; bannerPlace: boolean;
   log: string[]; flash: Set<number>; won: boolean; offers: Kind[]; bought: boolean[];
 }
 
@@ -31,7 +31,7 @@ function newRun(): State {
   const s: State = {
     screen: 'start', seed, rand: rng(seed), nextId: 1000, bag: startBag(), region: 0, move: 1, board: emptyBoard(),
     scored: new Set(), wk: new Map(), score: 0, gold: rich ? 99 : 0, questsDone: new Set(), roadsClosed: 0, cityByMove6: false,
-    choices: [], sel: 0, reserve: null, leftovers: null, bannerPick: false, log: [], flash: new Set(), won: false, offers: [], bought: [],
+    choices: [], sel: 0, reserve: null, leftovers: null, bannerPick: false, bannerPlace: false, log: [], flash: new Set(), won: false, offers: [], bought: [],
   };
   return s;
 }
@@ -86,7 +86,7 @@ function place(i: number) {
   // Schatz
   if (S.board.treasure[i]) {
     S.board.treasure[i] = false;
-    if (S.rand() < 0.5) { S.gold += 3; S.log.push(t.treasureGold); } else { c.tile.banner = true; S.log.push(t.treasureBanner); }
+    if (S.rand() < 0.5) { S.gold += 3; S.log.push(t.treasureGold); } else { S.bannerPlace = true; }
   }
   // Leuchtfeuer
   if (c.tile.kind === 'leuchtfeuer') S.log.push(t.lighthouse(lighthouse(S.board).length));
@@ -99,6 +99,14 @@ function place(i: number) {
   S.reserve = res.reserve; S.bag.push(...res.toBag);
   S.choices = [];
   if (res.ask.length) S.leftovers = res.ask;
+  if (S.bannerPlace && !bannerTargets(S.board).length) { S.bannerPlace = false; S.gold += 3; S.log.push(t.treasureNoCity); }
+  else if (S.bannerPlace) S.log.push(t.treasureBanner);
+  if (!S.leftovers && !S.bannerPick && !S.bannerPlace) endMove(); else render();
+}
+
+function placeBanner(i: number) {
+  if (!bannerTargets(S.board).includes(i)) return;
+  S.board.cells[i]!.banner = true; S.bannerPlace = false;
   if (!S.leftovers && !S.bannerPick) endMove(); else render();
 }
 
@@ -117,14 +125,14 @@ function keep(k: number | null) {
   if (!S.leftovers) return;
   S.leftovers.forEach((tl, j) => { if (j === k) { tl.rot = 0; S.reserve = tl; } else S.bag.push(tl); });
   S.leftovers = null;
-  if (!S.bannerPick) endMove(); else render();
+  if (!S.bannerPick && !S.bannerPlace) endMove(); else render();
 }
 
 function pickBanner(kind: Kind) {
   const t = S.bag.find(x => x.kind === kind && !x.banner);
   if (t) t.banner = true;
   S.bannerPick = false;
-  if (!S.leftovers) endMove(); else render();
+  if (!S.leftovers && !S.bannerPlace) endMove(); else render();
 }
 
 function endMove() {
@@ -168,7 +176,7 @@ function tileHtml(tl: Tile, edges?: Edge[], blocked: number[] = []) {
 }
 
 function boardHtml() {
-  const legal = new Set(S.leftovers || S.bannerPick ? [] : legalCells(cur()));
+  const legal = new Set(S.bannerPlace ? bannerTargets(S.board) : S.leftovers || S.bannerPick ? [] : legalCells(cur()));
   const nf = nextFog(S.board);
   return `<div class="board">${S.board.cells.map((tl, i) => {
     const cls = ['c', S.board.fog[i] ? 'fog' : '', i === nf ? 'nextfog' : '', legal.has(i) ? 'legal' : '', S.flash.has(i) ? 'flash' : ''].join(' ');
@@ -206,7 +214,8 @@ function render() {
       <div class="panel">
         ${S.leftovers ? `<div class="card"><b>${t.keepTitle}</b><div class="row">${S.leftovers.map((tl, j) => `<button class="pick" data-a="keep" data-j="${j}">${tileHtml({ ...tl, rot: 0 })}<span>${K(tl.kind).name}</span></button>`).join('')}</div><button data-a="keepNone">${t.keepNone}</button></div>` : ''}
         ${S.bannerPick ? `<div class="card"><b>${t.bannerPick}</b><div class="rm">${[...bagCounts().entries()].map(([k, n]) => `<button data-a="banner" data-k="${k}">${K(k).name} ×${n}</button>`).join('')}</div></div>` : ''}
-        ${!S.leftovers && !S.bannerPick ? `<div class="muted small">${t.choose}</div>
+        ${S.bannerPlace ? `<div class="card"><b>${t.bannerPlace}</b></div>` : ''}
+        ${!S.leftovers && !S.bannerPick && !S.bannerPlace ? `<div class="muted small">${t.choose}</div>
         <div class="row">${S.choices.map((ch, j) => `<button class="pick ${j === S.sel ? 'sel' : ''}" data-a="sel" data-j="${j}">${tileHtml(ch.tile)}<span>${ch.fromReserve ? t.reserve + ': ' : ''}${K(ch.tile.kind).name}${ch.locked ? ` · ${t.locked}` : ''}</span></button>`).join('')}</div>
         ${c && K(c.tile.kind).rule ? `<div class="small">${K(c.tile.kind).rule}</div>` : ''}
         <div class="btns"><button data-a="rotate" ${!c || c.locked ? 'disabled' : ''}>${t.rotate}</button></div>
@@ -243,7 +252,7 @@ app.addEventListener('click', e => {
   if (a === 'start') startRegion();
   if (a === 'sel') { const j = +el.dataset.j!; if (j === S.sel) rotate(); else { S.sel = j; render(); } }
   if (a === 'rotate') rotate();
-  if (a === 'cell') place(+el.dataset.i!);
+  if (a === 'cell') { if (S.bannerPlace) placeBanner(+el.dataset.i!); else place(+el.dataset.i!); }
   if (a === 'keep') keep(+el.dataset.j!);
   if (a === 'keepNone') keep(null);
   if (a === 'banner') pickBanner(el.dataset.k as Kind);
