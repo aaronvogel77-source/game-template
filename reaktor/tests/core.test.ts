@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { emptyGrid, fire, totalHeat, Grid, PartType, goldFor, SOURCE_ROW } from '../src/core';
+import { emptyGrid, fire, totalHeat, Grid, PartType, goldFor, SOURCE_ROW, STAGES } from '../src/core';
 
 const put = (g: Grid, x: number, y: number, type: PartType, rot: 0 | 1 = 0) => { g[y][x] = { type, rot }; };
 
@@ -89,5 +89,17 @@ describe('Weitere Regeln', () => {
   it('Gold: 5 + 1 je volle 10 über dem Ziel', () => {
     expect(goldFor(120, 100)).toBe(7);
     expect(goldFor(100, 100)).toBe(5);
+  });
+});
+
+describe('Entscheidungen 20.12.', () => {
+  it('Run: 3 Schichten + Boss (Ziele 30/60/100, Boss 100 bei Hitze 70)', () => {
+    expect(STAGES.map(s => s.target)).toEqual([30, 60, 100, 100]);
+    expect(STAGES[3]).toMatchObject({ heatLimit: 70, boss: 'inspektor' });
+  });
+  it('Minus erlaubt: 5 → 3 → 1 → −1', () => {
+    const g = emptyGrid(5);
+    for (let i = 0; i < 3; i++) put(g, i, SOURCE_ROW, 'kuehler');
+    expect(fire(g).energy).toBe(-1);
   });
 });

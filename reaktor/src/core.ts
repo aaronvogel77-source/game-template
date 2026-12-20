@@ -140,8 +140,7 @@ export const STAGES: Stage[] = [
   { target: 30, heatLimit: 100 },
   { target: 60, heatLimit: 100 },
   { target: 100, heatLimit: 100 },
-  { target: 150, heatLimit: 100 },
-  { target: 150, heatLimit: 70, boss: 'inspektor' },
+  { target: 100, heatLimit: 70, boss: 'inspektor' },
 ];
 export const IGNITIONS = 3;
 export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_ROW = 8;
