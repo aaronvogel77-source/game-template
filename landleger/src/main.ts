@@ -2,7 +2,7 @@ import './style.css';
 import {
   Board, Tile, Kind, emptyBoard, canPlace, canForce, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
   startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
-  goldFor, QUESTS, QuestId, questDone, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
+  goldFor, QUESTS, QuestId, questDone, afterPlace, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
 import { TEXT, KIND_TEXT, Lang } from './texts';
 
@@ -81,7 +81,6 @@ function place(i: number) {
   if (!legalCells(c).includes(i)) return;
   const t = T();
   S.board.cells[i] = c.tile;
-  if (c.fromReserve) S.reserve = null;
   S.log = []; S.flash = new Set([i]);
   // Schatz
   if (S.board.treasure[i]) {
@@ -95,9 +94,10 @@ function place(i: number) {
   ev.forEach(e => { S.score += e.points; S.log.push(e.text); e.cells.forEach(x => S.flash.add(x)); if (e.type === 'R') S.roadsClosed++; });
   checkQuests(ev);
   // übrige Plättchen
-  const rest = S.choices.filter(x => x !== c).map(x => x.tile);
+  const res = afterPlace(S.choices, S.sel, S.reserve);
+  S.reserve = res.reserve; S.bag.push(...res.toBag);
   S.choices = [];
-  if (rest.length && !S.reserve) S.leftovers = rest; else { S.bag.push(...rest); }
+  if (res.ask.length) S.leftovers = res.ask;
   if (!S.leftovers && !S.bannerPick) endMove(); else render();
 }
 

@@ -262,3 +262,16 @@ export function questDone(q: QuestId, events: ScoreEvent[], move: number, roadsC
 
 /** Boss Sturm: jedes 3. Plättchen ist fest gedreht (Richtung vorher sichtbar). */
 export const stormLocked = (move: number) => move % 3 === 0;
+
+/** Nach dem Legen: Was passiert mit den übrigen Plättchen?
+ *  - Das Reserve-Plättchen bleibt in der Reserve, wenn es nicht gelegt wurde.
+ *  - Gezogene, nicht gelegte Plättchen: Ist die Reserve danach leer, darf eins hinein (Frage), sonst zurück in den Beutel. */
+export function afterPlace(
+  choices: { tile: Tile; fromReserve: boolean }[], placed: number, reserve: Tile | null,
+): { reserve: Tile | null; toBag: Tile[]; ask: Tile[] } {
+  const usedReserve = choices[placed].fromReserve;
+  const newReserve = usedReserve ? null : reserve;
+  const drawnLeft = choices.filter((c, j) => j !== placed && !c.fromReserve).map(c => c.tile);
+  if (!newReserve && drawnLeft.length) return { reserve: null, toBag: [], ask: drawnLeft };
+  return { reserve: newReserve, toBag: drawnLeft, ask: [] };
+}
