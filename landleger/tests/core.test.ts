@@ -183,14 +183,19 @@ describe('Plättchen gehen nicht verloren und werden nicht verdoppelt (Maxwell-F
 });
 
 describe('Entscheidungen 20.12. (zweite Runde)', () => {
-  it('Banner zählt nur für die Stadt: Banner-Plättchen an Stadt und Straße → Straße ohne Verdopplung', () => {
+  it('Banner zählt nur für die Stadt: Stadt mit Banner verdoppelt', () => {
     const b = emptyBoard();
-    put(b, 3, 3, 'stadtStrasse', 0, true);   // Stadt oben, Straße links/rechts, mit Banner
-    put(b, 3, 2, 'stadtEnde', 2);            // schließt die Stadt (2 Plättchen)
-    put(b, 2, 3, 'strasseKurve', 3);         // Straße endet links? Kurve: oben+links nach Drehung
-    const ev = scoreNew(b, new Set(), new Map());
-    expect(ev.find(e => e.type === 'C')!.points).toBe(2 * 2 * 2);
-    expect(ev.filter(e => e.type === 'R').every(e => e.points === e.size)).toBe(true);
+    put(b, 3, 3, 'stadtEnde', 0, true); put(b, 3, 2, 'stadtEnde', 2);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(2 * 2 * 2);
+  });
+  it('Banner zählt nur für die Stadt: geschlossene Straßen-Schleife aus 4 Kurven mit Banner = 4, nicht 8', () => {
+    const b = emptyBoard();
+    put(b, 2, 2, 'strasseKurve', 0, true); put(b, 3, 2, 'strasseKurve', 1);
+    put(b, 3, 3, 'strasseKurve', 2); put(b, 2, 3, 'strasseKurve', 3);
+    const roads = scoreNew(b, new Set(), new Map()).filter(e => e.type === 'R');
+    expect(roads.length).toBe(1);
+    expect(roads[0].size).toBe(4);
+    expect(roads[0].points).toBe(4);
   });
   it('Leuchtfeuer rettet: Nebel weggeräumt vor dem Schließen → volle Punkte', () => {
     const b = emptyBoard();
