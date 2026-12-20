@@ -1,3 +1,4 @@
 # Spaß-Tor-Protokoll
 | Datum | Version | Noch eine Runde? | Wow-Moment | Gezielt kombiniert? | Langweilig/verwirrend | Verstanden warum? | Note 1–10 | Folge |
 |---|---|---|---|---|---|---|---|---|
+| 20.12. | Reaktor v0.2 (a80029f) | nein | nein – „nur max. 5 Teile von links nach rechts gewertet, alles andere nicht“ | nein – Teilbeschreibungen unklar | von Anfang an | nein | 1 | Tor NICHT bestanden. Kein neuer Inhalt. Ursache: Nur die Quellreihe zählt, Teile daneben bringen nur Hitze (so gebaut, aber nicht verständlich). 2–3 Kern-Änderungen als ?variant vorschlagen |
