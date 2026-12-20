@@ -57,6 +57,7 @@ Ich bereite diese Entscheidungen vor: mit Daten, mit Empfehlung zuerst und als M
 **f2) Neuling-Test (seit 20.12., nach Spaß-Tor 1 mit Note 1)**
 - Ich spiele selbst eine Runde wie ein Neuling, ohne den Code zu kennen: Verstehe ich in 30 Sekunden, was ich tun soll?
 - Wirkt jedes Teil, das ich setze, sichtbar? Steht ein Wert still, obwohl ich etwas gebaut habe, ist das ein Blocker.
+- Zwei gleiche Gebiete nebeneinander (z. B. zwei fertige Städte) gezielt ansehen: Sind sie optisch als getrennt und als fertig erkennbar? (Land-Leger v0.2, 20.12.)
 - Lehre: Bei v0.1 lagen auf meinem eigenen Screenshot drei +3 neben dem Weg, und die Energie blieb bei 5. Ich habe Regeltreue geprüft, nicht Verständlichkeit.
 
 **g) Ehrlichkeit**
