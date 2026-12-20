@@ -1,0 +1,133 @@
+import { describe, it, expect } from 'vitest';
+import {
+  emptyBoard, idx, canPlace, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  Board, Kind, Tile, startBag, fogTouches, nextFog, questDone, REGIONS, goldFor,
+} from '../src/core';
+
+let nid = 1;
+const put = (b: Board, x: number, y: number, kind: Kind, rot = 0, banner = false) => {
+  const t: Tile = { id: nid++, kind, rot, banner };
+  b.cells[idx(x, y)] = t;
+};
+
+describe('Bestätigte Zahlenbeispiele (Besitzer 20.12.)', () => {
+  it('Stadt aus 6 Plättchen mit 1 Banner = 24, mit 2 Bannern = 48', () => {
+    expect(areaScore(6, 'C', 1, 0, false)).toBe(24);
+    expect(areaScore(6, 'C', 2, 0, false)).toBe(48);
+  });
+  it('Nebel: 48 → 24', () => { expect(areaScore(6, 'C', 2, 0, true)).toBe(24); });
+  it('Glocke: Banner verdoppelt alles: (4 × 2 + 5) × 2 = 26', () => { expect(areaScore(4, 'C', 1, 5, false)).toBe(26); });
+  it('Wegkreuz: 1 Ast 3, 2 Äste (3 + 3) × 2 = 12, 3 Äste (3 + 3 + 3) × 3 = 27', () => {
+    expect(wegkreuzScore([3])).toBe(3);
+    expect(wegkreuzScore([3, 3])).toBe(12);
+    expect(wegkreuzScore([3, 3, 3])).toBe(27);
+  });
+  it('Leuchtfeuer: Nebel 5 → 3, nach dem Zug wieder 4', () => {
+    const b = emptyBoard();
+    for (let k = 0; k < 5; k++) advanceFog(b);
+    expect(b.fog.filter(Boolean).length).toBe(5);
+    lighthouse(b);
+    expect(b.fog.filter(Boolean).length).toBe(3);
+    advanceFog(b);
+    expect(b.fog.filter(Boolean).length).toBe(4);
+  });
+  it('Straße aus 4 Plättchen = 4', () => { expect(areaScore(4, 'R', 0, 0, false)).toBe(4); });
+  it('Startbeutel: 30 + 4 Sondersteine = 34, 3 Banner', () => {
+    const bag = startBag();
+    expect(bag.length).toBe(34);
+    expect(bag.filter(t => t.banner).length).toBe(3);
+  });
+});
+
+describe('Legen und Gebiete', () => {
+  it('Drehen: Stadt-Ende einmal gedreht hat die Stadt rechts', () => {
+    expect(rotated('stadtEnde', 1)).toEqual(['F', 'C', 'F', 'F']);
+  });
+  it('Kanten müssen passen, und man muss an ein Plättchen anlegen', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); // Stadt oben
+    expect(canPlace(b, 'stadtEnde', 2, idx(3, 2))).toBe(true);  // Stadt unten → passt
+    expect(canPlace(b, 'stadtEnde', 0, idx(3, 2))).toBe(false); // Wald unten an Stadt → passt nicht
+    expect(canPlace(b, 'stadtEnde', 0, idx(0, 0))).toBe(false); // kein Nachbar
+  });
+  it('Auf Nebel kann nicht gebaut werden', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde');
+    b.fog[idx(3, 2)] = true;
+    expect(canPlace(b, 'stadtEnde', 2, idx(3, 2))).toBe(false);
+  });
+  it('Zwei Stadt-Enden schließen eine Stadt: 2 × 2 = 4', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); put(b, 3, 2, 'stadtEnde', 2);
+    const ev = scoreNew(b, new Set(), new Map());
+    expect(ev.filter(e => e.type === 'C').map(e => e.points)).toEqual([4]);
+  });
+  it('Ein Gebiet wird nur einmal gewertet', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); put(b, 3, 2, 'stadtEnde', 2);
+    const scored = new Set<string>();
+    scoreNew(b, scored, new Map());
+    expect(scoreNew(b, scored, new Map()).length).toBe(0);
+  });
+  it('Banner in der Stadt verdoppelt: 2 × 2 × 2 = 8', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde', 0, true); put(b, 3, 2, 'stadtEnde', 2);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(8);
+  });
+  it('Nebel neben der Stadt beim Schließen: Hälfte', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); put(b, 3, 2, 'stadtEnde', 2);
+    b.fog[idx(4, 2)] = true;
+    expect(fogTouches(b, [idx(3, 2), idx(3, 3)])).toBe(true);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(2);
+  });
+  it('Offene Stadt ist nicht geschlossen', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde');
+    expect(areas(b).find(a => a.type === 'C')!.closed).toBe(false);
+  });
+  it('Glocke zählt Nachbarn außerhalb der Stadt', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'glocke'); put(b, 3, 2, 'stadtEnde', 2); // Stadt aus 2
+    put(b, 4, 3, 'wald'); put(b, 2, 3, 'wald');           // 2 Nachbarn außerhalb
+    const c = scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!;
+    expect(c.points).toBe(2 * 2 + 2);
+  });
+  it('Joker übernimmt die Art des Nachbarn: Stadt links, Straße rechts → Stadt 2 × 2, Straße zählt den Joker mit', () => {
+    const b = emptyBoard();
+    put(b, 2, 3, 'stadtEnde', 1);      // Stadt zeigt nach rechts
+    put(b, 3, 3, 'joker');
+    put(b, 4, 3, 'strasseGerade');     // Straße links/rechts
+    const a = areas(b);
+    const city = a.find(x => x.type === 'C')!;
+    expect(city.cells.length).toBe(2); expect(city.closed).toBe(true);
+    const road = a.find(x => x.type === 'R')!;
+    expect(road.cells).toContain(idx(3, 3));
+  });
+  it('Wegkreuz: jeder Ast ist ein eigenes Gebiet', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'wegkreuz'); // Straßen rechts, unten, links
+    expect(areas(b).filter(a => a.type === 'R').length).toBe(3);
+  });
+});
+
+describe('Nebel und Run', () => {
+  it('Der Nebel startet oben links und überspringt bebaute Felder', () => {
+    const b = emptyBoard();
+    expect(nextFog(b)).toBe(idx(0, 0));
+    put(b, 0, 0, 'wald');
+    expect(nextFog(b)).toBe(idx(1, 0));
+  });
+  it('Ziele 20 / 40 / 70, Boss Sturm 70', () => {
+    expect(REGIONS.map(r => r.target)).toEqual([20, 40, 70, 70]);
+    expect(REGIONS[3].boss).toBe('sturm');
+  });
+  it('Aufträge: Große Stadt ab 5, Schnellbau bis Zug 6, Wegenetz ab 2 Straßen', () => {
+    const big = [{ cells: [], type: 'C' as const, points: 10, text: '', size: 5 }];
+    expect(questDone('grosseStadt', big, 9, 0)).toBe(true);
+    expect(questDone('schnellbau', big, 6, 0)).toBe(true);
+    expect(questDone('schnellbau', big, 7, 0)).toBe(false);
+    expect(questDone('wegenetz', [], 3, 2)).toBe(true);
+  });
+  it('Gold: 5 + 1 je volle 10 über dem Ziel', () => { expect(goldFor(45, 20)).toBe(7); });
+});

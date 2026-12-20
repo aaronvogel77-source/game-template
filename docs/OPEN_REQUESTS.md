@@ -57,5 +57,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Sondersteine wie genauer gefasst OK. Klein starten: 3 feste Aufträge, 2 Schatzarten, Shop ab Region 2, 4 Sondersteine. Feld 7×7, Nebel ab oben links, Ziele 20/40/70, Boss Sturm 70
 - [ ] 20.12.: Wegkreuz mit eigenem Dreh: (Summe der Äste) × Anzahl Äste, (3 + 3 + 3) × 3 = 27. Startbeutel 30 + 4 Sondersteine, 3 Banner
 - [ ] 20.12.: Wegkreuz: geschlossene Äste × ihre Anzahl (2 von 3 → 12, alle → 27, offen → 0). Startbeutel 34 neu bestätigt
+- [ ] 20.12.: Land-Leger-Prototyp v0.1 gebaut (landleger/), 22 Tests grün, Screenshots 390/360 ohne Fehler, Bot-Schätzung Region 1: Median 20. Noch nicht gepusht
 
 ## Nächstes Paket

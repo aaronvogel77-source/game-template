@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #14161a; color: #e8e8e8; font: 15px/1.35 system-ui, sans-serif; }
+#app { max-width: 440px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 12px 24px; }
+h1 { font-size: 24px; margin: 6px 0; } h2 { font-size: 17px; margin: 0 0 6px; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.vtag { font-size: 11px; color: #9aa0a6; }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.muted { color: #9aa0a6; } .small { font-size: 12px; } .red { color: #ff5a5a; } .green { color: #5ad67a; }
+.card { background: #1f232a; border-radius: 8px; padding: 10px; text-align: left; width: 100%; }
+.card ol, .card ul { margin: 0; padding-left: 18px; } .card li { margin-bottom: 4px; }
+.goal { border-left: 4px solid #5ad67a; }
+button { background: #2e3440; color: #fff; border: 0; border-radius: 6px; padding: 10px 12px; font-size: 15px; cursor: pointer; }
+button:disabled { opacity: .35; }
+button.big { font-size: 18px; padding: 14px 22px; background: #3b6fd6; width: 100%; }
+.lang { padding: 4px 8px; font-size: 12px; }
+.hud { text-align: center; font-size: 14px; }
+.boss { color: #ffb347; font-size: 12px; }
+.quests { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; font-size: 12px; margin: 6px 0; color: #c8c8c8; }
+.quests .done { color: #5ad67a; }
+.board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; width: 100%; max-width: 380px; margin: 0 auto; background: #0e1013; padding: 2px; border-radius: 6px; }
+.board .c { aspect-ratio: 1; background: #22262d; border-radius: 3px; position: relative; display: flex; align-items: center; justify-content: center; }
+.c.fog { background: repeating-linear-gradient(45deg, #5a5f68, #5a5f68 4px, #4a4f57 4px, #4a4f57 8px); }
+.c.nextfog { outline: 2px dashed #b0b6c0; outline-offset: -2px; }
+.c .nf { position: absolute; top: 0; right: 1px; font-size: 10px; }
+.c.legal { outline: 3px solid #5ad67a; outline-offset: -3px; }
+.c.flash .tile { box-shadow: 0 0 0 3px #ffe066 inset; }
+.tre { color: #ffd54a; font-size: 18px; }
+.tile { position: relative; width: 100%; height: 100%; background: #2f6b34; border-radius: 3px; overflow: hidden; }
+.tile i { position: absolute; display: block; }
+.tile .city.n { top: 0; left: 0; right: 0; height: 32%; background: #c77a32; }
+.tile .city.s { bottom: 0; left: 0; right: 0; height: 32%; background: #c77a32; }
+.tile .city.e { top: 0; bottom: 0; right: 0; width: 32%; background: #c77a32; }
+.tile .city.w { top: 0; bottom: 0; left: 0; width: 32%; background: #c77a32; }
+.tile .city.mid { top: 0; bottom: 0; left: 32%; right: 32%; background: #c77a32; }
+.tile .cityc { top: 25%; left: 25%; right: 25%; bottom: 25%; background: #c77a32; }
+.tile .road.n { top: 0; height: 50%; left: 42%; width: 16%; background: #e9e4d8; }
+.tile .road.s { bottom: 0; height: 50%; left: 42%; width: 16%; background: #e9e4d8; }
+.tile .road.e { right: 0; width: 50%; top: 42%; height: 16%; background: #e9e4d8; }
+.tile .road.w { left: 0; width: 50%; top: 42%; height: 16%; background: #e9e4d8; }
+.tile .roadc { top: 38%; left: 38%; width: 24%; height: 24%; background: #e9e4d8; border-radius: 50%; }
+.tile .jok { background: #b48be6; }
+.tile .jok.n { top: 0; left: 0; right: 0; height: 18%; } .tile .jok.s { bottom: 0; left: 0; right: 0; height: 18%; }
+.tile .jok.e { top: 0; bottom: 0; right: 0; width: 18%; } .tile .jok.w { top: 0; bottom: 0; left: 0; width: 18%; }
+.tile .ico { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; text-shadow: none; }
+.tile .ban { position: absolute; top: 0; left: 2px; font-size: 11px; color: #ff4d6d; }
+.panel { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; width: 96px; font-size: 11px; }
+.pick .tile { width: 56px; height: 56px; }
+.pick.sel { outline: 3px solid #5ad67a; }
+.btns { display: flex; gap: 8px; } .btns button { flex: 1; }
+.log { background: #1f232a; border-radius: 8px; padding: 8px; font-size: 13px; }
+.bag { font-size: 11px; color: #9aa0a6; }
+.rm { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .rm button { font-size: 12px; padding: 6px 8px; }
+.offers { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.offer .tile { width: 48px; height: 48px; flex: none; } .offer .row { justify-content: flex-start; flex-wrap: nowrap; }
+.offer button { margin-top: 6px; width: 100%; }
+.score { font-size: 22px; }

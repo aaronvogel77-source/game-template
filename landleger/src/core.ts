@@ -1,0 +1,258 @@
+// Land-Leger – Kernregeln. Reines, deterministisches Modul ohne Oberfläche.
+// Jede Regel steht in docs/LANDLEGER_REGELN.md (vom Besitzer bestätigt 20.12.) und im Regeltext (texts.ts).
+
+export type Edge = 'C' | 'R' | 'F' | 'J'; // Stadt, Straße, Wald, Joker
+export type Kind =
+  | 'stadtEnde' | 'stadtEcke' | 'stadtGang' | 'stadtMitte' | 'strasseGerade' | 'strasseKurve'
+  | 'stadtStrasse' | 'wald' | 'glocke' | 'wegkreuz' | 'leuchtfeuer' | 'joker';
+
+/** Kanten in der Reihenfolge oben, rechts, unten, links (ungedreht). */
+export const KIND_EDGES: Record<Kind, Edge[]> = {
+  stadtEnde: ['C', 'F', 'F', 'F'],
+  stadtEcke: ['C', 'C', 'F', 'F'],
+  stadtGang: ['C', 'F', 'C', 'F'],
+  stadtMitte: ['C', 'C', 'F', 'C'],
+  strasseGerade: ['F', 'R', 'F', 'R'],
+  strasseKurve: ['F', 'R', 'R', 'F'],
+  stadtStrasse: ['C', 'R', 'F', 'R'],
+  wald: ['F', 'F', 'F', 'F'],
+  glocke: ['C', 'F', 'F', 'F'],
+  wegkreuz: ['F', 'R', 'R', 'R'],
+  leuchtfeuer: ['F', 'F', 'F', 'F'],
+  joker: ['J', 'J', 'J', 'J'],
+};
+export const SPECIAL: Kind[] = ['glocke', 'wegkreuz', 'leuchtfeuer', 'joker'];
+
+export interface Tile { id: number; kind: Kind; banner: boolean; rot: number }
+
+export const SIZE = 7;
+export const VALUE: Record<'C' | 'R' | 'F', number> = { C: 2, R: 1, F: 1 };
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0]; // oben, rechts, unten, links
+
+export const idx = (x: number, y: number) => y * SIZE + x;
+export const xy = (i: number) => [i % SIZE, Math.floor(i / SIZE)] as const;
+export function neighborIdx(i: number, e: number): number | null {
+  const [x, y] = xy(i); const nx = x + DX[e], ny = y + DY[e];
+  return nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE ? null : idx(nx, ny);
+}
+
+/** Kanten eines Plättchens nach Drehung (rot = Vierteldrehungen im Uhrzeigersinn). */
+export function rotated(kind: Kind, rot: number): Edge[] {
+  const e = KIND_EDGES[kind];
+  return [0, 1, 2, 3].map(k => e[(k - rot + 4 * 4) % 4]);
+}
+
+export interface Board {
+  cells: (Tile | null)[];
+  fog: boolean[];
+  /** Reihenfolge, in der der Nebel vorrückt: von oben links diagonal. */
+  fogOrder: number[];
+  /** Vernebelte Felder in der Reihenfolge des Vernebelns (für das Leuchtfeuer). */
+  fogged: number[];
+  treasure: boolean[];
+}
+
+export function fogOrder(): number[] {
+  const all = Array.from({ length: SIZE * SIZE }, (_, i) => i);
+  return all.sort((a, b) => { const [ax, ay] = xy(a), [bx, by] = xy(b); return ax + ay - (bx + by) || ay - by; });
+}
+
+export function emptyBoard(): Board {
+  return { cells: Array(SIZE * SIZE).fill(null), fog: Array(SIZE * SIZE).fill(false), fogOrder: fogOrder(), fogged: [], treasure: Array(SIZE * SIZE).fill(false) };
+}
+
+/** Kante e des Plättchens auf Feld i, Joker übernimmt die Art des Nachbarn (ohne Nachbarn: 'J'). */
+export function edgeAt(b: Board, i: number, e: number): Edge {
+  const t = b.cells[i]!;
+  const own = rotated(t.kind, t.rot)[e];
+  if (own !== 'J') return own;
+  const n = neighborIdx(i, e);
+  const nt = n !== null ? b.cells[n] : null;
+  if (!nt) return 'J';
+  const other = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
+  return other;
+}
+
+/** Nächstes Nebelfeld: erstes freies, unvernebeltes Feld in der Reihenfolge. */
+export function nextFog(b: Board): number | null {
+  for (const i of b.fogOrder) if (!b.fog[i] && !b.cells[i]) return i;
+  return null;
+}
+
+export function canPlace(b: Board, kind: Kind, rot: number, i: number): boolean {
+  if (b.cells[i] || b.fog[i]) return false;
+  const edges = rotated(kind, rot);
+  let hasNeighbor = false;
+  for (let e = 0; e < 4; e++) {
+    const n = neighborIdx(i, e);
+    if (n === null) continue;
+    const nt = b.cells[n];
+    if (!nt) continue;
+    hasNeighbor = true;
+    const theirs = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
+    if (edges[e] !== 'J' && theirs !== 'J' && edges[e] !== theirs) return false;
+  }
+  return hasNeighbor;
+}
+
+// ---------- Gebiete ----------
+interface Seg { i: number; type: 'C' | 'R' | 'F'; edges: number[] }
+
+/** Teilstücke eines Plättchens: gleiche Kanten hängen zusammen, beim Wegkreuz ist jeder Straßen-Ast eigen. */
+export function segments(b: Board, i: number): Seg[] {
+  const t = b.cells[i]!;
+  const edges = [0, 1, 2, 3].map(e => edgeAt(b, i, e));
+  const out: Seg[] = [];
+  for (const type of ['C', 'R', 'F'] as const) {
+    const es = [0, 1, 2, 3].filter(e => edges[e] === type);
+    if (!es.length) continue;
+    if (t.kind === 'wegkreuz' && type === 'R') es.forEach(e => out.push({ i, type, edges: [e] }));
+    else out.push({ i, type, edges: es });
+  }
+  return out;
+}
+
+export interface Area { type: 'C' | 'R' | 'F'; cells: number[]; closed: boolean; key: string; wegkreuz: number[] }
+
+export function areas(b: Board): Area[] {
+  const segs: Seg[] = [];
+  const segOf = new Map<string, number>(); // "i:e" → Index in segs
+  b.cells.forEach((t, i) => {
+    if (!t) return;
+    segments(b, i).forEach(s => { s.edges.forEach(e => segOf.set(`${i}:${e}`, segs.length)); segs.push(s); });
+  });
+  const parent = segs.map((_, k) => k);
+  const find = (k: number): number => (parent[k] === k ? k : (parent[k] = find(parent[k])));
+  const open = segs.map(() => false);
+  segs.forEach((s, k) => s.edges.forEach(e => {
+    const n = neighborIdx(s.i, e);
+    const other = n !== null ? segOf.get(`${n}:${(e + 2) % 4}`) : undefined;
+    if (other === undefined) open[k] = true;
+    else parent[find(k)] = find(other);
+  }));
+  const groups = new Map<number, number[]>();
+  segs.forEach((_, k) => { const r = find(k); groups.set(r, [...(groups.get(r) ?? []), k]); });
+  return [...groups.values()].map(ks => {
+    const cells = [...new Set(ks.map(k => segs[k].i))].sort((a, c) => a - c);
+    const type = segs[ks[0]].type;
+    return {
+      type, cells, closed: ks.every(k => !open[k]),
+      key: `${type}|${ks.map(k => `${segs[k].i}:${segs[k].edges.join('')}`).sort().join(',')}`,
+      wegkreuz: cells.filter(i => b.cells[i]!.kind === 'wegkreuz'),
+    };
+  });
+}
+
+/** Nebel berührt ein Gebiet, wenn ein Nebelfeld direkt neben einem seiner Plättchen liegt. */
+export function fogTouches(b: Board, cells: number[]): boolean {
+  return cells.some(i => [0, 1, 2, 3].some(e => { const n = neighborIdx(i, e); return n !== null && b.fog[n]; }));
+}
+
+/** Glocke: +1 je angrenzendem Plättchen außerhalb der Stadt. */
+export function bellBonus(b: Board, cells: number[]): number {
+  const inside = new Set(cells);
+  const out = new Set<number>();
+  cells.forEach(i => [0, 1, 2, 3].forEach(e => { const n = neighborIdx(i, e); if (n !== null && b.cells[n] && !inside.has(n)) out.add(n); }));
+  return out.size;
+}
+
+/** Wertung eines geschlossenen Gebiets: (Plättchen × Wert + Glocke) × 2 je Banner, vom Nebel berührt: Hälfte (abgerundet). */
+export function areaScore(tiles: number, type: 'C' | 'R' | 'F', banners: number, bell: number, half: boolean): number {
+  const raw = (tiles * VALUE[type] + bell) * 2 ** banners;
+  return half ? Math.floor(raw / 2) : raw;
+}
+
+/** Wegkreuz: (Summe der geschlossenen Äste) × Anzahl geschlossener Äste. */
+export function wegkreuzScore(branchTiles: number[]): number {
+  return branchTiles.reduce((a, c) => a + c, 0) * branchTiles.length;
+}
+
+export interface ScoreEvent { cells: number[]; type: 'C' | 'R' | 'F'; points: number; text: string; wegkreuz?: number; size: number }
+
+/** Wertet alle neu geschlossenen Gebiete. `scored` merkt sich bereits gewertete Gebiete, `wk` die geschlossenen Äste je Wegkreuz. */
+export function scoreNew(b: Board, scored: Set<string>, wk: Map<number, number[]>): ScoreEvent[] {
+  const ev: ScoreEvent[] = [];
+  for (const a of areas(b)) {
+    if (!a.closed || scored.has(a.key)) continue;
+    scored.add(a.key);
+    const half = fogTouches(b, a.cells);
+    if (a.type === 'R' && a.wegkreuz.length) {
+      for (const w of a.wegkreuz) {
+        const before = wegkreuzScore(wk.get(w) ?? []);
+        const branch = half ? Math.floor(a.cells.length / 2) : a.cells.length;
+        const list = [...(wk.get(w) ?? []), branch];
+        wk.set(w, list);
+        const after = wegkreuzScore(list);
+        ev.push({ cells: a.cells, type: 'R', points: after - before, wegkreuz: w, size: a.cells.length,
+          text: `Wegkreuz: (${list.join(' + ')}) × ${list.length} = ${after}${before ? ` (+${after - before})` : ''}${half ? ' · Nebel: Ast halbiert' : ''}` });
+      }
+      continue;
+    }
+    const banners = a.cells.filter(i => b.cells[i]!.banner).length;
+    const bell = a.type === 'C' && a.cells.some(i => b.cells[i]!.kind === 'glocke') ? bellBonus(b, a.cells) : 0;
+    const pts = areaScore(a.cells.length, a.type, banners, bell, half);
+    const name = a.type === 'C' ? 'Stadt' : a.type === 'R' ? 'Straße' : 'Wald';
+    const bellTxt = bell ? ` + ${bell} Glocke` : '';
+    const bTxt = banners ? ` × ${2 ** banners} Banner` : '';
+    const core = bell ? `(${a.cells.length} × ${VALUE[a.type]}${bellTxt})` : `${a.cells.length} × ${VALUE[a.type]}`;
+    ev.push({ cells: a.cells, type: a.type, points: pts, size: a.cells.length,
+      text: `${name}: ${core}${bTxt}${half ? ' ÷ 2 Nebel' : ''} = ${pts}` });
+  }
+  return ev;
+}
+
+/** Leuchtfeuer: die 2 zuletzt vernebelten Felder werden wieder frei. */
+export function lighthouse(b: Board): number[] {
+  const freed = b.fogged.splice(-2, 2);
+  freed.forEach(i => { b.fog[i] = false; });
+  return freed;
+}
+
+/** Nebel rückt 1 Feld vor. */
+export function advanceFog(b: Board): number | null {
+  const n = nextFog(b);
+  if (n === null) return null;
+  b.fog[n] = true; b.fogged.push(n);
+  return n;
+}
+
+// ---------- Zufall, Beutel, Run ----------
+export function rng(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+}
+
+/** Startbeutel (bestätigt 20.12.): 30 Grundplättchen in 8 Sorten + 4 Sondersteine = 34. 3 Stadtplättchen mit Banner. */
+export const START_BAG: [Kind, number, number][] = [ // Sorte, Anzahl, davon mit Banner
+  ['stadtEnde', 6, 2], ['stadtEcke', 4, 1], ['stadtGang', 3, 0], ['stadtMitte', 3, 0],
+  ['strasseGerade', 5, 0], ['strasseKurve', 4, 0], ['stadtStrasse', 3, 0], ['wald', 2, 0],
+  ['glocke', 1, 0], ['wegkreuz', 1, 0], ['leuchtfeuer', 1, 0], ['joker', 1, 0],
+];
+export function startBag(): Tile[] {
+  const out: Tile[] = []; let id = 1;
+  START_BAG.forEach(([k, n, ban]) => { for (let j = 0; j < n; j++) out.push({ id: id++, kind: k, banner: j < ban, rot: 0 }); });
+  return out;
+}
+export const START_TILE: Kind = 'stadtStrasse';
+export const CENTER = idx(3, 3);
+
+export interface Region { target: number; boss?: 'sturm' }
+export const REGIONS: Region[] = [{ target: 20 }, { target: 40 }, { target: 70 }, { target: 70, boss: 'sturm' }];
+export const MOVES = 12;
+export const TREASURES = 4;
+/** Shop erst ab Region 2: nach Region 1 kein Shop. */
+export const shopAfter = (regionIndex: number) => regionIndex >= 1;
+export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_BANNER = 5;
+export function goldFor(score: number, target: number) { return 5 + Math.floor(Math.max(0, score - target) / 10); }
+
+/** Aufträge im ersten Prototyp (bestätigt): je einmal pro Region. */
+export type QuestId = 'grosseStadt' | 'wegenetz' | 'schnellbau';
+export const QUESTS: QuestId[] = ['grosseStadt', 'wegenetz', 'schnellbau'];
+export function questDone(q: QuestId, events: ScoreEvent[], move: number, roadsClosed: number): boolean {
+  if (q === 'grosseStadt') return events.some(e => e.type === 'C' && e.size >= 5);
+  if (q === 'wegenetz') return roadsClosed >= 2;
+  return move <= 6 && events.some(e => e.type === 'C');
+}
+
+/** Boss Sturm: jedes 3. Plättchen ist fest gedreht (Richtung vorher sichtbar). */
+export const stormLocked = (move: number) => move % 3 === 0;
