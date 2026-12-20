@@ -34,7 +34,7 @@ Darum braucht hier jeder Zug eine sichtbare Wahl. Aufträge und Schatzfelder sor
 | Waldläufer | Schließe einen Wald mit mind. 4 Plättchen | +5 Punkte |
 | Nebelfrei | Am Regionsende ist kein Gebiet halbiert worden | 1 Sonderstein in den Beutel |
 | Schnellbau | Schließe eine Stadt bis Zug 6 | +5 Punkte |
-| Kreuzung | Ein Wegkreuz mit 3 geschlossenen Ästen | +3 Gold |
+| Drei Wege | Ein Wegkreuz mit 3 geschlossenen Ästen | +3 Gold |
 
 ## Karte entdecken ✅
 - Auf dem 7×7-Feld liegen pro Region 4 Schatzfelder, sichtbar als „?“.
