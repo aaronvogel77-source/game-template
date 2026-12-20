@@ -10,5 +10,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Z-Ideen verworfen. Neue Ideen mit Roguelike-Grundbau + Glück durch Ziehen (Karten o. ä. wie beim Reaktor) → Entwurf in docs/IDEEN_ROGUELIKE.md
 - [ ] 20.12.: Idee des Besitzers: Plättchen-Lege-Roguelike (Carcassonne-artig) → Grobkonzept in docs/IDEEN_ROGUELIKE.md, Abschnitt P1
 - [ ] 20.12.: R1–R10 genauer im Chat erklären (Ziel, Ablauf, wie der Wow-Effekt entsteht)
+- [ ] 20.12.: Nur Land-Leger und Reaktor im Detail ausarbeiten → Entwurf in docs/KANDIDATEN.md
+- [ ] 20.12.: Supervisor in eigenem Chat mit Zugriff auf diesen Chat, arbeitet wie der frühere Supervisor → Sitzung „Supervisor – Neues Spiel“ angelegt, erste Prüfung läuft
 
 ## Nächstes Paket
