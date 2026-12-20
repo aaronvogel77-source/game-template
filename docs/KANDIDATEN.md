@@ -65,7 +65,7 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 2. Kanten müssen passen: Stadt an Stadt, Straße an Straße, Wald an Wald.
 3. Ein Gebiet schließt, wenn es keine offene Kante mehr hat. Es wird sofort gewertet und die Zahl zählt hoch.
 4. Wertung: Plättchen im Gebiet × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner im Gebiet verdoppelt (×2 je Banner).
-5. Nebel: Er rückt jede Runde 1 Feld vor (das nächste Feld ist markiert). Ein offenes Gebiet, das er berührt, zählt beim Schließen nur noch die Hälfte.
+5. Nebel: Er rückt nach jedem Zug 1 Feld vor (das nächste Feld ist markiert). Ein offenes Gebiet, das er berührt, zählt beim Schließen nur noch die Hälfte.
 6. Am Ende der Region zählen offene Gebiete **0**.
 7. Die Punkte der Region müssen das Ziel schlagen.
 
@@ -76,7 +76,7 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 - Stadt aus 10 Plättchen bei Regionsende noch offen: **0**.
 - Nebel (vom Besitzer am 20.12. bestätigt): Der Nebel rückt nach jedem Zug 1 Feld vor, also 12 Felder pro Region auf einem 7×7-Raster. Stadt aus 6 Plättchen mit 2 Bannern = 48, vom Nebel berührt und danach geschlossen = **24**.
 
-**Gier-Moment:** Zug 9 von 12. Deine Stadt hat 6 Plättchen und 2 Banner, das wären 48, aber noch 2 offene Kanten. Der Beutel zeigt „noch 3 Stadt-Abschlüsse unter 14 Plättchen“. Schließt du jetzt eine kleine Stadt für 6 sicher oder setzt du alles auf die große?
+**Gier-Moment:** Zug 9 von 12. Deine Stadt hat 6 Plättchen und 2 Banner, das wären 48, aber noch 2 offene Kanten. Der Beutel zeigt „noch 3 Stadt-Abschlüsse unter 14 Plättchen“. Der Nebel ist noch 2 Felder von der Stadt entfernt, berührt er sie, zählt sie nur noch 24. Schließt du jetzt eine kleine Stadt für 6 sicher oder setzt du alles auf die große?
 
 **Wow-Moment:** Eine Riesenstadt schließt. Jedes Plättchen leuchtet nacheinander auf und zählt hoch, dann knallen die Banner: 20 → 40 → 80 → 160.
 
