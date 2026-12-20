@@ -95,6 +95,11 @@ export function canPlace(b: Board, kind: Kind, rot: number, i: number): boolean 
   return hasNeighbor;
 }
 
+/** Notlegen (Besitzer 20.12.): Passt nichts, musst du trotzdem legen – auf jedes freie Feld ohne Nebel, Kanten egal. */
+export function canForce(b: Board, i: number): boolean {
+  return !b.cells[i] && !b.fog[i];
+}
+
 // ---------- Gebiete ----------
 interface Seg { i: number; type: 'C' | 'R' | 'F'; edges: number[] }
 
@@ -127,7 +132,8 @@ export function areas(b: Board): Area[] {
   segs.forEach((s, k) => s.edges.forEach(e => {
     const n = neighborIdx(s.i, e);
     const other = n !== null ? segOf.get(`${n}:${(e + 2) % 4}`) : undefined;
-    if (other === undefined) open[k] = true;
+    // Kein Nachbar oder falsche Kantenart (nach Notlegen „verbaut“): Gebiet bleibt offen.
+    if (other === undefined || segs[other].type !== s.type) open[k] = true;
     else parent[find(k)] = find(other);
   }));
   const groups = new Map<number, number[]>();

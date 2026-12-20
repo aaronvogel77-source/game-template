@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  emptyBoard, idx, canPlace, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  emptyBoard, idx, canPlace, canForce, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
   Board, Kind, Tile, startBag, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
@@ -130,4 +130,20 @@ describe('Nebel und Run', () => {
     expect(questDone('wegenetz', [], 3, 2)).toBe(true);
   });
   it('Gold: 5 + 1 je volle 10 über dem Ziel', () => { expect(goldFor(45, 20)).toBe(7); });
+});
+
+describe('Notlegen (Besitzer 20.12.: „Passt nichts musst du trotzdem legen. Egal wo“)', () => {
+  it('Notlegen geht auf jedes freie Feld ohne Nebel', () => {
+    const b = emptyBoard();
+    expect(canForce(b, idx(0, 6))).toBe(true);
+    b.fog[idx(0, 6)] = true;
+    expect(canForce(b, idx(0, 6))).toBe(false);
+  });
+  it('Falsche Kante verbaut: Die Stadt kann nicht mehr schließen', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde');          // Stadt oben
+    put(b, 3, 2, 'strasseGerade');      // unten Wald → passt nicht (Notlegen)
+    const city = areas(b).find(a => a.type === 'C')!;
+    expect(city.closed).toBe(false);
+  });
 });

@@ -1,6 +1,6 @@
 import './style.css';
 import {
-  Board, Tile, Kind, emptyBoard, canPlace, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
+  Board, Tile, Kind, emptyBoard, canPlace, canForce, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
   startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
   goldFor, QUESTS, QuestId, questDone, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
@@ -66,8 +66,10 @@ function drawChoices() {
 }
 
 const cur = () => S.choices[S.sel];
-const legalCells = (c: Choice | undefined) => (c ? S.board.cells.map((_, i) => i).filter(i => canPlace(S.board, c.tile.kind, c.tile.rot, i)) : []);
 const anyLegal = () => S.choices.some(c => (c.locked ? [c.tile.rot] : [0, 1, 2, 3]).some(r => S.board.cells.some((_, i) => canPlace(S.board, c.tile.kind, r, i))));
+const legalCells = (c: Choice | undefined) => (!c ? [] : anyLegal()
+  ? S.board.cells.map((_, i) => i).filter(i => canPlace(S.board, c.tile.kind, c.tile.rot, i))
+  : S.board.cells.map((_, i) => i).filter(i => canForce(S.board, i)));
 
 function rotate() {
   const c = cur(); if (!c || c.locked) return;
@@ -76,7 +78,7 @@ function rotate() {
 
 function place(i: number) {
   const c = cur(); if (!c || S.leftovers || S.bannerPick) return;
-  if (!canPlace(S.board, c.tile.kind, c.tile.rot, i)) return;
+  if (!legalCells(c).includes(i)) return;
   const t = T();
   S.board.cells[i] = c.tile;
   if (c.fromReserve) S.reserve = null;
@@ -122,12 +124,6 @@ function pickBanner(kind: Kind) {
   if (t) t.banner = true;
   S.bannerPick = false;
   if (!S.leftovers) endMove(); else render();
-}
-
-function pass() {
-  S.choices.forEach(c => { if (!c.fromReserve) S.bag.push(c.tile); });
-  S.choices = []; S.log = [T().pass];
-  endMove();
 }
 
 function endMove() {
@@ -212,8 +208,8 @@ function render() {
         ${!S.leftovers && !S.bannerPick ? `<div class="muted small">${t.choose}</div>
         <div class="row">${S.choices.map((ch, j) => `<button class="pick ${j === S.sel ? 'sel' : ''}" data-a="sel" data-j="${j}">${tileHtml(ch.tile)}<span>${ch.fromReserve ? t.reserve + ': ' : ''}${K(ch.tile.kind).name}${ch.locked ? ` · ${t.locked}` : ''}</span></button>`).join('')}</div>
         ${c && K(c.tile.kind).rule ? `<div class="small">${K(c.tile.kind).rule}</div>` : ''}
-        <div class="btns"><button data-a="rotate" ${!c || c.locked ? 'disabled' : ''}>${t.rotate}</button>${!anyLegal() ? `<button data-a="pass">${t.pass}</button>` : ''}</div>
-        <div class="muted small">${c ? (legal.length ? t.placeHint : t.noPlace) : ''}</div>` : ''}
+        <div class="btns"><button data-a="rotate" ${!c || c.locked ? 'disabled' : ''}>${t.rotate}</button></div>
+        <div class="muted small">${c ? (!anyLegal() ? `<b class="red">${t.force}</b>` : legal.length ? t.placeHint : t.noPlace) : ''}</div>` : ''}
         ${S.log.length ? `<div class="log"><b>${t.log}:</b><br>${S.log.join('<br>')}</div>` : ''}
         <div class="bag"><b>${t.bag} (${S.bag.length}):</b> ${[...bagCounts().entries()].map(([k, n]) => `${K(k).name} ×${n}`).join(' · ')}</div>
       </div></div>`;
@@ -247,7 +243,6 @@ app.addEventListener('click', e => {
   if (a === 'sel') { const j = +el.dataset.j!; if (j === S.sel) rotate(); else { S.sel = j; render(); } }
   if (a === 'rotate') rotate();
   if (a === 'cell') place(+el.dataset.i!);
-  if (a === 'pass') pass();
   if (a === 'keep') keep(+el.dataset.j!);
   if (a === 'keepNone') keep(null);
   if (a === 'banner') pickBanner(el.dataset.k as Kind);

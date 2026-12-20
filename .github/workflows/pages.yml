@@ -1,4 +1,4 @@
-name: Deploy Reaktor-Prototyp
+name: Deploy Spaß-Prototyp (Land-Leger)
 # Nur von Hand starten: Deploy erst nach OK des Besitzers und Maxwells Bildschirm-Prüfung.
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: reaktor
+        working-directory: landleger
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +25,7 @@ jobs:
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: reaktor/dist
+          path: landleger/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

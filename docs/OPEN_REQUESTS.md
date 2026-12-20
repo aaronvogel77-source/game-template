@@ -58,5 +58,6 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Wegkreuz mit eigenem Dreh: (Summe der Äste) × Anzahl Äste, (3 + 3 + 3) × 3 = 27. Startbeutel 30 + 4 Sondersteine, 3 Banner
 - [ ] 20.12.: Wegkreuz: geschlossene Äste × ihre Anzahl (2 von 3 → 12, alle → 27, offen → 0). Startbeutel 34 neu bestätigt
 - [ ] 20.12.: Land-Leger-Prototyp v0.1 gebaut (landleger/), 22 Tests grün, Screenshots 390/360 ohne Fehler, Bot-Schätzung Region 1: Median 20. Noch nicht gepusht
+- [ ] 20.12.: Passt nichts → trotzdem legen, egal wo (nicht passende Kanten verbauen das Gebiet). Details b–i ohne Einwand. Push OK. Pages-Workflow baut jetzt landleger/ (Deploy weiter nur von Hand)
 
 ## Nächstes Paket
