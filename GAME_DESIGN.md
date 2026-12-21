@@ -27,3 +27,4 @@
 | 20.12. | Land-Leger v0.2.1 live: Stadtkanten als Bogen, fertige Städte dunkel mit ✓ | Besitzer hielt 2 fertige Städte für offen (Screenshot) | – |
 | 20.12. | Land-Leger v0.2.2 live: Nebel-Regeltext je Variante, Vorschau-Text „ohne Auftrags-Bonus“ | Maxwell-Fund (Text ≠ Code bei c) | – |
 | 21.12. | Land-Leger v0.3 live: auch ohne Nachbar legen, Stadtkante nicht zum Rand, Stadt-Gang-Anzeige korrigiert | Wünsche des Besitzers | Pflicht, an ein Plättchen anzulegen |
+| 21.12. | Land-Leger v0.3.1 live: Straßenkanten nicht zum Rand, Wald am Rand geschlossen | Maxwell-Fund: Rand machte Straßen und Wälder unsichtbar tot | Straße am Rand offen |
