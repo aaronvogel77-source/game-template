@@ -76,6 +76,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 21.12.: Spaß-Tor 2 bestanden (7/10, Variante a). Nebel-Halbierung prüfen (geprüft: funktioniert, nur direkt daneben, nicht schräg). Ziehen und Zurücklegen gefällt noch nicht → klären
 - [ ] 21.12.: Nebel: Halbierung sichtbar (½, +4 (8)) und schräg zählt mit. Ziehen: Hand mit 3 Plättchen (lokal fertig)
 - [ ] 21.12.: Deploy v0.4 erst nach Maxwell. Shop: „Entfernen wird teurer“ (2/3/4). „Es gibt keinen wirklich erstrebenswerten Inhalt im Shop außer Joker, der Shop ist tot, wir brauchen dringend Lösungsvorschläge“
+- [ ] 21.12.: Phase 4 Welle 1: seltene Plättchen Marktplatz, Feuerkorb, Tunnel (3D); Relikt nur Kartograf („der Rest verläuft sich … daran hat auch Arcana sein großes Problem gehabt“). Sturm: Sperre bleibt in der Hand. Push OK, Boss Zöllner → Wegelagerer
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)

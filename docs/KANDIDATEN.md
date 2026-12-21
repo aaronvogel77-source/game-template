@@ -91,7 +91,7 @@ Genre: Plättchen ziehen und anlegen. Eigenes Spiel: keine Carcassonne-Namen, ke
 - Hohlweg: Straßen dürfen über Wald gelegt werden.
 - Wanderhändler: Jede geschlossene Straße gibt 1 Gold je Plättchen.
 
-**Bosse (Beispiele):** Sturm (jedes 3. Plättchen wird zufällig gedreht, die Richtung ist vorher sichtbar), Erdrutsch (verschluckt nach Zug 8 das größte offene Gebiet), Zöllner (Straßen zählen 0).
+**Bosse (Beispiele):** Sturm (jedes 3. Plättchen wird zufällig gedreht, die Richtung ist vorher sichtbar), Erdrutsch (verschluckt nach Zug 8 das größte offene Gebiet), Wegelagerer (Straßen zählen 0; umbenannt 21.12., „Zöllner“ ist ein Carcassonne-Name).
 **Meta:** Plättchen- und Gebäude-Sammlung mit Silhouetten.
 **Varianten zum Vergleichen:** Der Nebel bleibt Teil des Kerns (Besitzer, 20.12.). `?variant=a` mit Nebel / `?variant=b` ohne Nebel, nur „offen = 0 am Ende“.
 **Ehrlich:** Am nächsten verwandt mit Carcassonne (Legeregel) und Dorfromantik (Plättchen, eher entspannt). Neu sind der Beutelbau, die Banner-Multiplikatoren und der Roguelike-Druck. Risiko: Auf dem Handy wird das Raster eng (7×7 bei ca. 48 px pro Feld, sollte gehen) und Drehen muss mit einem Tipp gehen.
