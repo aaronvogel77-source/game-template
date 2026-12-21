@@ -88,10 +88,13 @@ Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sonderste
 - Halbierung sichtbar: offene Gebiete neben Nebel tragen „½“, die Vorschau zeigt „+4 (8)“.
 - Hand mit 3 Plättchen: Lege 1, ziehe 1 nach. Keine Reserve und kein Zurücklegen mehr. Am Regionsende kommt die Hand zurück in den Beutel.
 
-## Phase 4, Welle 1 (Entwurf 21.12., ❓ wartet auf Bestätigung)
+## Phase 4, Welle 1 ✅ (bestätigt 21.12.: „So bauen“, 1 seltenes Angebot)
 Gewählt: Marktplatz, Feuerkorb, Tunnel (3D), Relikt Kartograf. Entfernen wird teurer (2/3/4).
 - **Marktplatz** (selten, 7 Gold): Stadt-Ende mit Markt. Hat seine Stadt beim Schließen mindestens 4 Plättchen, zählt sie zusätzlich ×2. Beispiel: Stadt aus 5 mit 1 Banner = 5 × 2 × 2 (Banner) × 2 (Markt) = **40**. Stadt aus 3 = 3 × 2 = **6** (Markt wirkt nicht).
 - **Feuerkorb** (selten, 6 Gold): Wald-Plättchen. Der Nebel betritt die 8 Felder rund um den Feuerkorb nicht, er überspringt sie in seiner Reihenfolge. Beispiel: Das nächste Nebelfeld wäre neben dem Feuerkorb, also nimmt der Nebel das übernächste.
 - **Tunnel** (selten, 6 Gold, 3D): Wird quer auf eine liegende gerade Straße gelegt (nur dort). Das Feld hat danach 2 getrennte Straßen. Die neuen Kanten müssen passen. Beispiel: Die Gerade läuft West–Ost, der Tunnel Nord–Süd. Straße Nord–Süd aus 3 Plättchen = **3**, die West–Ost-Straße zählt getrennt.
 - **Kartograf** (Relikt, 10 Gold, 1× pro Run): Ab der nächsten Region ist das Feld 8×8 statt 7×7. Ziele und Nebel-Geschwindigkeit bleiben.
 - **Shop-Aufbau:** 3 normale Angebote (Grundplättchen, je 3 Gold), 1 seltenes Angebot (Marktplatz, Feuerkorb, Tunnel oder einer der 4 Sondersteine, 6–7 Gold), Kartograf (10 Gold, solange nicht gekauft), Entfernen 2 → 3 → 4 Gold, Banner 5 Gold.
+
+- Zwei Marktplätze in einer Stadt = ×4. Feuerkorb: Halbier-Regel sonst unverändert. Tunnel: Ost–West bleibt gleich lang, Nord–Süd zählt getrennt. Kartograf 8×8: Start links oberhalb der Mitte, Nebel oben links, Randregel am neuen Rand.
+- Nebel-Stärke (Besitzer 21.12.: „2 Felder pro Zug“): Varianten a und b 2 Felder pro Zug (24 pro Region), Variante c 1 Feld pro Zug (12 pro Region).

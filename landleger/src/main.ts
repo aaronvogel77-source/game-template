@@ -1,8 +1,8 @@
 import './style.css';
 import {
   Board, Tile, Kind, emptyBoard, canPlace, canForce, blockedEdges, areas, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
-  startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
-  goldFor, QUESTS, QuestId, questDone, refill, fogHalfCells, bannerTargets, Variant, fogAdvances, previewPoints, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
+  startBag, START_TILE, center, setSize, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_BANNER, PRICE_KARTOGRAF, removePrice, RARE, BASIC, rarePrice, fogSteps,
+  goldFor, QUESTS, QuestId, questDone, tileEdges, refill, fogHalfCells, bannerTargets, Variant, fogAdvances, previewPoints, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
 import { TEXT, KIND_TEXT, Lang } from './texts';
 
@@ -25,6 +25,7 @@ interface State {
   choices: Choice[]; sel: number;
   bannerPick: boolean; bannerPlace: boolean;
   log: string[]; flash: Set<number>; won: boolean; offers: Kind[]; bought: boolean[];
+  rare: Kind | null; rareBought: boolean; kartograf: boolean; removed: number;
 }
 
 function newRun(): State {
@@ -32,7 +33,7 @@ function newRun(): State {
   const s: State = {
     screen: 'start', seed, rand: rng(seed), nextId: 1000, bag: startBag(variant), region: 0, move: 1, board: emptyBoard(),
     scored: new Set(), wk: new Map(), score: 0, gold: rich ? 99 : 0, questsDone: new Set(), roadsClosed: 0, cityByMove6: false,
-    choices: [], sel: 0, bannerPick: false, bannerPlace: false, log: [], flash: new Set(), won: false, offers: [], bought: [],
+    choices: [], sel: 0, bannerPick: false, bannerPlace: false, log: [], flash: new Set(), won: false, offers: [], bought: [], rare: null, rareBought: false, kartograf: false, removed: 0,
   };
   return s;
 }
@@ -42,11 +43,12 @@ const regionDef = () => REGIONS[S.region];
 const isBoss = () => !!regionDef().boss;
 
 function startRegion() {
+  setSize(S.kartograf ? 8 : 7);
   S.board = emptyBoard(); S.scored = new Set(); S.wk = new Map(); S.score = 0; S.move = 1;
   S.questsDone = new Set(); S.roadsClosed = 0; S.log = []; S.flash = new Set();
-  S.board.cells[CENTER] = { id: S.nextId++, kind: START_TILE, banner: false, rot: 0 };
+  S.board.cells[center()] = { id: S.nextId++, kind: START_TILE, banner: false, rot: 0 };
   // Schätze: 4 zufällige freie Felder, nicht in der Mitte und nicht auf den ersten Nebelfeldern
-  const forbidden = new Set([CENTER, ...S.board.fogOrder.slice(0, MOVES)]);
+  const forbidden = new Set([center(), ...S.board.fogOrder.slice(0, MOVES * fogSteps(variant))]);
   const free = S.board.cells.map((_, i) => i).filter(i => !forbidden.has(i));
   for (let k = 0; k < TREASURES && free.length; k++) S.board.treasure[free.splice(Math.floor(S.rand() * free.length), 1)[0]] = true;
   S.screen = 'play';
@@ -80,7 +82,7 @@ function place(i: number) {
   if (!legalCells(c).includes(i)) return;
   const t = T();
   if (!anyLegal()) c.tile.forced = true;
-  S.board.cells[i] = c.tile;
+  if (c.tile.kind === 'tunnel') S.board.cells[i]!.tunnel = c.tile; else S.board.cells[i] = c.tile;
   S.log = []; S.flash = new Set([i]);
   // Schatz
   if (S.board.treasure[i]) {
@@ -126,7 +128,7 @@ function pickBanner(kind: Kind) {
 }
 
 function endMove() {
-  if (fogAdvances(variant, S.move)) advanceFog(S.board);
+  for (let k = 0; k < fogSteps(variant); k++) advanceFog(S.board);
   S.move++;
   if (S.move > MOVES) { endRegion(); return; }
   drawChoices();
@@ -135,7 +137,7 @@ function endMove() {
 function endRegion() {
   // Hand und alle Plättchen zurück in den Beutel (ohne Startplättchen)
   S.choices.forEach(c => { c.tile.rot = 0; S.bag.push(c.tile); }); S.choices = []; S.sel = 0;
-  S.board.cells.forEach((tl, i) => { if (tl && i !== CENTER) { tl.rot = 0; tl.forced = false; S.bag.push(tl); } });
+  S.board.cells.forEach((tl, i) => { if (tl && i !== center()) { if (tl.tunnel) { tl.tunnel.rot = 0; S.bag.push(tl.tunnel); tl.tunnel = undefined; } tl.rot = 0; tl.forced = false; S.bag.push(tl); } });
   S.won = S.score >= regionDef().target;
   if (S.won) S.gold += goldFor(S.score, regionDef().target);
   S.screen = 'regionEnd';
@@ -145,8 +147,8 @@ function endRegion() {
 function afterRegion() {
   if (S.region >= REGIONS.length - 1) { S.screen = 'runEnd'; render(); return; }
   if (shopAfter(S.region)) {
-    const kinds = Object.keys(KIND_EDGES) as Kind[];
-    S.offers = [0, 1, 2].map(() => kinds[Math.floor(S.rand() * kinds.length)]);
+    S.offers = [0, 1, 2].map(() => BASIC[Math.floor(S.rand() * BASIC.length)]);
+    S.rare = RARE[Math.floor(S.rand() * RARE.length)]; S.rareBought = false;
     S.bought = [false, false, false];
     S.screen = 'shop'; render();
   } else { S.region++; startRegion(); }
@@ -157,12 +159,12 @@ const app = document.getElementById('app')!;
 const EDGE_POS = ['n', 'e', 's', 'w'];
 
 function tileHtml(tl: Tile, edges?: Edge[], blocked: number[] = [], done = false) {
-  const es = edges ?? rotated(tl.kind, tl.rot);
+  const es = edges ?? tileEdges(tl);
   const cityCount = es.filter(e => e === 'C').length;
   const parts = es.map((e, k) => e === 'C' ? `<i class="city ${EDGE_POS[k]}"></i>` : e === 'R' ? `<i class="road ${EDGE_POS[k]}"></i>` : e === 'J' ? `<i class="jok ${EDGE_POS[k]}"></i>` : '').join('');
   const center = cityCount >= 2 && tl.kind !== 'stadtGang' ? '<i class="cityc"></i>' : cityCount === 3 ? '' : '';
   const gang = tl.kind === 'stadtGang' ? `<i class="city ${tl.rot % 2 ? 'midh' : 'mid'}"></i>` : '';
-  const icon = tl.kind === 'glocke' ? '🔔' : tl.kind === 'leuchtfeuer' ? '✦' : tl.kind === 'joker' ? '★' : tl.kind === 'wegkreuz' ? '✚' : '';
+  const icon = tl.tunnel ? '⇅' : tl.kind === 'marktplatz' ? '⚖' : tl.kind === 'feuerkorb' ? '🔥' : tl.kind === 'tunnel' ? '⇅' : tl.kind === 'glocke' ? '🔔' : tl.kind === 'leuchtfeuer' ? '✦' : tl.kind === 'joker' ? '★' : tl.kind === 'wegkreuz' ? '✚' : '';
   return `<div class="tile ${done ? 'done' : ''}">${parts}${center}${gang}${es.some(e => e === 'R') && tl.kind !== 'wegkreuz' ? '<i class="roadc"></i>' : ''}${icon ? `<b class="ico">${icon}</b>` : ''}${tl.banner ? '<b class="ban">⚑</b>' : ''}${blocked.map(e => `<i class="blk ${EDGE_POS[e]}"></i>`).join('')}${tl.forced ? '<b class="x">✕</b>' : ''}${done ? '<b class="ok">✓</b>' : ''}</div>`;
 }
 
@@ -172,7 +174,7 @@ function boardHtml() {
   const halfCells = fogHalfCells(S.board);
   const doneCity = new Set<number>();
   areas(S.board).forEach(a => { if (a.type === 'C' && a.closed) a.cells.forEach(i => doneCity.add(i)); });
-  return `<div class="board">${S.board.cells.map((tl, i) => {
+  return `<div class="board" style="grid-template-columns:repeat(${SIZE},1fr)">${S.board.cells.map((tl, i) => {
     const cls = ['c', S.board.fog[i] ? 'fog' : '', i === nf ? 'nextfog' : '', legal.has(i) ? 'legal' : '', S.flash.has(i) ? 'flash' : ''].join(' ');
     const pv = legal.has(i) && !S.bannerPlace && cur() ? previewPoints(S.board, cur()!.tile, i, S.scored, S.wk) : 0;
     const pvFull = pv > 0 || (legal.has(i) && !S.bannerPlace && cur()) ? previewPoints(S.board, cur()!.tile, i, S.scored, S.wk, true) : 0;
@@ -230,7 +232,11 @@ function render() {
     h += `<div class="screen center"><h1>${t.shop}</h1><p>${t.gold}: <b>${S.gold}</b></p>
       <div class="offers">${S.offers.map((k, i) => `<div class="card offer"><div class="row">${tileHtml({ id: 0, kind: k, banner: false, rot: 0 })}<div><b>${K(k).name}</b><br><span class="small">${K(k).rule ?? ''}</span></div></div>
         <button data-a="buy" data-i="${i}" ${S.bought[i] || S.gold < PRICE_BUY ? 'disabled' : ''}>${t.buy(PRICE_BUY)}</button></div>`).join('')}</div>
-      <div class="card"><b>${t.remove(PRICE_REMOVE)}</b><div class="rm">${[...bagCounts().entries()].map(([k, n]) => `<button data-a="remove" data-k="${k}" ${S.gold < PRICE_REMOVE ? 'disabled' : ''}>${K(k).name} ×${n}</button>`).join('')}</div></div>
+      ${S.rare ? `<div class="card offer rare"><div class="row">${tileHtml({ id: 0, kind: S.rare, banner: false, rot: 0 })}<div><b>${t.rareTitle}: ${K(S.rare).name}</b><br><span class="small">${K(S.rare).rule ?? ''}</span></div></div>
+        <button data-a="buyRare" ${S.rareBought || S.gold < rarePrice(S.rare) ? 'disabled' : ''}>${S.rareBought ? t.owned : t.buy(rarePrice(S.rare))}</button></div>` : ''}
+      <div class="card offer rare"><b>${t.relicTitle}</b><br><span class="small">${t.kartograf}</span>
+        <button data-a="buyKarto" ${S.kartograf || S.gold < PRICE_KARTOGRAF ? 'disabled' : ''}>${S.kartograf ? t.owned : t.buy(PRICE_KARTOGRAF)}</button></div>
+      <div class="card"><b>${t.remove(removePrice(S.removed))}</b><div class="rm">${[...bagCounts().entries()].map(([k, n]) => `<button data-a="remove" data-k="${k}" ${S.gold < removePrice(S.removed) ? 'disabled' : ''}>${K(k).name} ×${n}</button>`).join('')}</div></div>
       <div class="card"><b>${t.addBanner(PRICE_BANNER)}</b><div class="rm">${[...bagCounts().entries()].filter(([k]) => S.bag.some(x => x.kind === k && !x.banner)).map(([k]) => `<button data-a="buyBanner" data-k="${k}" ${S.gold < PRICE_BANNER ? 'disabled' : ''}>${K(k).name}</button>`).join('')}</div></div>
       <button class="big" data-a="nextRegion">${t.next} →</button></div>`;
   } else {
@@ -253,9 +259,10 @@ app.addEventListener('click', e => {
   if (a === 'again') { S = newRun(); startRegion(); }
   if (a === 'nextRegion') { S.region++; startRegion(); }
   if (a === 'buy') { const i = +el.dataset.i!; if (!S.bought[i] && S.gold >= PRICE_BUY) { S.gold -= PRICE_BUY; S.bag.push({ id: S.nextId++, kind: S.offers[i], banner: false, rot: 0 }); S.bought[i] = true; render(); } }
-  if (a === 'remove') { const k = el.dataset.k as Kind; const j = S.bag.findIndex(x => x.kind === k); if (j >= 0 && S.gold >= PRICE_REMOVE) { S.gold -= PRICE_REMOVE; S.bag.splice(j, 1); render(); } }
+  if (a === 'remove') { const k = el.dataset.k as Kind; const j = S.bag.findIndex(x => x.kind === k); const p = removePrice(S.removed); if (j >= 0 && S.gold >= p) { S.gold -= p; S.removed++; S.bag.splice(j, 1); render(); } }
+  if (a === 'buyRare' && S.rare && !S.rareBought && S.gold >= rarePrice(S.rare)) { S.gold -= rarePrice(S.rare); S.bag.push({ id: S.nextId++, kind: S.rare, banner: false, rot: 0 }); S.rareBought = true; render(); }
+  if (a === 'buyKarto' && !S.kartograf && S.gold >= PRICE_KARTOGRAF) { S.gold -= PRICE_KARTOGRAF; S.kartograf = true; render(); }
   if (a === 'buyBanner') { const k = el.dataset.k as Kind; const tl = S.bag.find(x => x.kind === k && !x.banner); if (tl && S.gold >= PRICE_BANNER) { S.gold -= PRICE_BANNER; tl.banner = true; render(); } }
 });
 
 render();
-void SIZE;

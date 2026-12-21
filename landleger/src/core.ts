@@ -4,7 +4,8 @@
 export type Edge = 'C' | 'R' | 'F' | 'J'; // Stadt, Straße, Wald, Joker
 export type Kind =
   | 'stadtEnde' | 'stadtEcke' | 'stadtGang' | 'stadtMitte' | 'strasseGerade' | 'strasseKurve'
-  | 'stadtTor' | 'strasseEnde' | 'wald' | 'glocke' | 'wegkreuz' | 'leuchtfeuer' | 'joker';
+  | 'stadtTor' | 'strasseEnde' | 'wald' | 'glocke' | 'wegkreuz' | 'leuchtfeuer' | 'joker'
+  | 'marktplatz' | 'feuerkorb' | 'tunnel';
 
 /** Kanten in der Reihenfolge oben, rechts, unten, links (ungedreht). */
 export const KIND_EDGES: Record<Kind, Edge[]> = {
@@ -21,12 +22,24 @@ export const KIND_EDGES: Record<Kind, Edge[]> = {
   wegkreuz: ['F', 'R', 'R', 'R'],
   leuchtfeuer: ['F', 'F', 'F', 'F'],
   joker: ['J', 'J', 'J', 'J'],
+  marktplatz: ['C', 'F', 'F', 'F'],   // Welle 1 (21.12.)
+  feuerkorb: ['F', 'F', 'F', 'F'],
+  tunnel: ['F', 'R', 'F', 'R'],       // wird quer auf eine liegende Gerade gelegt
 };
+/** Seltene Plättchen (Shop, Welle 1 + Sondersteine). */
+export const RARE: Kind[] = ['marktplatz', 'feuerkorb', 'tunnel', 'glocke', 'wegkreuz', 'leuchtfeuer', 'joker'];
+export const RARE_PRICE: Partial<Record<Kind, number>> = { marktplatz: 7 };
+export const rarePrice = (k: Kind) => RARE_PRICE[k] ?? 6;
+export const BASIC: Kind[] = ['stadtEnde', 'stadtEcke', 'stadtGang', 'stadtMitte', 'strasseGerade', 'strasseEnde', 'strasseKurve', 'stadtTor', 'wald'];
 export const SPECIAL: Kind[] = ['glocke', 'wegkreuz', 'leuchtfeuer', 'joker'];
 
-export interface Tile { id: number; kind: Kind; banner: boolean; rot: number; forced?: boolean }
+export interface Tile { id: number; kind: Kind; banner: boolean; rot: number; forced?: boolean; tunnel?: Tile }
 
-export const SIZE = 7;
+/** Feldgröße: 7, mit Relikt Kartograf 8 (21.12.). */
+export let SIZE = 7;
+export function setSize(n: number) { SIZE = n; }
+/** Startfeld: Mitte bzw. bei gerader Größe links oberhalb der Mitte. */
+export const center = () => idx(Math.floor((SIZE - 1) / 2), Math.floor((SIZE - 1) / 2));
 export const VALUE: Record<'C' | 'R' | 'F', number> = { C: 2, R: 1, F: 1 };
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0]; // oben, rechts, unten, links
 
@@ -35,6 +48,11 @@ export const xy = (i: number) => [i % SIZE, Math.floor(i / SIZE)] as const;
 export function neighborIdx(i: number, e: number): number | null {
   const [x, y] = xy(i); const nx = x + DX[e], ny = y + DY[e];
   return nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE ? null : idx(nx, ny);
+}
+
+/** Kanten eines liegenden Plättchens: mit Tunnel ist es auf allen 4 Seiten Straße. */
+export function tileEdges(t: Tile): Edge[] {
+  return t.tunnel ? ['R', 'R', 'R', 'R'] : rotated(t.kind, t.rot);
 }
 
 /** Kanten eines Plättchens nach Drehung (rot = Vierteldrehungen im Uhrzeigersinn). */
@@ -65,24 +83,34 @@ export function emptyBoard(): Board {
 /** Kante e des Plättchens auf Feld i, Joker übernimmt die Art des Nachbarn (ohne Nachbarn: 'J'). */
 export function edgeAt(b: Board, i: number, e: number): Edge {
   const t = b.cells[i]!;
-  const own = rotated(t.kind, t.rot)[e];
+  const own = tileEdges(t)[e];
   if (own !== 'J') return own;
   const n = neighborIdx(i, e);
   const nt = n !== null ? b.cells[n] : null;
   if (!nt) return 'J';
-  const other = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
+  const other = nt.kind === 'joker' ? 'J' : tileEdges(nt)[(e + 2) % 4];
   return other;
 }
 
 /** Nächstes Nebelfeld: erstes freies, unvernebeltes Feld in der Reihenfolge. */
 export function nextFog(b: Board): number | null {
-  for (const i of b.fogOrder) if (!b.fog[i] && !b.cells[i]) return i;
+  for (const i of b.fogOrder) if (!b.fog[i] && !b.cells[i] && !nearFire(b, i)) return i;
   return null;
+}
+/** Feuerkorb (Welle 1): Der Nebel betritt die 8 Felder rund um einen Feuerkorb nicht. */
+export function nearFire(b: Board, i: number): boolean {
+  const [x, y] = xy(i);
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx >= 0 && ny >= 0 && nx < SIZE && ny < SIZE && b.cells[idx(nx, ny)]?.kind === 'feuerkorb') return true;
+  }
+  return false;
 }
 
 /** Legeregel (Besitzer 21.12.): auf jedes freie Feld ohne Nebel, auch ohne Nachbar.
  *  Liegen Nachbarn an, müssen die Kanten passen. Stadt- und Straßenkanten dürfen nicht zum Kartenrand zeigen (21.12.). */
 export function canPlace(b: Board, kind: Kind, rot: number, i: number): boolean {
+  if (kind === 'tunnel') return canTunnel(b, i);
   if (b.cells[i] || b.fog[i]) return false;
   const edges = rotated(kind, rot);
   for (let e = 0; e < 4; e++) {
@@ -90,8 +118,26 @@ export function canPlace(b: Board, kind: Kind, rot: number, i: number): boolean 
     if (n === null) { if (edges[e] === 'C' || edges[e] === 'R') return false; continue; }
     const nt = b.cells[n];
     if (!nt) continue;
-    const theirs = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
+    const theirs = nt.kind === 'joker' ? 'J' : tileEdges(nt)[(e + 2) % 4];
     if (edges[e] !== 'J' && theirs !== 'J' && edges[e] !== theirs) return false;
+  }
+  return true;
+}
+
+/** Tunnel (Welle 1): nur quer auf eine liegende gerade Straße ohne Tunnel. Die neuen Straßenkanten müssen passen
+ *  und dürfen nicht zum Rand zeigen. */
+export function canTunnel(b: Board, i: number): boolean {
+  const t = b.cells[i];
+  if (!t || t.kind !== 'strasseGerade' || t.tunnel || b.fog[i]) return false;
+  const base = rotated(t.kind, t.rot);
+  for (let e = 0; e < 4; e++) {
+    if (base[e] === 'R') continue;
+    const n = neighborIdx(i, e);
+    if (n === null) return false;
+    const nt = b.cells[n];
+    if (!nt) continue;
+    const theirs = nt.kind === 'joker' ? 'J' : tileEdges(nt)[(e + 2) % 4];
+    if (theirs !== 'R' && theirs !== 'J') return false;
   }
   return true;
 }
@@ -113,6 +159,11 @@ export function segments(b: Board, i: number): Seg[] {
     const es = [0, 1, 2, 3].filter(e => edges[e] === type);
     if (!es.length) continue;
     if (t.kind === 'wegkreuz' && type === 'R') es.forEach(e => out.push({ i, type, edges: [e] }));
+    else if (t.tunnel && type === 'R') {
+      const base = rotated(t.kind, t.rot);
+      out.push({ i, type, edges: es.filter(e => base[e] === 'R') });
+      out.push({ i, type, edges: es.filter(e => base[e] !== 'R') });
+    }
     else out.push({ i, type, edges: es });
   }
   return out;
@@ -174,8 +225,10 @@ export function bellBonus(b: Board, cells: number[]): number {
 }
 
 /** Wertung eines geschlossenen Gebiets: (Plättchen × Wert + Glocke) × 2 je Banner, vom Nebel berührt: Hälfte (abgerundet). */
-export function areaScore(tiles: number, type: 'C' | 'R' | 'F', banners: number, bell: number, half: boolean): number {
-  const raw = (tiles * VALUE[type] + bell) * 2 ** banners;
+export function areaScore(tiles: number, type: 'C' | 'R' | 'F', banners: number, bell: number, half: boolean, markets = 0): number {
+  // Marktplatz (Welle 1): Stadt ab 4 Plättchen ×2 je Marktplatz.
+  const m = type === 'C' && tiles >= 4 ? 2 ** markets : 1;
+  const raw = (tiles * VALUE[type] + bell) * 2 ** banners * m;
   return half ? Math.floor(raw / 2) : raw;
 }
 
@@ -208,13 +261,15 @@ export function scoreNew(b: Board, scored: Set<string>, wk: Map<number, number[]
     // Banner zählen nur für Städte (Besitzer 20.12.).
     const banners = a.type === 'C' ? a.cells.filter(i => b.cells[i]!.banner).length : 0;
     const bell = a.type === 'C' && a.cells.some(i => b.cells[i]!.kind === 'glocke') ? bellBonus(b, a.cells) : 0;
-    const pts = areaScore(a.cells.length, a.type, banners, bell, half);
+    const markets = a.type === 'C' ? a.cells.filter(i => b.cells[i]!.kind === 'marktplatz').length : 0;
+    const pts = areaScore(a.cells.length, a.type, banners, bell, half, markets);
     const name = a.type === 'C' ? 'Stadt' : a.type === 'R' ? 'Straße' : 'Wald';
     const bellTxt = bell ? ` + ${bell} Glocke` : '';
     const bTxt = banners ? ` × ${2 ** banners} Banner` : '';
+    const mTxt = markets && a.cells.length >= 4 ? ` × ${2 ** markets} Markt` : '';
     const core = bell ? `(${a.cells.length} × ${VALUE[a.type]}${bellTxt})` : `${a.cells.length} × ${VALUE[a.type]}`;
     ev.push({ cells: a.cells, type: a.type, points: pts, size: a.cells.length,
-      text: `${name}: ${core}${bTxt}${half ? ' ÷ 2 Nebel' : ''} = ${pts}` });
+      text: `${name}: ${core}${bTxt}${mTxt}${half ? ' ÷ 2 Nebel' : ''} = ${pts}` });
   }
   return ev;
 }
@@ -261,16 +316,18 @@ export function startBag(variant: Variant = 'a'): Tile[] {
 }
 /** Variante c „Langsamer Nebel“ (Besitzer 20.12.): Der Nebel rückt nur nach jedem 2. Zug vor (6 statt 12 Felder). */
 export const fogAdvances = (variant: Variant, move: number) => variant !== 'c' || move % 2 === 0;
+/** Nebel-Stärke (Besitzer 21.12.: „2 Felder pro Zug“). Variante c bleibt halb so schnell: 1 Feld pro Zug. */
+export const fogSteps = (variant: Variant) => (variant === 'c' ? 1 : 2);
 
 /** Vorschau: Punkte, die ein Legen sofort bringen würde (nur Gebietswertung, ohne Aufträge und Schätze). */
 export function previewPoints(b: Board, tile: Tile, i: number, scored: Set<string>, wk: Map<number, number[]>, ignoreFog = false): number {
   const bb: Board = { ...b, cells: [...b.cells], fog: ignoreFog ? b.fog.map(() => false) : [...b.fog], fogged: [...b.fogged] };
-  bb.cells[i] = { ...tile };
+  if (tile.kind === 'tunnel') bb.cells[i] = { ...bb.cells[i]!, tunnel: tile }; else bb.cells[i] = { ...tile };
   if (tile.kind === 'leuchtfeuer') lighthouse(bb);
   return scoreNew(bb, new Set(scored), new Map([...wk].map(([k, v]) => [k, [...v]]))).reduce((a, e) => a + e.points, 0);
 }
 export const START_TILE: Kind = 'stadtTor';
-export const CENTER = idx(3, 3);
+export const CENTER = 3 * 7 + 3; // nur für Tests mit 7×7
 
 export interface Region { target: number; boss?: 'sturm' }
 export const REGIONS: Region[] = [{ target: 20 }, { target: 40 }, { target: 70 }, { target: 70, boss: 'sturm' }];
@@ -278,7 +335,9 @@ export const MOVES = 12;
 export const TREASURES = 4;
 /** Shop erst ab Region 2: nach Region 1 kein Shop. */
 export const shopAfter = (regionIndex: number) => regionIndex >= 1;
-export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_BANNER = 5;
+export const PRICE_BUY = 3, PRICE_REMOVE = 2, PRICE_BANNER = 5, PRICE_KARTOGRAF = 10;
+/** Entfernen wird teurer (Besitzer 21.12.): 2, dann 3, dann 4 Gold … */
+export const removePrice = (alreadyRemoved: number) => PRICE_REMOVE + alreadyRemoved;
 export function goldFor(score: number, target: number) { return 5 + Math.floor(Math.max(0, score - target) / 10); }
 
 /** Aufträge im ersten Prototyp (bestätigt): je einmal pro Region. */
@@ -297,11 +356,11 @@ export const stormLocked = (move: number) => move % 3 === 0;
 /** Verbaute Kanten: Nachbar vorhanden, Kantenart passt nicht (nach Notlegen). Für die rote Markierung. */
 export function blockedEdges(b: Board, i: number): number[] {
   const t = b.cells[i]; if (!t) return [];
-  const mine = rotated(t.kind, t.rot);
+  const mine = tileEdges(t);
   return [0, 1, 2, 3].filter(e => {
     const n = neighborIdx(i, e); const nt = n !== null ? b.cells[n] : null;
     if (!nt) return false;
-    const theirs = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
+    const theirs = nt.kind === 'joker' ? 'J' : tileEdges(nt)[(e + 2) % 4];
     return mine[e] !== 'J' && theirs !== 'J' && mine[e] !== theirs;
   });
 }

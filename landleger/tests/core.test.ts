@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, fogAdvances, previewPoints, refill, fogHalfCells, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  emptyBoard, idx, canPlace, setSize, center, fogSteps, removePrice, nearFire, canTunnel, canForce, blockedEdges, bannerTargets, fogAdvances, previewPoints, refill, fogHalfCells, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
   Board, Kind, Tile, startBag, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
@@ -320,5 +320,55 @@ describe('21.12.: Nebel schräg, Halbierung sichtbar, Hand mit 3', () => {
     let onBoard = 0;
     for (let m = 0; m < 12; m++) { hand.splice(0, 1); onBoard++; hand.push(...refill(hand, bag, rand)); expect(bag.length + hand.length + onBoard).toBe(34); }
     expect(hand.length).toBe(3);
+  });
+});
+
+describe('Phase 4 Welle 1 (Besitzer 21.12.)', () => {
+  it('Marktplatz: Stadt aus 5 + 1 Banner = 40, Stadt aus 3 = 6, 2 Märkte in Stadt aus 4 = 32', () => {
+    expect(areaScore(5, 'C', 1, 0, false, 1)).toBe(40);
+    expect(areaScore(3, 'C', 0, 0, false, 1)).toBe(6);
+    expect(areaScore(4, 'C', 0, 0, false, 2)).toBe(32);
+  });
+  it('Marktplatz im Spiel: Stadt-Mitte + 2 Enden + Marktplatz = Stadt aus 4 = 4 × 2 × 2 = 16', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtMitte'); put(b, 3, 2, 'stadtEnde', 2); put(b, 4, 3, 'stadtEnde', 3); put(b, 2, 3, 'marktplatz', 1);
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(16);
+  });
+  it('Feuerkorb: Nebel überspringt die 8 Felder rundum', () => {
+    const b = emptyBoard();
+    put(b, 1, 1, 'feuerkorb');
+    expect(nearFire(b, idx(0, 0))).toBe(true);
+    expect(nextFog(b)).not.toBe(idx(0, 0));
+    expect(nearFire(b, nextFog(b)!)).toBe(false);
+  });
+  it('Tunnel: nur quer auf eine liegende Gerade; neue Straße zählt getrennt (Nord–Süd aus 3 = 3)', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'strasseGerade');                 // West–Ost
+    expect(canTunnel(b, idx(3, 3))).toBe(true);
+    expect(canTunnel(b, idx(3, 2))).toBe(false);  // kein Plättchen
+    b.cells[idx(3, 3)]!.tunnel = { id: 500, kind: 'tunnel', banner: false, rot: 0 };
+    put(b, 3, 2, 'strasseEnde', 0);                // Straße zeigt nach unten (Kante unten)
+    put(b, 3, 4, 'strasseEnde', 2);                // Straße zeigt nach oben
+    const roads = areas(b).filter(a => a.type === 'R');
+    const ns = roads.find(a => a.cells.includes(idx(3, 2)))!;
+    expect(ns.cells.length).toBe(3); expect(ns.closed).toBe(true);
+    const we = roads.find(a => !a.cells.includes(idx(3, 2)) && a.cells.includes(idx(3, 3)))!;
+    expect(we).toBeTruthy(); expect(we.closed).toBe(false);
+  });
+  it('Nebel 2 Felder pro Zug (c: 1)', () => {
+    expect(fogSteps('a')).toBe(2); expect(fogSteps('b')).toBe(2); expect(fogSteps('c')).toBe(1);
+  });
+  it('Entfernen wird teurer: 2, 3, 4', () => {
+    expect([0, 1, 2].map(removePrice)).toEqual([2, 3, 4]);
+  });
+  it('Kartograf: 8×8, Start links oberhalb der Mitte, Randregel am neuen Rand', () => {
+    setSize(8);
+    try {
+      const b = emptyBoard();
+      expect(b.cells.length).toBe(64);
+      expect(center()).toBe(idx(3, 3));
+      expect(canPlace(b, 'stadtEnde', 1, idx(7, 4))).toBe(false); // Stadt zeigt zum rechten Rand
+      expect(canPlace(b, 'stadtEnde', 3, idx(7, 4))).toBe(true);
+    } finally { setSize(7); }
   });
 });

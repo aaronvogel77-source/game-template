@@ -35,8 +35,8 @@ const de = {
   rotate: 'Drehen ↻',
   locked: 'Sturm: fest gedreht',
   placeHint: 'Grün umrandete Felder passen. „+8“ zeigt die Punkte des Gebiets, die dort sofort fallen (ohne Auftrags-Bonus). „+4 (8)“ heißt: Der Nebel halbiert 8 auf 4. Tippe darauf.',
-  fogEvery: 'Der Nebel rückt nach jedem Zug 1 Feld vor',
-  fogEvery2: 'Der Nebel rückt nur nach jedem 2. Zug 1 Feld vor – 6 Felder pro Region',
+  fogEvery: 'Der Nebel rückt nach jedem Zug 2 Felder vor (24 pro Region)',
+  fogEvery2: 'Der Nebel rückt nach jedem Zug 1 Feld vor (12 pro Region)',
   noPlace: 'In dieser Drehung passt es nirgends. Dreh es oder wähle das andere.',
   force: 'Nichts passt: Du musst trotzdem legen – auf ein beliebiges freies Feld. Nicht passende Kanten verbauen das Gebiet.',
   bag: 'Beutel',
@@ -55,10 +55,14 @@ const de = {
   buy: (p: number) => `Kaufen (${p} Gold)`,
   remove: (p: number) => `Plättchen aus dem Beutel entfernen (${p} Gold)`,
   addBanner: (p: number) => `Banner aufkleben (${p} Gold)`,
+  rareTitle: 'Selten',
+  relicTitle: 'Relikt',
+  kartograf: 'Kartograf: Ab der nächsten Region ist das Feld 8×8 statt 7×7.',
+  owned: 'gekauft',
   runWon: 'Run gewonnen!', again: 'Neuer Run', lang: 'English',
   openZero: 'Offene Gebiete zählen 0.',
-  variantName: { a: 'Variante a (Stand v0.1)', b: 'Variante b: kleine Städte', c: 'Variante c: langsamer Nebel' } as Record<'a' | 'b' | 'c', string>,
-  variantHint: 'Wechseln über die Adresse: ?variant=a, ?variant=b oder ?variant=c. b: Stadt-Ende 10, Ecke 2, Gang 1, Mitte 3. c: Nebel rückt nur jeden 2. Zug vor.',
+  variantName: { a: 'Variante a (Grundbeutel)', b: 'Variante b: kleine Städte', c: 'Variante c: langsamer Nebel' } as Record<'a' | 'b' | 'c', string>,
+  variantHint: 'Wechseln über die Adresse: ?variant=a, ?variant=b oder ?variant=c. b: Stadt-Ende 10, Ecke 2, Gang 1, Mitte 3. c: Nebel nur 1 statt 2 Felder pro Zug.',
 };
 
 const en: typeof de = {
@@ -94,8 +98,8 @@ const en: typeof de = {
   rotate: 'Rotate ↻',
   locked: 'Storm: rotation locked',
   placeHint: 'Green-outlined cells fit. “+8” shows the area points you would score there at once (without quest bonus). “+4 (8)” means fog halves 8 to 4. Tap one.',
-  fogEvery: 'The fog advances 1 cell after every move',
-  fogEvery2: 'The fog advances 1 cell only after every 2nd move – 6 cells per region',
+  fogEvery: 'The fog advances 2 cells after every move (24 per region)',
+  fogEvery2: 'The fog advances 1 cell after every move (12 per region)',
   noPlace: 'Fits nowhere in this rotation. Rotate it or choose the other.',
   force: 'Nothing fits: you must still place – on any free cell. Mismatched edges block that area.',
   bag: 'Bag',
@@ -114,10 +118,14 @@ const en: typeof de = {
   buy: p => `Buy (${p} gold)`,
   remove: p => `Remove a tile from the bag (${p} gold)`,
   addBanner: p => `Add a banner (${p} gold)`,
+  rareTitle: 'Rare',
+  relicTitle: 'Relic',
+  kartograf: 'Cartographer: from the next region the field is 8×8 instead of 7×7.',
+  owned: 'owned',
   runWon: 'Run won!', again: 'New run', lang: 'Deutsch',
   openZero: 'Open areas score 0.',
   variantName: { a: 'Variant a (v0.1)', b: 'Variant b: small cities', c: 'Variant c: slow fog' },
-  variantHint: 'Switch via the address: ?variant=a, ?variant=b or ?variant=c. b: city end 10, corner 2, passage 1, centre 3. c: fog advances only every 2nd move.',
+  variantHint: 'Switch via the address: ?variant=a, ?variant=b or ?variant=c. b: city end 10, corner 2, passage 1, centre 3. c: fog 1 instead of 2 cells per move.',
 };
 
 export const TEXT: Record<Lang, typeof de> = { de, en };
@@ -131,6 +139,9 @@ export const KIND_TEXT: Record<Lang, Record<Kind, { name: string; rule?: string 
     wegkreuz: { name: 'Wegkreuz ✚', rule: '3 Straßen-Äste. Jeder geschlossene Ast zählt mit: (Summe der Äste) × Anzahl. 2 Äste mit je 3 → 12, alle 3 → 27.' },
     leuchtfeuer: { name: 'Leuchtfeuer ✦', rule: 'Beim Legen werden die 2 zuletzt vernebelten Felder wieder frei (Nebel 5 → 3).' },
     joker: { name: 'Joker ★', rule: 'Passt an alles und übernimmt die Art des Nachbarn. Zählt in jedem angrenzenden Gebiet als 1 Plättchen.' },
+    marktplatz: { name: 'Marktplatz ⚖', rule: 'Stadt-Ende. Hat seine Stadt beim Schließen mind. 4 Plättchen, zählt sie zusätzlich ×2 (2 Märkte: ×4). Stadt aus 5 mit 1 Banner = 5 × 2 × 2 × 2 = 40.' },
+    feuerkorb: { name: 'Feuerkorb 🔥', rule: 'Wald. Der Nebel betritt die 8 Felder rund um den Feuerkorb nicht und überspringt sie.' },
+    tunnel: { name: 'Tunnel ⇅', rule: 'Wird quer auf eine liegende gerade Straße gelegt. Das Feld hat dann 2 getrennte Straßen. Neue Straße aus 3 = 3.' },
   },
   en: {
     stadtEnde: { name: 'City end' }, stadtEcke: { name: 'City corner' }, stadtGang: { name: 'City passage' },
@@ -140,5 +151,8 @@ export const KIND_TEXT: Record<Lang, Record<Kind, { name: string; rule?: string 
     wegkreuz: { name: 'Waycross ✚', rule: '3 road branches. Every closed branch counts: (sum of branches) × number. 2 branches of 3 → 12, all 3 → 27.' },
     leuchtfeuer: { name: 'Beacon ✦', rule: 'When placed, the 2 most recently fogged cells are cleared (fog 5 → 3).' },
     joker: { name: 'Joker ★', rule: 'Fits anything and takes on its neighbour’s type. Counts as 1 tile in every adjacent area.' },
+    marktplatz: { name: 'Marketplace ⚖', rule: 'City end. If its city has at least 4 tiles when closed, it scores ×2 extra (2 markets: ×4). City of 5 with 1 banner = 5 × 2 × 2 × 2 = 40.' },
+    feuerkorb: { name: 'Fire basket 🔥', rule: 'Forest. Fog never enters the 8 cells around it and skips them.' },
+    tunnel: { name: 'Tunnel ⇅', rule: 'Placed across a straight road already on the board. The cell then holds 2 separate roads. New road of 3 = 3.' },
   },
 };

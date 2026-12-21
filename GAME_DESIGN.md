@@ -28,3 +28,4 @@
 | 20.12. | Land-Leger v0.2.2 live: Nebel-Regeltext je Variante, Vorschau-Text „ohne Auftrags-Bonus“ | Maxwell-Fund (Text ≠ Code bei c) | – |
 | 21.12. | Land-Leger v0.3 live: auch ohne Nachbar legen, Stadtkante nicht zum Rand, Stadt-Gang-Anzeige korrigiert | Wünsche des Besitzers | Pflicht, an ein Plättchen anzulegen |
 | 21.12. | Land-Leger v0.3.1 live: Straßenkanten nicht zum Rand, Wald am Rand geschlossen | Maxwell-Fund: Rand machte Straßen und Wälder unsichtbar tot | Straße am Rand offen |
+| 21.12. | Land-Leger v0.4 (bea0dd0) live: Hand mit 3, Nebel schräg, ½, „+4 (8)“ | Spaß-Tor 2 bestanden (7), Wünsche des Besitzers | Reserve, Zurücklegen |
