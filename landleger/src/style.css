@@ -65,3 +65,5 @@ button.big { font-size: 18px; padding: 14px 22px; background: #3b6fd6; width: 10
 .c.legal .tile { box-shadow: inset 0 0 0 3px #5ad67a; }
 .tile.done .city, .tile.done .cityc { background: #7a4a1e; }
 .tile .ok { position: absolute; top: 1px; right: 2px; font-size: 12px; font-weight: bold; color: #5ad67a; z-index: 3; }
+.c .pv.half { color: #ff9f6e; }
+.c .halfm { position: absolute; bottom: 1px; left: 2px; font-size: 12px; font-weight: bold; color: #fff; background: rgba(120,120,130,.9); border-radius: 3px; padding: 0 3px; z-index: 4; }

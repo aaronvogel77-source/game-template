@@ -152,9 +152,17 @@ export function areas(b: Board): Area[] {
   });
 }
 
-/** Nebel berührt ein Gebiet, wenn ein Nebelfeld direkt neben einem seiner Plättchen liegt. */
+/** Nebel berührt ein Gebiet, wenn ein Nebelfeld direkt oder schräg neben einem seiner Plättchen liegt (schräg seit 21.12., Besitzer). */
 export function fogTouches(b: Board, cells: number[]): boolean {
-  return cells.some(i => [0, 1, 2, 3].some(e => { const n = neighborIdx(i, e); return n !== null && b.fog[n]; }));
+  return cells.some(i => {
+    const [x, y] = xy(i);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < SIZE && ny < SIZE && b.fog[idx(nx, ny)]) return true;
+    }
+    return false;
+  });
 }
 
 /** Glocke: +1 je angrenzendem Plättchen außerhalb der Stadt. */
@@ -255,8 +263,8 @@ export function startBag(variant: Variant = 'a'): Tile[] {
 export const fogAdvances = (variant: Variant, move: number) => variant !== 'c' || move % 2 === 0;
 
 /** Vorschau: Punkte, die ein Legen sofort bringen würde (nur Gebietswertung, ohne Aufträge und Schätze). */
-export function previewPoints(b: Board, tile: Tile, i: number, scored: Set<string>, wk: Map<number, number[]>): number {
-  const bb: Board = { ...b, cells: [...b.cells], fog: [...b.fog], fogged: [...b.fogged] };
+export function previewPoints(b: Board, tile: Tile, i: number, scored: Set<string>, wk: Map<number, number[]>, ignoreFog = false): number {
+  const bb: Board = { ...b, cells: [...b.cells], fog: ignoreFog ? b.fog.map(() => false) : [...b.fog], fogged: [...b.fogged] };
   bb.cells[i] = { ...tile };
   if (tile.kind === 'leuchtfeuer') lighthouse(bb);
   return scoreNew(bb, new Set(scored), new Map([...wk].map(([k, v]) => [k, [...v]]))).reduce((a, e) => a + e.points, 0);
@@ -316,4 +324,19 @@ export function bannerTargets(b: Board): number[] {
   const out = new Set<number>();
   areas(b).filter(a => a.type === 'C' && !a.closed).forEach(a => a.cells.forEach(i => { if (!b.cells[i]!.banner) out.add(i); }));
   return [...out].sort((x, y) => x - y);
+}
+
+/** Hand (Besitzer 21.12.): immer 3 Plättchen auf der Hand. Lege 1, dann wird auf 3 nachgezogen. */
+export const HAND_SIZE = 3;
+export function refill(hand: Tile[], bag: Tile[], rand: () => number): Tile[] {
+  const drawn: Tile[] = [];
+  while (hand.length + drawn.length < HAND_SIZE && bag.length) drawn.push(bag.splice(Math.floor(rand() * bag.length), 1)[0]);
+  return drawn;
+}
+
+/** Offene Gebiete, die der Nebel gerade berührt (für die „½“-Anzeige). */
+export function fogHalfCells(b: Board): Set<number> {
+  const out = new Set<number>();
+  areas(b).filter(a => !a.closed && fogTouches(b, a.cells)).forEach(a => a.cells.forEach(i => out.add(i)));
+  return out;
 }

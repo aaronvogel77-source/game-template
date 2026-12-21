@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, fogAdvances, previewPoints, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
+  emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, fogAdvances, previewPoints, refill, fogHalfCells, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
   Board, Kind, Tile, startBag, afterPlace, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
@@ -324,5 +324,34 @@ describe('Rand 21.12. (Besitzer: „Straße auch verbieten“)', () => {
     const f = areas(b).filter(x => x.type === 'F');
     expect(f.length).toBe(1); expect(f[0].closed).toBe(true);
     expect(scoreNew(b, new Set(), new Map())[0].points).toBe(49);
+  });
+});
+
+describe('21.12.: Nebel schräg, Halbierung sichtbar, Hand mit 3', () => {
+  it('Schräg angrenzender Nebel halbiert: Stadt aus 2 → 2', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); put(b, 3, 2, 'stadtEnde', 2);
+    b.fog[idx(4, 1)] = true; // schräg oben rechts von (3,2)
+    expect(scoreNew(b, new Set(), new Map()).find(e => e.type === 'C')!.points).toBe(2);
+  });
+  it('Vorschau mit und ohne Nebel: +2 (4)', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); b.fog[idx(4, 1)] = true;
+    const t: Tile = { id: 5, kind: 'stadtEnde', banner: false, rot: 2 };
+    expect(previewPoints(b, t, idx(3, 2), new Set(), new Map())).toBe(2);
+    expect(previewPoints(b, t, idx(3, 2), new Set(), new Map(), true)).toBe(4);
+  });
+  it('„½“ an offenen Gebieten neben Nebel', () => {
+    const b = emptyBoard();
+    put(b, 3, 3, 'stadtEnde'); b.fog[idx(2, 2)] = true;
+    expect(fogHalfCells(b).has(idx(3, 3))).toBe(true);
+  });
+  it('Hand: immer auf 3 auffüllen, Beutel + Hand + Feld = 34', () => {
+    const rand = rng(3); const bag = startBag(); const hand: Tile[] = [];
+    hand.push(...refill(hand, bag, rand));
+    expect(hand.length).toBe(3); expect(bag.length).toBe(31);
+    let onBoard = 0;
+    for (let m = 0; m < 12; m++) { hand.splice(0, 1); onBoard++; hand.push(...refill(hand, bag, rand)); expect(bag.length + hand.length + onBoard).toBe(34); }
+    expect(hand.length).toBe(3);
   });
 });

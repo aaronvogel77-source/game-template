@@ -2,7 +2,7 @@ import './style.css';
 import {
   Board, Tile, Kind, emptyBoard, canPlace, canForce, blockedEdges, areas, rotated, scoreNew, lighthouse, advanceFog, nextFog, rng,
   startBag, START_TILE, CENTER, REGIONS, MOVES, TREASURES, shopAfter, PRICE_BUY, PRICE_REMOVE, PRICE_BANNER,
-  goldFor, QUESTS, QuestId, questDone, afterPlace, bannerTargets, Variant, fogAdvances, previewPoints, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
+  goldFor, QUESTS, QuestId, questDone, refill, fogHalfCells, bannerTargets, Variant, fogAdvances, previewPoints, stormLocked, SIZE, KIND_EDGES, SPECIAL, ScoreEvent, Edge,
 } from './core';
 import { TEXT, KIND_TEXT, Lang } from './texts';
 
@@ -54,15 +54,13 @@ function startRegion() {
 }
 
 function drawChoices() {
-  S.choices = [];
+  // Hand mit 3 Plättchen (21.12.): nur auf 3 auffüllen, nichts zurücklegen.
   const locked = isBoss() && stormLocked(S.move);
-  if (S.reserve) { S.choices.push({ tile: S.reserve, fromReserve: true, locked: false }); }
-  for (let k = 0; k < 2 && S.bag.length; k++) {
-    const t = S.bag.splice(Math.floor(S.rand() * S.bag.length), 1)[0];
+  refill(S.choices.map(c => c.tile), S.bag, S.rand).forEach(t => {
     t.rot = locked ? Math.floor(S.rand() * 4) : 0;
     S.choices.push({ tile: t, fromReserve: false, locked });
-  }
-  S.sel = S.choices.length > 1 && S.choices[0].fromReserve ? 1 : 0;
+  });
+  S.sel = Math.min(S.sel, Math.max(0, S.choices.length - 1));
   render();
 }
 
@@ -96,10 +94,7 @@ function place(i: number) {
   ev.forEach(e => { S.score += e.points; S.log.push(e.text); e.cells.forEach(x => S.flash.add(x)); if (e.type === 'R') S.roadsClosed++; });
   checkQuests(ev);
   // übrige Plättchen
-  const res = afterPlace(S.choices, S.sel, S.reserve);
-  S.reserve = res.reserve; S.bag.push(...res.toBag);
-  S.choices = [];
-  if (res.ask.length) S.leftovers = res.ask;
+  S.choices.splice(S.sel, 1); S.sel = 0;
   if (S.bannerPlace && !bannerTargets(S.board).length) { S.bannerPlace = false; S.gold += 3; S.log.push(t.treasureNoCity); }
   else if (S.bannerPlace) S.log.push(t.treasureBanner);
   if (!S.leftovers && !S.bannerPick && !S.bannerPlace) endMove(); else render();
@@ -144,7 +139,8 @@ function endMove() {
 }
 
 function endRegion() {
-  // Alle Plättchen zurück in den Beutel (ohne Startplättchen)
+  // Hand und alle Plättchen zurück in den Beutel (ohne Startplättchen)
+  S.choices.forEach(c => { c.tile.rot = 0; S.bag.push(c.tile); }); S.choices = []; S.sel = 0;
   S.board.cells.forEach((tl, i) => { if (tl && i !== CENTER) { tl.rot = 0; tl.forced = false; S.bag.push(tl); } });
   S.won = S.score >= regionDef().target;
   if (S.won) S.gold += goldFor(S.score, regionDef().target);
@@ -179,13 +175,15 @@ function tileHtml(tl: Tile, edges?: Edge[], blocked: number[] = [], done = false
 function boardHtml() {
   const legal = new Set(S.bannerPlace ? bannerTargets(S.board) : S.leftovers || S.bannerPick ? [] : legalCells(cur()));
   const nf = nextFog(S.board);
+  const halfCells = fogHalfCells(S.board);
   const doneCity = new Set<number>();
   areas(S.board).forEach(a => { if (a.type === 'C' && a.closed) a.cells.forEach(i => doneCity.add(i)); });
   return `<div class="board">${S.board.cells.map((tl, i) => {
     const cls = ['c', S.board.fog[i] ? 'fog' : '', i === nf ? 'nextfog' : '', legal.has(i) ? 'legal' : '', S.flash.has(i) ? 'flash' : ''].join(' ');
     const pv = legal.has(i) && !S.bannerPlace && cur() ? previewPoints(S.board, cur()!.tile, i, S.scored, S.wk) : 0;
+    const pvFull = pv > 0 || (legal.has(i) && !S.bannerPlace && cur()) ? previewPoints(S.board, cur()!.tile, i, S.scored, S.wk, true) : 0;
     const inner = tl ? tileHtml(tl, undefined, blockedEdges(S.board, i), doneCity.has(i)) : S.board.fog[i] ? '' : S.board.treasure[i] ? '<b class="tre">?</b>' : '';
-    return `<div class="${cls}" data-a="cell" data-i="${i}">${inner}${i === nf ? '<span class="nf">☁</span>' : ''}${pv > 0 ? `<span class="pv">+${pv}</span>` : ''}</div>`;
+    return `<div class="${cls}" data-a="cell" data-i="${i}">${inner}${i === nf ? '<span class="nf">☁</span>' : ''}${pvFull > 0 ? `<span class="pv ${pvFull > pv ? 'half' : ''}">+${pv}${pvFull > pv ? ` (${pvFull})` : ''}</span>` : ''}${tl && halfCells.has(i) ? '<span class="halfm">½</span>' : ''}</div>`;
   }).join('')}</div>`;
 }
 
@@ -220,7 +218,7 @@ function render() {
         ${S.bannerPick ? `<div class="card"><b>${t.bannerPick}</b><div class="rm">${[...bagCounts().entries()].map(([k, n]) => `<button data-a="banner" data-k="${k}">${K(k).name} ×${n}</button>`).join('')}</div></div>` : ''}
         ${S.bannerPlace ? `<div class="card"><b>${t.bannerPlace}</b></div>` : ''}
         ${!S.leftovers && !S.bannerPick && !S.bannerPlace ? `<div class="muted small">${t.choose}</div>
-        <div class="row">${S.choices.map((ch, j) => `<button class="pick ${j === S.sel ? 'sel' : ''}" data-a="sel" data-j="${j}">${tileHtml(ch.tile)}<span>${ch.fromReserve ? t.reserve + ': ' : ''}${K(ch.tile.kind).name}${ch.locked ? ` · ${t.locked}` : ''}</span></button>`).join('')}</div>
+        <div class="row">${S.choices.map((ch, j) => `<button class="pick ${j === S.sel ? 'sel' : ''}" data-a="sel" data-j="${j}">${tileHtml(ch.tile)}<span>${K(ch.tile.kind).name}${ch.locked ? ` · ${t.locked}` : ''}</span></button>`).join('')}</div>
         ${c && K(c.tile.kind).rule ? `<div class="small">${K(c.tile.kind).rule}</div>` : ''}
         <div class="btns"><button data-a="rotate" ${!c || c.locked ? 'disabled' : ''}>${t.rotate}</button></div>
         <div class="muted small">${c ? (!anyLegal() ? `<b class="red">${t.force}</b>` : legal.length ? t.placeHint : t.noPlace) : ''}</div>` : ''}

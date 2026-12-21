@@ -82,3 +82,8 @@ Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sonderste
 - Auch ohne Nachbar legen: jedes freie Feld ohne Nebel ist erlaubt. Liegen Nachbarn an, müssen die Kanten passen.
 - Eine Stadtkante darf nicht zum Kartenrand zeigen („offene Städte dürfen nicht an den Kartenrand gelegt werden, denn sie können ja nicht geschlossen werden“).
 - Straßenkanten dürfen auch nicht zum Rand zeigen. Wald am Rand zählt als geschlossen (Besitzer 21.12.: „Straße auch verbieten“, nach Maxwells Fund).
+
+## 21.12. nach Spaß-Tor 2 ✅ (Besitzer)
+- Nebel zählt auch schräg: Liegt beim Schließen Nebel direkt oder schräg daneben → Hälfte.
+- Halbierung sichtbar: offene Gebiete neben Nebel tragen „½“, die Vorschau zeigt „+4 (8)“.
+- Hand mit 3 Plättchen: Lege 1, ziehe 1 nach. Keine Reserve und kein Zurücklegen mehr. Am Regionsende kommt die Hand zurück in den Beutel.
