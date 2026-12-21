@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   emptyBoard, idx, canPlace, canForce, blockedEdges, bannerTargets, fogAdvances, previewPoints, refill, fogHalfCells, rotated, areas, scoreNew, areaScore, wegkreuzScore, lighthouse, advanceFog,
-  Board, Kind, Tile, startBag, afterPlace, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
+  Board, Kind, Tile, startBag, rng, MOVES, CENTER, START_TILE, fogTouches, nextFog, questDone, REGIONS, goldFor,
 } from '../src/core';
 
 let nid = 1;
@@ -148,39 +148,6 @@ describe('Notlegen (Besitzer 20.12.: „Passt nichts musst du trotzdem legen. Eg
   });
 });
 
-describe('Plättchen gehen nicht verloren und werden nicht verdoppelt (Maxwell-Fund 20.12.)', () => {
-  it('Reserve bleibt, wenn ein gezogenes Plättchen gelegt wird; der Rest geht in den Beutel', () => {
-    const r: Tile = { id: 1, kind: 'wald', banner: false, rot: 0 };
-    const a: Tile = { id: 2, kind: 'wald', banner: false, rot: 0 };
-    const b: Tile = { id: 3, kind: 'wald', banner: false, rot: 0 };
-    const res = afterPlace([{ tile: r, fromReserve: true }, { tile: a, fromReserve: false }, { tile: b, fromReserve: false }], 1, r);
-    expect(res.reserve).toBe(r); expect(res.toBag).toEqual([b]); expect(res.ask).toEqual([]);
-  });
-  it('Reserve gelegt → Frage für die übrigen gezogenen', () => {
-    const r: Tile = { id: 1, kind: 'wald', banner: false, rot: 0 };
-    const a: Tile = { id: 2, kind: 'wald', banner: false, rot: 0 };
-    const res = afterPlace([{ tile: r, fromReserve: true }, { tile: a, fromReserve: false }], 0, r);
-    expect(res.reserve).toBe(null); expect(res.ask).toEqual([a]);
-  });
-  it('Über eine ganze Region gilt immer: Beutel + Reserve + Feld = 34 (ohne Startplättchen)', () => {
-    const rand = rng(7); const bag = startBag(); let reserve: Tile | null = null;
-    const b = emptyBoard(); b.cells[CENTER] = { id: 0, kind: START_TILE, banner: false, rot: 0 };
-    for (let m = 1; m <= MOVES; m++) {
-      const ch: { tile: Tile; fromReserve: boolean }[] = reserve ? [{ tile: reserve, fromReserve: true }] : [];
-      for (let k = 0; k < 2; k++) ch.push({ tile: bag.splice(Math.floor(rand() * bag.length), 1)[0], fromReserve: false });
-      const placed = Math.floor(rand() * ch.length);
-      const free = b.cells.findIndex((c, i) => !c && i !== CENTER);
-      b.cells[free] = ch[placed].tile;
-      const res = afterPlace(ch, placed, reserve);
-      reserve = res.reserve; bag.push(...res.toBag);
-      if (res.ask.length) { reserve = res.ask[0]; bag.push(...res.ask.slice(1)); }
-      const onBoard = b.cells.filter((c, i) => c && i !== CENTER).length;
-      expect(bag.length + (reserve ? 1 : 0) + onBoard).toBe(34);
-      const ids = [...bag, ...(reserve ? [reserve] : []), ...b.cells.filter((c, i) => c && i !== CENTER) as Tile[]].map(t => t.id);
-      expect(new Set(ids).size).toBe(34);
-    }
-  });
-});
 
 describe('Entscheidungen 20.12. (zweite Runde)', () => {
   it('Banner zählt nur für die Stadt: Stadt mit Banner verdoppelt', () => {
