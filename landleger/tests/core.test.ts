@@ -304,6 +304,25 @@ describe('Legeregeln 21.12. (Besitzer)', () => {
     const b = emptyBoard();
     expect(canPlace(b, 'stadtEnde', 0, idx(3, 0))).toBe(false); // Stadt oben am oberen Rand
     expect(canPlace(b, 'stadtEnde', 2, idx(3, 0))).toBe(true);  // Stadt nach unten: ok
-    expect(canPlace(b, 'strasseGerade', 0, idx(0, 3))).toBe(true); // Straße am Rand: erlaubt
+    expect(canPlace(b, 'strasseGerade', 0, idx(0, 3))).toBe(false); // Straße zum Rand: verboten (21.12.)
+    expect(canPlace(b, 'strasseGerade', 1, idx(0, 3))).toBe(true);  // gedreht, Straße oben/unten: ok
+  });
+});
+
+describe('Rand 21.12. (Besitzer: „Straße auch verbieten“)', () => {
+  it('Wald am Rand zählt als geschlossen: Wald-Plättchen in der Ecke = Wald aus 1 = 1', () => {
+    const b = emptyBoard();
+    put(b, 0, 0, 'wald');                   // oben/links am Rand
+    put(b, 1, 0, 'wald'); put(b, 0, 1, 'wald'); put(b, 1, 1, 'wald');
+    const a = areas(b).filter(x => x.type === 'F');
+    expect(a.length).toBe(1);
+    expect(a[0].closed).toBe(false);       // rechts/unten noch offen
+  });
+  it('Wald, der nur an Rand und Nachbarn grenzt, schließt: volles Feld aus Wald = 49', () => {
+    const b = emptyBoard();
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) put(b, x, y, 'wald');
+    const f = areas(b).filter(x => x.type === 'F');
+    expect(f.length).toBe(1); expect(f[0].closed).toBe(true);
+    expect(scoreNew(b, new Set(), new Map())[0].points).toBe(49);
   });
 });

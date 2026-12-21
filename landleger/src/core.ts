@@ -81,13 +81,13 @@ export function nextFog(b: Board): number | null {
 }
 
 /** Legeregel (Besitzer 21.12.): auf jedes freie Feld ohne Nebel, auch ohne Nachbar.
- *  Liegen Nachbarn an, müssen die Kanten passen. Eine Stadtkante darf nicht zum Kartenrand zeigen. */
+ *  Liegen Nachbarn an, müssen die Kanten passen. Stadt- und Straßenkanten dürfen nicht zum Kartenrand zeigen (21.12.). */
 export function canPlace(b: Board, kind: Kind, rot: number, i: number): boolean {
   if (b.cells[i] || b.fog[i]) return false;
   const edges = rotated(kind, rot);
   for (let e = 0; e < 4; e++) {
     const n = neighborIdx(i, e);
-    if (n === null) { if (edges[e] === 'C') return false; continue; }
+    if (n === null) { if (edges[e] === 'C' || edges[e] === 'R') return false; continue; }
     const nt = b.cells[n];
     if (!nt) continue;
     const theirs = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
@@ -134,7 +134,9 @@ export function areas(b: Board): Area[] {
     const n = neighborIdx(s.i, e);
     const other = n !== null ? segOf.get(`${n}:${(e + 2) % 4}`) : undefined;
     // Kein Nachbar oder falsche Kantenart (nach Notlegen „verbaut“): Gebiet bleibt offen.
-    if (other === undefined || segs[other].type !== s.type) open[k] = true;
+    // Kartenrand: Wald zählt dort als geschlossen (Besitzer 21.12.). Stadt/Straße dürfen nicht zum Rand zeigen.
+    if (n === null) { if (s.type !== 'F') open[k] = true; }
+    else if (other === undefined || segs[other].type !== s.type) open[k] = true;
     else parent[find(k)] = find(other);
   }));
   const groups = new Map<number, number[]>();

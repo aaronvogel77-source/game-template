@@ -71,6 +71,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Erst Varianten a und c testen. Shop-Ideen (seltenes Angebot, neu würfeln, Upgrade, Zinsen) „später, aber alles nicht wirklich spannend“ → Vera recherchiert spannendere Shop-Ideen (über Maxwell)
 - [ ] 21.12.: „Man soll Plättchen überall legen können“ → Bedeutung klären (Frage mit Beispiel)
 - [ ] 21.12.: Überall legen = „Auch ohne Nachbar“. Stadtkante nicht zum Kartenrand. Stadt-Gang-Anzeigefehler behoben, Push und Deploy OK
+- [ ] 21.12.: Rand: Straße auch verbieten, Wald am Rand zählt als geschlossen (lokal). Note 7/10 erhalten, Variante noch klären
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)

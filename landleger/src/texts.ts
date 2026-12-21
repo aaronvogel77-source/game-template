@@ -11,7 +11,7 @@ const de = {
   rulesTitle: 'Regeln',
   rules: [
     'Pro Zug ziehst du 2 Plättchen (dazu kommt deine Reserve). Lege 1 an, ein anderes darf in die Reserve, der Rest geht zurück in den Beutel.',
-    'Du darfst auf jedes freie Feld ohne Nebel legen, auch ohne Nachbarn. Liegen Nachbarn an, müssen die Kanten passen: Stadt an Stadt, Straße an Straße, Wald an Wald. Eine Stadtkante darf nicht zum Kartenrand zeigen. Tippe auf das Plättchen, um es zu drehen.',
+    'Du darfst auf jedes freie Feld ohne Nebel legen, auch ohne Nachbarn. Liegen Nachbarn an, müssen die Kanten passen: Stadt an Stadt, Straße an Straße, Wald an Wald. Stadt- und Straßenkanten dürfen nicht zum Kartenrand zeigen. Wald am Rand zählt als geschlossen. Tippe auf das Plättchen, um es zu drehen.',
     'Ein geschlossenes Gebiet zählt sofort: Plättchen × Wert (Stadt 2, Straße 1, Wald 1). Jedes Banner ⚑ in einer Stadt verdoppelt die Stadt (Banner zählen nur für Städte). Fertige Städte werden dunkler und bekommen ein ✓.',
     'Beispiel: Stadt aus 6 Plättchen mit 1 Banner = 6 × 2 × 2 = 24.',
     '{NEBEL} (das nächste ist markiert). Auf Nebel kann man nicht bauen. Liegt beim Schließen Nebel direkt neben einem Gebiet, zählt es die Hälfte (abgerundet). Räumt ein Leuchtfeuer den Nebel vorher weg, zählt es voll.',
@@ -73,7 +73,7 @@ const en: typeof de = {
   rulesTitle: 'Rules',
   rules: [
     'Each move you draw 2 tiles (plus your reserve). Place 1, one other may go to the reserve, the rest returns to the bag.',
-    'You may place on any free cell without fog, even without neighbours. Next to tiles, edges must match: city to city, road to road, forest to forest. A city edge may not face the map border. Tap the tile to rotate it.',
+    'You may place on any free cell without fog, even without neighbours. Next to tiles, edges must match: city to city, road to road, forest to forest. City and road edges may not face the map border. Forest at the border counts as closed. Tap the tile to rotate it.',
     'A closed area scores at once: tiles × value (city 2, road 1, forest 1). Every banner ⚑ in a city doubles that city (banners only count for cities). Finished cities turn darker and get a ✓.',
     'Example: city of 6 tiles with 1 banner = 6 × 2 × 2 = 24.',
     '{FOG} (the next one is marked). You cannot build on fog. If fog lies right next to an area when it closes, it scores half (rounded down). If a beacon clears that fog first, it scores in full.',
