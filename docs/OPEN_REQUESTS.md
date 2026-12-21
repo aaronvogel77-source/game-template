@@ -73,6 +73,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 21.12.: Überall legen = „Auch ohne Nachbar“. Stadtkante nicht zum Kartenrand. Stadt-Gang-Anzeigefehler behoben, Push und Deploy OK
 - [ ] 21.12.: Rand: Straße auch verbieten, Wald am Rand zählt als geschlossen (lokal). Note 7/10 erhalten, Variante noch klären
 - [ ] 21.12.: Zweites Spaß-Tor mit EINER Variante: a (Stand v0.1 + neue Lege- und Randregeln). Bei ≥ 7 → Shop/neuer Inhalt
+- [ ] 21.12.: Spaß-Tor 2 bestanden (7/10, Variante a). Nebel-Halbierung prüfen (geprüft: funktioniert, nur direkt daneben, nicht schräg). Ziehen und Zurücklegen gefällt noch nicht → klären
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)
