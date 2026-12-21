@@ -70,8 +70,10 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 20.12.: Spaß-Tor 4 (Variante b): Note 6. Wünsche: spannendere Bau-Möglichkeiten, Karten/Plättchen, die das Spiel verändern und Spaß beim Ziehen machen, ein Shop, der wirklich zählt
 - [ ] 20.12.: Erst Varianten a und c testen. Shop-Ideen (seltenes Angebot, neu würfeln, Upgrade, Zinsen) „später, aber alles nicht wirklich spannend“ → Vera recherchiert spannendere Shop-Ideen (über Maxwell)
 - [ ] 21.12.: „Man soll Plättchen überall legen können“ → Bedeutung klären (Frage mit Beispiel)
+- [ ] 21.12.: Überall legen = „Auch ohne Nachbar“. Stadtkante nicht zum Kartenrand. Stadt-Gang-Anzeigefehler behoben, Push und Deploy OK
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)
 - [ ] 20.12.: Neue Idee, ausdrücklich für später: Start in der Steinzeit, über alle Stationen der Geschichte bis in die Zukunft (Cyberpunk). Jede Station mit eigenen Steinen, Regeln und Bossen, immer ein neuer Kniff und neue Bausteine zu entdecken. Vermerk: ausdrücklich für später (Besitzer); nach bestandenem Spaß-Tor (Regel 1), Grafik Phase 5
 - [ ] 21.12.: Für später: 3D-Element einbauen, z. B. eine Brücke über eine Straße. Später ausbaubar (Cyberpunk: Hochhäuser mit hängenden Gärten, Raumstation: Anbauten wie Fitnesscenter, Labor). Vermerk: nach Spaß-Tor (Regel 1), passt zur Stationen-/Zeitreise-Vision
+- [ ] 21.12.: Später im Shop: Feld vergrößern für Gold

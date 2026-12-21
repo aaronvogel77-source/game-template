@@ -77,3 +77,7 @@ Hinweis: In der Frage stand zuerst „34 Plättchen in 8 Sorten plus 4 Sonderste
 - `?variant=c` „Langsamer Nebel“: rückt nur nach jedem 2. Zug vor (6 statt 12 Felder).
 - In allen Varianten zeigt jedes grüne Feld die Punkte, die dort sofort fallen („+8“). Kein Zähler für Abschlüsse (Besitzer: „Nur Punkte am Feld“).
 - Schatz-Banner: nur auf ein Plättchen einer noch offenen Stadt, gibt es keine: +3 Gold (bestätigt „Ja, so“).
+
+## Legeregeln 21.12. ✅ (Besitzer)
+- Auch ohne Nachbar legen: jedes freie Feld ohne Nebel ist erlaubt. Liegen Nachbarn an, müssen die Kanten passen.
+- Eine Stadtkante darf nicht zum Kartenrand zeigen („offene Städte dürfen nicht an den Kartenrand gelegt werden, denn sie können ja nicht geschlossen werden“).

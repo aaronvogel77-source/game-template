@@ -48,7 +48,7 @@ describe('Legen und Gebiete', () => {
     put(b, 3, 3, 'stadtEnde'); // Stadt oben
     expect(canPlace(b, 'stadtEnde', 2, idx(3, 2))).toBe(true);  // Stadt unten → passt
     expect(canPlace(b, 'stadtEnde', 0, idx(3, 2))).toBe(false); // Wald unten an Stadt → passt nicht
-    expect(canPlace(b, 'stadtEnde', 0, idx(0, 0))).toBe(false); // kein Nachbar
+    expect(canPlace(b, 'stadtEnde', 2, idx(5, 5))).toBe(true);  // ohne Nachbar erlaubt (21.12.)
   });
   it('Auf Nebel kann nicht gebaut werden', () => {
     const b = emptyBoard();
@@ -292,5 +292,18 @@ describe('Vorschau = echte Wertung (Maxwell-Frage 20.12.)', () => {
     const real = scoreNew(b, new Set(), new Map()).reduce((a, e) => a + e.points, 0);
     expect(pv).toBe(real);
     expect(real).toBe(Math.floor(((2 * 2 + 2) * 2) / 2)); // (2 × 2 + 2 Glocke) × 2 Banner, Nebel ÷ 2 = 6
+  });
+});
+
+describe('Legeregeln 21.12. (Besitzer)', () => {
+  it('Auch ohne Nachbar legen: neue Stadt unten rechts', () => {
+    const b = emptyBoard();
+    expect(canPlace(b, 'stadtEnde', 0, idx(5, 5))).toBe(true);
+  });
+  it('Stadtkante darf nicht zum Kartenrand zeigen', () => {
+    const b = emptyBoard();
+    expect(canPlace(b, 'stadtEnde', 0, idx(3, 0))).toBe(false); // Stadt oben am oberen Rand
+    expect(canPlace(b, 'stadtEnde', 2, idx(3, 0))).toBe(true);  // Stadt nach unten: ok
+    expect(canPlace(b, 'strasseGerade', 0, idx(0, 3))).toBe(true); // Straße am Rand: erlaubt
   });
 });

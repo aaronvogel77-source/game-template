@@ -80,20 +80,20 @@ export function nextFog(b: Board): number | null {
   return null;
 }
 
+/** Legeregel (Besitzer 21.12.): auf jedes freie Feld ohne Nebel, auch ohne Nachbar.
+ *  Liegen Nachbarn an, müssen die Kanten passen. Eine Stadtkante darf nicht zum Kartenrand zeigen. */
 export function canPlace(b: Board, kind: Kind, rot: number, i: number): boolean {
   if (b.cells[i] || b.fog[i]) return false;
   const edges = rotated(kind, rot);
-  let hasNeighbor = false;
   for (let e = 0; e < 4; e++) {
     const n = neighborIdx(i, e);
-    if (n === null) continue;
+    if (n === null) { if (edges[e] === 'C') return false; continue; }
     const nt = b.cells[n];
     if (!nt) continue;
-    hasNeighbor = true;
     const theirs = nt.kind === 'joker' ? 'J' : rotated(nt.kind, nt.rot)[(e + 2) % 4];
     if (edges[e] !== 'J' && theirs !== 'J' && edges[e] !== theirs) return false;
   }
-  return hasNeighbor;
+  return true;
 }
 
 /** Notlegen (Besitzer 20.12.): Passt nichts, musst du trotzdem legen – auf jedes freie Feld ohne Nebel, Kanten egal. */
