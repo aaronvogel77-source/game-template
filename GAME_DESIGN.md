@@ -26,3 +26,4 @@
 | 20.12. | Land-Leger v0.2 (ab7e784) live: ?variant=a|b|c, „+N“ am Feld, Schatz-Banner auf offene Stadt | Spaß-Tor 3 Note 3 (Städte zu groß, Nebel) | – |
 | 20.12. | Land-Leger v0.2.1 live: Stadtkanten als Bogen, fertige Städte dunkel mit ✓ | Besitzer hielt 2 fertige Städte für offen (Screenshot) | – |
 | 20.12. | Land-Leger v0.2.2 live: Nebel-Regeltext je Variante, Vorschau-Text „ohne Auftrags-Bonus“ | Maxwell-Fund (Text ≠ Code bei c) | – |
+| 21.12. | Land-Leger v0.3 live: auch ohne Nachbar legen, Stadtkante nicht zum Rand, Stadt-Gang-Anzeige korrigiert | Wünsche des Besitzers | Pflicht, an ein Plättchen anzulegen |
