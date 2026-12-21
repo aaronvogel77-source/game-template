@@ -78,6 +78,7 @@ Jeden Wunsch sofort eintragen. Haken nur nach Beweis (Screenshot oder Test).
 - [ ] 21.12.: Deploy v0.4 erst nach Maxwell. Shop: „Entfernen wird teurer“ (2/3/4). „Es gibt keinen wirklich erstrebenswerten Inhalt im Shop außer Joker, der Shop ist tot, wir brauchen dringend Lösungsvorschläge“
 - [ ] 21.12.: Phase 4 Welle 1: seltene Plättchen Marktplatz, Feuerkorb, Tunnel (3D); Relikt nur Kartograf („der Rest verläuft sich … daran hat auch Arcana sein großes Problem gehabt“). Sturm: Sperre bleibt in der Hand. Push OK, Boss Zöllner → Wegelagerer
 - [ ] 21.12.: v0.4 deployt. Nebel 2 Felder pro Zug. Welle 1 so bauen: Marktplatz, Feuerkorb, Tunnel, Kartograf, 1 seltenes Angebot (lokal fertig, 53 Tests)
+- [ ] 21.12.: Variante c = 1 Nebelfeld pro Zug bestätigt (a/b 24, c 12 pro Region). Shop-Angebote: Zufall wie jetzt (Doppelte möglich)
 
 ## Nächstes Paket
 - [ ] 20.12. (an Vera): Spiel später grafisch in Steampunk, Cyberpunk oder Weltraum legen, um die Carcassonne-Nähe zu brechen und neue Bausteine zu finden, eventuell alles als Stationen, die man nacheinander durchspielt. Vermerk: nach Spaß-Tor (Regel 1); Grafik erst Phase 5; neue Kantenarten/Stationen als Meta-Struktur prüfen. Veras Welten-Check (geprüft von Maxwell): Cyberpunk am freiesten (kein Plättchen-Spiel mit Datenkabeln gefunden), Steampunk frei mit eigener Zahnrad-Drehregel, Weltraum nah an Galaxy Trucker (Joker ≈ Universal-Anschluss)
