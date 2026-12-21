@@ -13,6 +13,7 @@
 - Schleifen (30 s / 5 min / Run / Meta): _(Phase 1)_
 
 ## Vision (später, nach bestandenem Spaß-Tor)
+- 3D-Ebene: Bauen in die Höhe, z. B. Brücke über eine Straße. Später: Cyberpunk-Hochhäuser mit hängenden Gärten, Raumstation-Anbauten (Fitnesscenter, Labor).
 - Zeitreise durch Stationen der Geschichte: Steinzeit → … → Zukunft (Cyberpunk). Jede Station mit eigenen Steinen, Regeln und Bossen. Verwandte Welten-Idee: Steampunk, Cyberpunk, Weltraum (Veras Check: Cyberpunk am freiesten, Weltraum nah an Galaxy Trucker).
 
 ## Log
