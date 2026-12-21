@@ -171,7 +171,7 @@ function tileHtml(tl: Tile, edges?: Edge[], blocked: number[] = [], done = false
   const cityCount = es.filter(e => e === 'C').length;
   const parts = es.map((e, k) => e === 'C' ? `<i class="city ${EDGE_POS[k]}"></i>` : e === 'R' ? `<i class="road ${EDGE_POS[k]}"></i>` : e === 'J' ? `<i class="jok ${EDGE_POS[k]}"></i>` : '').join('');
   const center = cityCount >= 2 && tl.kind !== 'stadtGang' ? '<i class="cityc"></i>' : cityCount === 3 ? '' : '';
-  const gang = tl.kind === 'stadtGang' ? '<i class="city mid"></i>' : '';
+  const gang = tl.kind === 'stadtGang' ? `<i class="city ${tl.rot % 2 ? 'midh' : 'mid'}"></i>` : '';
   const icon = tl.kind === 'glocke' ? '🔔' : tl.kind === 'leuchtfeuer' ? '✦' : tl.kind === 'joker' ? '★' : tl.kind === 'wegkreuz' ? '✚' : '';
   return `<div class="tile ${done ? 'done' : ''}">${parts}${center}${gang}${es.some(e => e === 'R') && tl.kind !== 'wegkreuz' ? '<i class="roadc"></i>' : ''}${icon ? `<b class="ico">${icon}</b>` : ''}${tl.banner ? '<b class="ban">⚑</b>' : ''}${blocked.map(e => `<i class="blk ${EDGE_POS[e]}"></i>`).join('')}${tl.forced ? '<b class="x">✕</b>' : ''}${done ? '<b class="ok">✓</b>' : ''}</div>`;
 }

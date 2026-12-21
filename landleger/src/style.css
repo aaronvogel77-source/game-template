@@ -32,6 +32,7 @@ button.big { font-size: 18px; padding: 14px 22px; background: #3b6fd6; width: 10
 .tile .city.e { top: 16%; bottom: 16%; right: 0; width: 34%; background: #c77a32; border-radius: 50% 0 0 50%; }
 .tile .city.w { top: 16%; bottom: 16%; left: 0; width: 34%; background: #c77a32; border-radius: 0 50% 50% 0; }
 .tile .city.mid { top: 0; bottom: 0; left: 30%; right: 30%; background: #c77a32; }
+.tile .city.midh { left: 0; right: 0; top: 30%; bottom: 30%; background: #c77a32; }
 .tile .cityc { top: 22%; left: 22%; right: 22%; bottom: 22%; background: #c77a32; border-radius: 20%; }
 .tile .road.n { top: 0; height: 50%; left: 42%; width: 16%; background: #e9e4d8; }
 .tile .road.s { bottom: 0; height: 50%; left: 42%; width: 16%; background: #e9e4d8; }
